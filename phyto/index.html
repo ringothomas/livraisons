@@ -233,6 +233,7 @@ a{color:var(--accent)}
 .logincard{width:min(100%,380px);display:flex;flex-direction:column;gap:12px;text-align:center}
 @media (max-width:600px){.maptb{display:grid;grid-template-columns:1fr 1fr;gap:6px}.maptb .btn{font-size:.85rem;padding:8px 10px;justify-content:flex-start}
  .maptools button,.maptools a{width:44px;height:44px}.scale span{background:rgba(0,0,0,.35);color:#fff;padding:0 4px;border-radius:3px;align-self:flex-start}#map.sat~.scale i{border-color:#fff}}
+@media (max-width:600px){#drawbar.multi .sec{display:none}#drawbar.multi{top:auto;bottom:34px;left:8px;right:60px;padding:6px 8px;gap:4px}#drawbar.multi span{flex-basis:100%;font-size:.85rem}#drawbar.multi .btn{font-size:.8rem;padding:5px 9px}}
 .logincard .mark{margin:0 auto;width:48px;height:48px}
 .logincard h1{font-family:var(--f-display);text-transform:uppercase;font-size:2rem;margin:0}
 .logincard p{margin:0}.logincard .f{text-align:left}
@@ -651,7 +652,7 @@ function renderPanel(){
   if(g==="off")gt=`<div><b>Position non activée</b><div class="small muted">Activez le GPS pour trouver la parcelle où vous êtes.</div></div><button class="btn sm" data-act="locate">Me localiser</button>`;
   else if(g==="wait")gt=`<div><b>Recherche du signal…</b><div class="small muted">Patientez quelques secondes en plein champ.</div></div>`;
   else if(g==="na")gt=`<div><b>GPS indisponible ici</b><div class="small muted">Touchez la parcelle sur la carte pour la choisir.</div></div>`;
-  else gt=here?`<div><b>Vous êtes sur ${esc(here.nom)}</b><div class="small muted">${esc(here.culture)} · précision ± ${Math.round(S.pos.acc)} m</div></div><button class="btn sm primary" data-act="new-int" data-id="${here.id}">Saisir ici</button>`
+  else gt=here?`<div><b>Vous êtes sur ${esc(here.nom)}</b><div class="small muted">${esc(here.culture)} · précision ± ${Math.round(S.pos.acc)} m</div></div><div class="row" style="gap:6px;justify-content:flex-end"><button class="btn sm primary" data-act="new-int" data-id="${here.id}">Saisir ici</button><button class="btn sm" data-act="here-multi" data-id="${here.id}">+ D'autres parcelles</button></div>`
     :`<div><b>Hors parcelle enregistrée</b><div class="small muted">Précision ± ${Math.round(S.pos.acc)} m. Touchez la carte pour choisir.</div></div>`;
   h+=`<div class="card"><div class="gps"><span class="dot ${g==="on"?"on":g==="na"?"na":""}"></span><div class="row between" style="flex:1">${gt}</div></div></div>`;
   // sélection
@@ -705,15 +706,17 @@ function renderDrawbar(){
   document.querySelectorAll('.maptb [data-act="merge"]').forEach(x=>x.classList.toggle("on",!!S.merge));
   document.querySelectorAll('.maptb [data-act="cut"]').forEach(x=>x.classList.toggle("on",!!S.cut));
   document.querySelectorAll('.maptb [data-act="multi"]').forEach(x=>x.classList.toggle("on",!!S.multi));
+  b.classList.remove("multi");
   if(S.multi){const ps=S.multi.map(id=>S.parcelles.find(p=>p.id===id)).filter(Boolean),n=ps.length,ha=ps.reduce((s,p)=>s+areaHa(p.coords),0);b.hidden=false;
     b.innerHTML=`<span><b>Sélection multiple</b> · ${n?`${n} parcelle${n>1?"s":""} · ${fr(ha)} ha`:"touchez les parcelles sur la carte ou dans la liste"}</span>
       <button class="btn sm primary" data-act="m-int" ${n?"":"disabled"}>Saisir une intervention</button>
-      <button class="btn sm" data-act="m-ferti" ${n?"":"disabled"}>Apport d'engrais</button>
-      <button class="btn sm" data-act="m-ppf" ${n?"":"disabled"}>Plan de fumure</button>
-      <button class="btn sm" data-act="m-cult" ${n?"":"disabled"}>Changer la culture</button>
-      <button class="btn sm" data-act="m-all">Tout sélectionner</button>
-      ${n?`<button class="btn sm ghost" data-act="m-none">Vider</button>`:""}
-      <button class="btn sm ghost" data-act="m-end">Terminer</button>`;return}
+      ${n&&ps[0].culture?`<button class="btn sm" data-act="m-meme">+ Toutes les parcelles de ${esc(ps[0].culture)}</button>`:""}
+      <button class="btn sm sec" data-act="m-ferti" ${n?"":"disabled"}>Apport d'engrais</button>
+      <button class="btn sm sec" data-act="m-ppf" ${n?"":"disabled"}>Plan de fumure</button>
+      <button class="btn sm sec" data-act="m-cult" ${n?"":"disabled"}>Changer la culture</button>
+      <button class="btn sm sec" data-act="m-all">Tout sélectionner</button>
+      ${n?`<button class="btn sm ghost sec" data-act="m-none">Vider</button>`:""}
+      <button class="btn sm ghost" data-act="m-end">Terminer</button>`;b.classList.add("multi");return}
   if(S.cut){b.hidden=false;const p=S.parcelles.find(x=>x.id===S.cut.pid),n=S.cut.pts.length;
     if(!p)b.innerHTML=`<span><b>Découpe</b> · touchez la parcelle à découper</span><button class="btn sm ghost" data-act="c-cancel">Annuler</button>`;
     else if(S.cut.pieces)b.innerHTML=`<span><b>Découpe de ${esc(p.nom)}</b> · ${S.cut.pieces.length} morceaux</span><button class="btn sm ghost" data-act="c-cancel">Annuler</button>`;
@@ -1480,6 +1483,9 @@ document.addEventListener("click",async e=>{
     case"d-undo":S.draw.pts.pop();drawMap();renderDrawbar();break;
     case"d-gps":if(S.pos){S.draw.pts.push([S.pos.lon,S.pos.lat]);drawMap();renderDrawbar()}break;
     case"d-cancel":S.draw=null;render();break;
+    case"here-multi":S.draw=null;S.merge=null;S.cut=null;S.multi=[id];S.sel=null;render();toast("Touchez les autres parcelles sur la carte, puis « Saisir une intervention ».");svg.scrollIntoView({behavior:"smooth",block:"center"});break;
+    case"m-meme":{if(!S.multi||!S.multi.length)break;const p0=S.parcelles.find(p=>p.id===S.multi[0]);if(!p0)break;const k=c=>String(c||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+      let n=0;parcsCamp().forEach(p=>{if(k(p.culture)===k(p0.culture)&&!S.multi.includes(p.id)){S.multi.push(p.id);n++}});drawMap();renderDrawbar();renderPanel();toast(n?`${n} parcelle${n>1?"s":""} ajoutée${n>1?"s":""}. Touchez-en une pour l'enlever.`:"Toutes les parcelles de cette culture sont déjà sélectionnées.");break}
     case"multi":S.draw=null;S.merge=null;S.cut=null;S.multi=S.multi?null:(S.sel&&S.sel.t==="p"?[S.sel.id]:[]);render();break;
     case"m-all":S.multi=parcsCamp().map(p=>p.id);render();break;
     case"m-none":S.multi=[];render();break;
