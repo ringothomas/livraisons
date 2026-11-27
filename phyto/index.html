@@ -1,0 +1,1756 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Carnet Phyto Onglevert</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#3E5D29">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carnet phyto">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : carte de l'exploitation à gauche (en haut sur téléphone), panneau de saisie à droite ; registre et produits en onglets */
+:root{
+  --bg:#ECEEE6; --surface:#F8F9F4; --ink:#1D2318; --muted:#5B6453; --line:#CBD0C0;
+  --accent:#3E5D29; --accent-ink:#F4F7EE; --warn:#8A5200; --warn-bg:#F6E6C4; --danger:#A3352B;
+  --map:#E2E6D8; --grid:#D3D8C7; --pos:#1E6BB0;
+  --k-colza:#E0BE2C; --k-ble:#D4AE6B; --k-orge:#C4BE78; --k-pdt:#9A8556; --k-bet:#B27489;
+  --k-lin:#7C9DC9; --k-mais:#E2934A; --k-prairie:#76A957; --k-leg:#97B97C; --k-autre:#AEB3A4;
+  --f-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141812; --surface:#1C2118; --ink:#E5E9DE; --muted:#9AA391; --line:#343B2E;
+  --accent:#9BC46C; --accent-ink:#141812; --warn:#E6B45E; --warn-bg:#3A2D15; --danger:#E3796D;
+  --map:#181D15; --grid:#242B1F; --pos:#6DB0EE;
+  --k-colza:#C9A81E; --k-ble:#B8925A; --k-orge:#A9A462; --k-pdt:#8A7650; --k-bet:#9E6479;
+  --k-lin:#6A89B3; --k-mais:#C77E3B; --k-prairie:#62914A; --k-leg:#80A06A; --k-autre:#80857A;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141812; --surface:#1C2118; --ink:#E5E9DE; --muted:#9AA391; --line:#343B2E;
+  --accent:#9BC46C; --accent-ink:#141812; --warn:#E6B45E; --warn-bg:#3A2D15; --danger:#E3796D;
+  --map:#181D15; --grid:#242B1F; --pos:#6DB0EE;
+  --k-colza:#C9A81E; --k-ble:#B8925A; --k-orge:#A9A462; --k-pdt:#8A7650; --k-bet:#9E6479;
+  --k-lin:#6A89B3; --k-mais:#C77E3B; --k-prairie:#62914A; --k-leg:#80A06A; --k-autre:#80857A;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{padding-inline:16px;padding-block:12px 32px;max-width:1360px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand strong{font-family:var(--f-display);font-size:1.6rem;letter-spacing:.01em;line-height:1;display:block;text-transform:uppercase}
+.brand small{color:var(--muted);font-size:.85rem}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--accent);position:relative;flex:none}
+.mark::before,.mark::after{content:"";position:absolute;left:7px;right:7px;height:3px;border-radius:2px;background:var(--accent-ink)}
+.mark::before{top:11px}.mark::after{top:19px;right:13px}
+.tabs{max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;flex:none;border:0;background:none;padding:6px 14px;border-radius:999px;cursor:pointer;font-weight:600;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.banner{border:1px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:var(--r);padding:10px 14px}
+
+.mapcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.maptb{display:flex;flex-wrap:wrap;gap:8px}
+.maptb .btn{display:inline-flex;align-items:center;gap:8px}
+.maptb svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round}
+.maptb .btn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#map.sat .ilot.msel,.ilot.msel{stroke:#FFE14D;stroke-width:3;stroke-dasharray:none;fill:#FFE14D;fill-opacity:.25}
+.carte{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;align-items:start}
+@media (max-width:860px){.carte{grid-template-columns:minmax(0,1fr)}}
+.mapwrap{position:relative;background:var(--map);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;height:clamp(340px,72vh,780px)}
+@media (max-width:860px){.mapwrap{height:clamp(300px,56vh,560px)}}
+#map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#map.drawing{cursor:crosshair}
+.maptools{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px}
+.maptools a{color:inherit;text-decoration:none}
+.maptools button,.maptools a{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;font-size:1.2rem;font-weight:600}
+.maptools svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.scale{position:absolute;left:10px;bottom:10px;font:500 .75rem var(--f-mono);color:var(--ink);display:flex;flex-direction:column;gap:2px;pointer-events:none}
+.scale i{display:block;height:6px;border:2px solid var(--ink);border-top:0}
+.drawbar{position:absolute;left:10px;right:58px;top:10px;background:var(--surface);border:1px solid var(--accent);border-radius:var(--r);padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.drawbar span{flex:1 1 180px;font-size:.9rem}
+.mapempty{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--muted);pointer-events:none}
+.mapempty b{display:block;font-family:var(--f-display);font-size:1.4rem;color:var(--ink);text-transform:uppercase}
+
+.attrib{position:absolute;right:8px;bottom:6px;font:500 .68rem var(--f-body);color:#fff;text-shadow:0 0 3px #000;pointer-events:none}
+#map.sat{background:#2B2F27}
+#map.sat .parc{stroke:#fff;stroke-opacity:.9;fill-opacity:.32;stroke-width:1.5}
+#map.sat .parc.sel{stroke:#FFE14D;fill-opacity:.45;stroke-width:3}
+#map.sat .parc.here{stroke:#6DB0EE;stroke-width:3}
+#map.sat .ilot{stroke:#fff}
+#map.sat .ilot.sel{stroke:#FFE14D;fill:#FFE14D}
+#map.sat .lbl{fill:#fff;stroke:#111}
+#map.sat .lbl2{fill:#E8EBE1}
+#map.sat ~ .scale{color:#fff}
+#map.sat ~ .scale i{border-color:#fff}
+.maptools button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.parc{stroke:var(--ink);stroke-opacity:.55;fill-opacity:.6;vector-effect:non-scaling-stroke;stroke-width:1}
+.parc.here{stroke:var(--pos);stroke-opacity:1;stroke-width:3}
+.parc.sel{stroke:var(--accent);stroke-opacity:1;stroke-width:3;fill-opacity:.8}
+.ilot{fill:none;fill-rule:evenodd;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4;vector-effect:non-scaling-stroke}
+.ilot.sel{stroke:var(--accent);stroke-width:3;fill:var(--accent);fill-opacity:.08}
+.lbl{fill:var(--ink);font-family:var(--f-display);font-weight:700;text-anchor:middle;paint-order:stroke;stroke:var(--map);stroke-linejoin:round;pointer-events:none}
+.lbl2{fill:var(--muted);font-family:var(--f-body);font-weight:500}
+.parc.msel{stroke:#FFE14D!important;stroke-width:3;stroke-opacity:1;fill-opacity:.75}
+.plist button.on{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.ck{width:18px;height:18px;border:2px solid var(--muted);border-radius:4px;display:inline-grid;place-items:center;flex:none;font-size:12px;line-height:1}
+.plist button.on .ck{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.card.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;border-color:var(--accent);box-shadow:0 4px 14px color-mix(in srgb,var(--ink) 12%,transparent)}
+.abar{display:flex;height:22px;border-radius:6px;overflow:hidden;gap:2px;background:var(--line)}
+.abar span{min-width:3px}
+.atable{min-width:520px}
+.atable th.r{text-align:right}
+.atable tr.tot td{border-top:2px solid var(--ink);background:var(--bg)}
+.atable .sw{vertical-align:-1px}
+.linkbtn{all:unset;cursor:pointer;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+.cult-autre{margin-top:6px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;width:100%}
+.plines{display:flex;flex-direction:column;gap:10px}
+.pline{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.pline .f input,.pline .f select{background:var(--surface)}
+.regbox{border:1px solid var(--line);border-radius:8px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;margin:0}
+.regbox legend{font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:0 4px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;display:flex;flex-direction:column;gap:2px;background:var(--bg)}
+.kpi span{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.kpi b{font-family:var(--f-display);font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi b small{font-family:var(--f-body);font-size:.8rem;font-weight:500;color:var(--muted)}
+.kpi small{color:var(--muted);font-size:.8rem}
+.kpi.bad{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--bg))}
+.kpi.bad b{color:var(--danger)}
+.ftable{min-width:900px}
+.ftable th.r{text-align:right}
+.mlist{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;align-items:center}
+.mrow input{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:5px 6px;width:100%;text-align:right;font-family:var(--f-mono);font-size:.85rem}
+.rpg{fill:transparent;stroke:#56B4D3;stroke-width:1.2;stroke-dasharray:5 3;vector-effect:non-scaling-stroke;pointer-events:none}
+#map.sat .rpg{stroke:#9FE3F5}
+.rpg.sel{stroke:#FFE14D;stroke-width:3;stroke-dasharray:none;fill:#FFE14D;fill-opacity:.22}
+.hist td,.hist th{padding:6px 8px}
+.cline{fill:none;stroke:#E5484D;stroke-width:3;stroke-dasharray:8 5;vector-effect:non-scaling-stroke}
+.cpt{fill:#E5484D;stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
+.cpiece{stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke;fill-opacity:.45}
+.dline{fill:var(--accent);fill-opacity:.15;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.dpt{fill:var(--accent);stroke:var(--surface);stroke-width:2;vector-effect:non-scaling-stroke}
+.acc{fill:var(--pos);fill-opacity:.15;stroke:var(--pos);stroke-opacity:.5;vector-effect:non-scaling-stroke}
+.me{fill:var(--pos);stroke:var(--surface);stroke-width:3;vector-effect:non-scaling-stroke}
+
+.panel{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h2,.sheet h2{font-family:var(--f-display);font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em;margin:0;line-height:1.1;text-wrap:balance}
+.card h3{margin:0;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.mono{font-family:var(--f-mono);font-size:.88em}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:.85rem;background:var(--bg)}
+.sw{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.gps{display:flex;gap:10px;align-items:flex-start}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:5px;flex:none;background:var(--muted)}
+.dot.on{background:var(--pos);box-shadow:0 0 0 4px color-mix(in srgb,var(--pos) 25%,transparent)}
+.dot.na{background:var(--warn)}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;line-height:1.2}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:none;border-color:transparent;color:var(--muted)}
+.btn.danger{color:var(--danger)}
+.btn.armed{background:var(--danger);border-color:var(--danger);color:var(--surface)}
+.btn.sm{padding:5px 10px;font-size:.88rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--pos);outline-offset:2px}
+.plist{display:flex;flex-direction:column;gap:2px}
+.plist button{all:unset;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px;border-radius:8px}
+.plist button:hover,.plist button:focus-visible{background:var(--bg)}
+.plist .n{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist .ha{font-family:var(--f-mono);font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.grp{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:8px 8px 2px}
+.steps{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-variant-numeric:tabular-nums}
+.ilist{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.ilist li{border-left:3px solid var(--line);padding-left:10px}
+.ilist .d{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+
+.sheet{position:fixed;inset:0;background:color-mix(in srgb,var(--ink) 40%,transparent);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.sheet-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;width:min(560px,100%);max-height:calc(100% - 8px);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+@media (max-width:600px){.sheet{align-items:flex-end;padding:0}.sheet-card{border-radius:14px 14px 0 0;max-height:92%;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
+form{display:flex;flex-direction:column;gap:12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f>span{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:9px 10px;width:100%;min-width:0}
+.f textarea{min-height:64px;resize:vertical}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:480px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;padding-top:4px}
+.foot .left{margin-right:auto}
+.info{border-radius:8px;padding:10px 12px;background:var(--bg);border:1px solid var(--line);font-size:.9rem;display:flex;flex-direction:column;gap:4px}
+.info.warn{background:var(--warn-bg);border-color:var(--warn)}
+.info b{font-weight:600}
+.prods{align-items:start}
+.tag{display:inline-flex;align-items:center;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:600;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--accent);border-color:var(--accent)}
+.tag.warn{color:var(--warn);border-color:var(--warn);background:var(--warn-bg)}
+.sugg{border:1px solid var(--line);border-radius:8px;background:var(--surface);max-height:340px;overflow:auto;display:flex;flex-direction:column}
+.sugg button{all:unset;cursor:pointer;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;padding:9px 10px;border-bottom:1px solid var(--line)}
+.sugg button:last-child{border-bottom:0}
+.sugg button:hover,.sugg button:focus-visible{background:var(--bg)}
+.sugg .n{flex:1 1 100%;min-width:0}
+.utable{min-width:560px;font-size:.84rem}
+.info details summary{cursor:pointer;color:var(--muted)}
+.namerow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;align-items:center}
+.total{font-family:var(--f-mono);font-size:1.05rem;font-variant-numeric:tabular-nums}
+
+.view-head{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+.view-head h2{font-family:var(--f-display);font-size:1.7rem;text-transform:uppercase;margin:0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.filters .f{width:auto}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.9rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;background:var(--bg);position:sticky;top:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--f-mono);font-size:.85rem;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.amm{font-family:var(--f-mono);font-size:.85rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.names{display:flex;flex-wrap:wrap;gap:6px}
+.names .chip b{font-weight:600}
+.empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30;max-width:calc(100% - 32px)}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+a{color:var(--accent)}
+.login{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;padding:24px}
+.logincard{width:min(100%,380px);display:flex;flex-direction:column;gap:12px;text-align:center}
+@media (max-width:600px){.maptb{display:grid;grid-template-columns:1fr 1fr;gap:6px}.maptb .btn{font-size:.85rem;padding:8px 10px;justify-content:flex-start}
+ .maptools button,.maptools a{width:44px;height:44px}.scale span{background:rgba(0,0,0,.35);color:#fff;padding:0 4px;border-radius:3px;align-self:flex-start}#map.sat~.scale i{border-color:#fff}}
+.logincard .mark{margin:0 auto;width:48px;height:48px}
+.logincard h1{font-family:var(--f-display);text-transform:uppercase;font-size:2rem;margin:0}
+.logincard p{margin:0}.logincard .f{text-align:left}
+.logincard input{font-size:1.1rem;padding:12px}
+.lgerr{color:var(--danger);font-weight:600}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><div><strong>Carnet phyto</strong><small>SCEA d'Onglevert</small></div></div>
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-act="view" data-view="carte" aria-selected="true">Carte</button>
+      <button role="tab" data-act="view" data-view="registre" aria-selected="false">Registre</button>
+      <button role="tab" data-act="view" data-view="fert" aria-selected="false">Fertilisation</button>
+      <button role="tab" data-act="view" data-view="assol" aria-selected="false">Assolement</button>
+      <button role="tab" data-act="view" data-view="produits" aria-selected="false">Produits</button>
+    </nav>
+  </header>
+  <div id="banner" class="banner" hidden></div>
+  <div id="netstat" class="banner" hidden></div>
+  <main>
+    <section id="v-carte" class="carte">
+      <div class="mapcol">
+      <div class="mapwrap">
+        <svg id="map" preserveAspectRatio="none" viewBox="-500 -500 1000 1000" role="img" aria-label="Carte des îlots et parcelles"></svg>
+        <div class="maptools">
+          <button data-act="zin" aria-label="Zoomer">+</button>
+          <button data-act="zout" aria-label="Dézoomer">−</button>
+          <button data-act="fit" aria-label="Voir toute l'exploitation"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          <button data-act="locate" aria-label="Me localiser"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+          <button id="rpgbtn" data-act="rpg" aria-pressed="false" aria-label="Parcelles voisines (RPG)" title="Parcelles voisines (RPG public)"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></button>
+          <button id="satbtn" data-act="sat" aria-pressed="true" aria-label="Photo aérienne" title="Photo aérienne / plan"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/></svg></button>
+        </div>
+        <div id="drawbar" class="drawbar" hidden></div>
+        <div id="mapempty" class="mapempty" hidden><div><b>Aucune parcelle pour l'instant</b>Importez vos îlots Telepac ou dessinez-les avec les boutons sous la carte.</div></div>
+        <div class="scale" id="scale"></div>
+        <div class="attrib" id="attrib">Photo © IGN BD ORTHO</div>
+      </div>
+      <div class="maptb" role="toolbar" aria-label="Contours">
+        <button class="btn" data-act="multi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M15 17l2 2 4-4"/></svg>Sélection multiple</button>
+        <button class="btn" data-act="draw" data-k="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l8-3 8 4-2 12-11 2z" stroke-dasharray="3 2"/></svg>Dessiner un îlot</button>
+        <button class="btn" data-act="draw" data-k="p"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l8-3 8 4-2 12-11 2z"/></svg>Dessiner une parcelle</button>
+        <button class="btn" data-act="cut"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 3M16 16L5 3"/></svg>Découper une parcelle</button>
+        <button class="btn" data-act="merge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="12"/><rect x="13" y="7" width="8" height="12"/><path d="M11 11h2"/></svg>Fusionner des îlots</button>
+        <button class="btn" data-act="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Importer</button>
+      </div>
+      </div>
+      <aside id="panel" class="panel"></aside>
+    </section>
+    <section id="v-registre" hidden></section>
+    <section id="v-fert" hidden></section>
+    <section id="v-assol" hidden></section>
+    <section id="v-produits" hidden></section>
+  </main>
+</div>
+<div id="sheet" class="sheet" hidden><div class="sheet-card" id="sheetcard" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" role="status"></div>
+<div id="login" class="login" hidden></div>
+
+
+<script src="polygon-clipping.umd.min.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr=(n,d=2)=>(n==null||isNaN(n))?"—":Number(n).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fdate=s=>{if(!s)return"—";const [y,m,d]=s.split("-");return `${d}/${m}/${y}`};
+const defCamp=()=>{const d=new Date();return d.getMonth()>=7?d.getFullYear()+1:d.getFullYear()};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+const S={ilots:[],parcelles:[],produits:[],interventions:[],fertilisations:[],ppf:[],couverts:[],reglages:[],loaded:0,dbOk:null,sel:null,pos:null,gps:"off",here:null,view:"carte",draw:null,pending:null,campagne:null,regCamp:"",regParc:"",imp:null};
+let db=null,downloads=null;
+const COLS=["ilots","parcelles","produits","interventions","fertilisations","ppf","couverts","reglages"];
+const REG=()=>S.reglages.find(r=>r.id==="exploitation")||{};
+
+/* ---------- géométrie ---------- */
+const flat=c=>c.flatMap(p=>[+(+p[0]).toFixed(7),+(+p[1]).toFixed(7)]);
+const unflat=f=>{const r=[];for(let i=0;i+1<(f||[]).length;i+=2)r.push([f[i],f[i+1]]);return r};
+let O=null;
+function setOrigin(lon,lat){O={lon,lat,kx:Math.cos(lat*Math.PI/180)*111320,ky:110540}}
+const P=c=>[(c[0]-O.lon)*O.kx,-(c[1]-O.lat)*O.ky];
+const U=(x,y)=>[x/O.kx+O.lon,-y/O.ky+O.lat];
+function allCoords(){const a=[];S.ilots.forEach(i=>a.push(...i.coords));S.parcelles.forEach(p=>a.push(...p.coords));return a}
+function ensureOrigin(){
+  if(O&&O.data)return false;
+  const a=allCoords();
+  if(a.length){let lo=0,la=0;a.forEach(c=>{lo+=c[0];la+=c[1]});setOrigin(lo/a.length,la/a.length);O.data=true;return true}
+  if(!O)setOrigin(1.60,50.82);
+  return false;
+}
+function pip(pt,poly){let ins=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>pt[1])!==(yj>pt[1]))&&(pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi))ins=!ins}return ins}
+function areaHa(coords){if(!coords||coords.length<3)return 0;const lat=coords[0][1],kx=Math.cos(lat*Math.PI/180)*111320,ky=110540;const p=coords.map(c=>[c[0]*kx,c[1]*ky]);let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s)/2/10000}
+function centroid(coords){let x=0,y=0;coords.forEach(c=>{x+=c[0];y+=c[1]});return[x/coords.length,y/coords.length]}
+let satOn=ls.get("cp-sat")!=="0";
+const tLon=(x,z)=>x/2**z*360-180, tLat=(y,z)=>Math.atan(Math.sinh(Math.PI*(1-2*y/2**z)))*180/Math.PI;
+const tXY=(lon,lat,z)=>[(lon+180)/360*2**z,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2*2**z];
+function satLayer(ppu){
+  if(!satOn||!O)return"";
+  const a=U(VB.x,VB.y),b=U(VB.x+VB.w,VB.y+VB.h);
+  const mPerPx=1/ppu,lat=O.lat;let z=Math.round(Math.log2(156543.03*Math.cos(lat*Math.PI/180)/mPerPx));z=Math.max(10,Math.min(19,z));
+  let p0,p1;for(;;){p0=tXY(a[0],a[1],z);p1=tXY(b[0],b[1],z);if((Math.floor(p1[0])-Math.floor(p0[0])+1)*(Math.floor(p1[1])-Math.floor(p0[1])+1)<=80||z<=10)break;z--}
+  const eps=VB.w/2000;let h="";
+  for(let x=Math.floor(p0[0]);x<=Math.floor(p1[0]);x++)for(let y=Math.floor(p0[1]);y<=Math.floor(p1[1]);y++){
+    const tl=P([tLon(x,z),tLat(y,z)]),br=P([tLon(x+1,z),tLat(y+1,z)]);
+    h+=`<image href="https://data.geopf.fr/wmts?SERVICE=WMTS&amp;REQUEST=GetTile&amp;VERSION=1.0.0&amp;LAYER=ORTHOIMAGERY.ORTHOPHOTOS&amp;STYLE=normal&amp;TILEMATRIXSET=PM&amp;FORMAT=image/jpeg&amp;TILEMATRIX=${z}&amp;TILEROW=${y}&amp;TILECOL=${x}" x="${tl[0]-eps}" y="${tl[1]-eps}" width="${br[0]-tl[0]+2*eps}" height="${br[1]-tl[1]+2*eps}" preserveAspectRatio="none"/>`}
+  return h}
+const pathD=coords=>coords.map((c,i)=>{const p=P(c);return(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("")+"Z";
+const ilotD=i=>pathD(i.coords)+(i.hcoords||[]).map(pathD).join("");
+const ilotHa=i=>Math.max(0,areaHa(i.coords)-(i.hcoords||[]).reduce((s,h)=>s+areaHa(h),0));
+const inIlot=(pt,i)=>pip(pt,i.coords)&&!(i.hcoords||[]).some(h=>pip(pt,h));
+
+/* Lambert 93 → WGS84 (exports Telepac) */
+function l93(x,y){const n=0.7256077650532670,c=11754255.426096,xs=700000,ys=12655612.049876,e=0.08181919104281579,lon0=3*Math.PI/180;
+  const R=Math.hypot(x-xs,y-ys),g=Math.atan((x-xs)/(ys-y)),lon=lon0+g/n,li=-1/n*Math.log(Math.abs(R/c));
+  let lat=2*Math.atan(Math.exp(li))-Math.PI/2;for(let i=0;i<8;i++){const es=e*Math.sin(lat);lat=2*Math.atan(Math.pow((1+es)/(1-es),e/2)*Math.exp(li))-Math.PI/2}
+  return[lon*180/Math.PI,lat*180/Math.PI]}
+
+/* ---------- cultures ---------- */
+const CULTURES=[["Céréales",["Blé tendre d'hiver","Blé tendre de printemps","Blé dur d'hiver","Orge d'hiver","Escourgeon","Orge de printemps","Avoine d'hiver","Avoine de printemps","Triticale","Seigle"]],
+  ["Oléagineux et plantes à fibres",["Colza d'hiver","Colza de printemps","Lin fibre d'hiver","Lin fibre de printemps","Tournesol","Chanvre"]],
+  ["Plantes sarclées",["Betterave sucrière","Pomme de terre","Maïs grain","Maïs ensilage","Chicorée"]],
+  ["Protéagineux",["Pois d'hiver","Pois de printemps","Féverole d'hiver","Féverole de printemps"]],
+  ["Fourrages et prairies",["Prairie temporaire","Prairie permanente","Ray-grass","Luzerne"]],
+  ["Autres surfaces",["Jachère","Interculture (CIPAN)","Surface non exploitée"]]];
+const CULT_ALL=CULTURES.flatMap(g=>g[1]);
+function cultSelect(id,val){
+  const v=(val||"").trim(),known=!v||CULT_ALL.includes(v);
+  return`<select id="${id}" data-cult required><option value="">— Choisir —</option>${known?"":`<option value="${esc(v)}" selected>${esc(v)} (actuelle)</option>`}${CULTURES.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(c=>`<option ${c===v?"selected":""}>${esc(c)}</option>`).join("")}</optgroup>`).join("")}<option value="__autre">Autre culture…</option></select><input id="${id}-autre" class="cult-autre" placeholder="Nom de la culture" hidden>`;
+}
+const OEPP=[[/bl[eé] tendre d.hiver|^bl[eé]$|froment/i,"TRZAW"],[/bl[eé] tendre de printemps/i,"TRZAS"],[/bl[eé] dur/i,"TRZDU"],[/orge d.hiver|escourgeon/i,"HORVW"],[/orge de printemps/i,"HORVS"],[/avoine/i,"AVESA"],[/triticale/i,"TTLSS"],[/seigle/i,"SECCE"],
+  [/colza d.hiver|^colza$/i,"BRSNW"],[/colza de printemps/i,"BRSNS"],[/\blin\b/i,"LIUUT"],[/tournesol/i,"HELAN"],[/chanvre/i,"CNISA"],[/betterave/i,"BEAVA"],[/pomme de terre/i,"SOLTU"],[/ma[iï]s/i,"ZEAMX"],[/chicor/i,"CICIN"],
+  [/pois/i,"PIBSX"],[/f[eé]verole/i,"VICFX"],[/luzerne/i,"MEDSA"],[/ray.?gras/i,"LOLSS"]];
+const oepp=c=>{for(const[r,k]of OEPP)if(r.test(c||""))return k;return""};
+const pad=(v,n)=>{v=String(v??"").trim();return/^\d+$/.test(v)?v.padStart(n,"0"):v};
+function locOf(pid){
+  const p=S.parcelles.find(q=>q.id===pid);if(!p)return null;const i=ilotOf(p.ilotId);
+  const m=/^p\d{4}-([^-]+)-(\d+)$/.exec(p.id);
+  if(i&&i.commune&&m&&String(i.nom)===m[1]&&/^\d+$/.test(String(i.nom)))return{ilot:pad(i.nom,4),parc:pad(m[2],3),commune:i.commune,lat:"",lon:""};
+  const c=centroid(p.coords);return{ilot:"",parc:"",commune:"",lat:c[1].toFixed(5),lon:c[0].toFixed(5)};
+}
+function cultVal(id){const s=$("#"+id);if(!s)return"";return s.value==="__autre"?($("#"+id+"-autre").value||"").trim():s.value.trim()}
+const KEYS=[[/colza/i,"--k-colza"],[/bl[eé]|froment/i,"--k-ble"],[/orge|escourgeon/i,"--k-orge"],[/pomme de terre|patate|pdt/i,"--k-pdt"],[/betterave/i,"--k-bet"],[/\blin\b/i,"--k-lin"],[/ma[iï]s/i,"--k-mais"],[/prairie|herbe|ray/i,"--k-prairie"],[/pois|f[eé]verole|haricot|l[eé]gum/i,"--k-leg"]];
+const kVar=c=>{for(const[r,v]of KEYS)if(r.test(c||""))return v;return"--k-autre"};
+const PAC={BTH:"Blé tendre d'hiver",BTP:"Blé tendre de printemps",BDH:"Blé dur d'hiver",ORH:"Orge d'hiver",ORP:"Orge de printemps",CZH:"Colza d'hiver",CZP:"Colza de printemps",PTC:"Pomme de terre",PTF:"Pomme de terre féculière",BTN:"Betterave sucrière",LIF:"Lin fibre",MIS:"Maïs",MIE:"Maïs ensilage",PPH:"Prairie permanente",PRL:"Prairie permanente",PTR:"Prairie temporaire",PHI:"Pois d'hiver",PPR:"Pois de printemps",FVL:"Féverole",TRN:"Tournesol",AVH:"Avoine d'hiver",AVP:"Avoine de printemps",TTH:"Triticale",SOJ:"Soja",JNO:"Jachère",JAC:"Jachère",SNE:"Surface non exploitée"};
+
+/* Dossier PAC Telepac (.xml) : lu par motifs, car les exports contiennent parfois des caractères invalides */
+function dpS(pts,tol){if(pts.length<3)return pts;const a=pts[0],b=pts[pts.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy);let dm=0,ix=0;
+  for(let i=1;i<pts.length-1;i++){const p=pts[i];const d=L===0?Math.hypot(p[0]-a[0],p[1]-a[1]):Math.abs(dy*p[0]-dx*p[1]+b[0]*a[1]-b[1]*a[0])/L;if(d>dm){dm=d;ix=i}}
+  return dm>tol?dpS(pts.slice(0,ix+1),tol).slice(0,-1).concat(dpS(pts.slice(ix),tol)):[a,b]}
+function ringXML(txt){const m=txt.match(/<gml:outerBoundaryIs>[\s\S]*?<gml:coordinates>([\s\S]*?)<\/gml:coordinates>/);if(!m)return null;
+  const pts=m[1].trim().split(/\s+/).map(s=>s.split(",").map(Number));const f=pts[0],l=pts[pts.length-1];if(f[0]===l[0]&&f[1]===l[1])pts.pop();
+  const h=Math.floor(pts.length/2);const s=dpS(pts.slice(0,h+1),.3).slice(0,-1).concat(dpS(pts.slice(h).concat([pts[0]]),.3).slice(0,-1));
+  return s.map(p=>{const q=Math.abs(p[0])>180?l93(p[0],p[1]):p;return[+q[0].toFixed(7),+q[1].toFixed(7)]})}
+function parseTelepac(T,fname){
+  const ym=(fname||"").match(/PAC[-_ ]?(\d{4})/i);const ilots=[],parcs=[];
+  for(const m of T.matchAll(/<ilot\b([^>]*)>([\s\S]*?)<\/ilot>/g)){
+    const num=(m[1].match(/numero-ilot="([^"]*)"/)||[])[1];if(!num)continue;
+    const g=ringXML(m[2].split("<parcelles")[0]),cm=(m[2].match(/<commune>(\w+)<\/commune>/)||[])[1]||"";if(g)ilots.push({num,coords:g,commune:cm});
+    for(const pm of m[2].matchAll(/<parcelle>([\s\S]*?)<\/parcelle>/g)){
+      const pn=(pm[1].match(/numero-parcelle="([^"]*)"/)||[])[1],code=((pm[1].match(/<code-culture>([^<]*)</)||[])[1]||"").trim(),gp=ringXML(pm[1]);
+      if(gp&&pn)parcs.push({ilot:num,num:pn,code,coords:gp})}}
+  return{camp:ym?+ym[1]:null,ilots,parcs};
+}
+
+/* ---------- données ---------- */
+/* ---------- base partagée en ligne (Supabase) ----------
+   Mêmes appels qu'avant (collection/doc/set/delete/onSnapshot) mais stockés dans Supabase,
+   avec copie locale pour travailler sans réseau et renvoi automatique des saisies en attente. */
+const SB_URL="https://sxiewmxfeqssiwfcvmxk.supabase.co",SB_KEY="sb_publishable_I11bg7iOanaDeaMS-8BEmA_VI9Mq51O";
+async function rpc(fn,args){
+  let r;try{r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)})}
+  catch(e){const er=new Error("réseau");er.code="unavailable";throw er}
+  if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}const er=new Error(m||("erreur "+r.status));er.code=/code invalide/.test(m)?"denied":(r.status>=500?"unavailable":"invalid_argument");throw er}
+  return r.json();
+}
+const newId=()=>{const a="abcdefghijklmnopqrstuvwxyz0123456789",b=crypto.getRandomValues(new Uint8Array(20));return[...b].map(x=>a[x%36]).join("")};
+function makeDb(code){
+  const K="cp-cache-v1",Q="cp-attente-v1";
+  let cache={},depuis=null,attente=[],timer=null,busy=false,ok=false;
+  const subs={};COLS.forEach(c=>{cache[c]={};subs[c]=[]});
+  try{const j=JSON.parse(ls.get(K)||"null");if(j&&j.cache){COLS.forEach(c=>cache[c]=j.cache[c]||{});depuis=j.depuis||null}}catch(e){}
+  try{attente=JSON.parse(ls.get(Q)||"[]")}catch(e){attente=[]}
+  const save=()=>{ls.set(K,JSON.stringify({cache,depuis}));ls.set(Q,JSON.stringify(attente))};
+  const snap=c=>({docs:Object.entries(cache[c]).map(([id,data])=>({id,data:()=>JSON.parse(JSON.stringify(data))}))});
+  const emit=cols=>cols.forEach(c=>subs[c].forEach(f=>{try{f(snap(c))}catch(e){console.error(e)}}));
+  const applyLocal=op=>{if(op.t==="set")cache[op.col][op.id]=op.data;else delete cache[op.col][op.id]};
+  async function flush(){
+    while(attente.length){const op=attente[0];
+      try{if(op.t==="set")await rpc("phyto_ecrire",{p_code:code,p_col:op.col,p_id:op.id,p_data:op.data});else await rpc("phyto_suppr",{p_code:code,p_col:op.col,p_id:op.id})}
+      catch(e){if(e.code==="unavailable")return false;if(e.code==="denied")throw e;console.warn("abandon",op,e)}
+      attente.shift();save()}
+    return true}
+  async function pull(){
+    if(busy)return;busy=true;
+    try{
+      await flush();
+      const since=depuis?new Date(new Date(depuis).getTime()-15000).toISOString():null;
+      const rows=await rpc("phyto_lire",{p_code:code,p_depuis:since});
+      if(!since){COLS.forEach(c=>cache[c]={})}
+      const touched=new Set(since?[]:COLS);
+      for(const r of rows){if(!cache[r.col])continue;touched.add(r.col);if(r.supprime)delete cache[r.col][r.id];else cache[r.col][r.id]=r.data;if(!depuis||r.maj_le>depuis)depuis=r.maj_le}
+      if(!depuis)depuis=new Date().toISOString();
+      attente.forEach(applyLocal); /* les saisies pas encore envoyées restent visibles */
+      save();setNet(true);if(touched.size)emit([...touched]);
+    }catch(e){if(e.code==="denied"){deconnecter("Le code d'accès n'est plus valable.");return}setNet(false)}
+    finally{busy=false}
+  }
+  const loop=()=>{clearTimeout(timer);timer=setTimeout(async()=>{if(document.visibilityState==="visible")await pull();loop()},attente.length?4000:6000)};
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull()});
+  addEventListener("online",()=>pull());
+  async function write(op){applyLocal(op);attente.push(op);save();emit([op.col]);pull();}
+  const api={
+    collection(c){return{
+      onSnapshot(cb){subs[c].push(cb);setTimeout(()=>cb(snap(c)),0);return()=>{subs[c]=subs[c].filter(f=>f!==cb)}},
+      doc(id){id=id||newId();return{id,
+        set:data=>write({t:"set",col:c,id,data:JSON.parse(JSON.stringify(data))}),
+        delete:()=>write({t:"del",col:c,id})}}}},
+    pull,attenteN:()=>attente.length,
+    async importer(docs){let n=0;for(let i=0;i<docs.length;i+=150){n+=await rpc("phyto_importer",{p_code:code,p_docs:docs.slice(i,i+150)})}depuis=null;await pull();return n},
+    dump(){const out=[];COLS.forEach(c=>Object.entries(cache[c]).forEach(([id,data])=>out.push({col:c,id,data})));return out},
+    stop(){clearTimeout(timer)}
+  };
+  pull().then(loop);
+  return api;
+}
+let netOk=true;
+function setNet(v){if(netOk===v)return;netOk=v;const b=$("#netstat");if(b){b.hidden=v;b.textContent=v?"":"Hors ligne : vos saisies sont gardées sur le téléphone et partiront dès que le réseau revient."}}
+function lireCode(){
+  const h=new URLSearchParams(location.hash.slice(1));const c=h.get("code");
+  if(c){ls.set("cp-code",c.trim());history.replaceState(null,"",location.pathname+location.search)}
+  return ls.get("cp-code")||"";
+}
+function deconnecter(msg){try{localStorage.removeItem("cp-code");localStorage.removeItem("cp-cache-v1");localStorage.removeItem("cp-attente-v1")}catch(e){}if(db)db.stop();db=null;ecranCode(msg)}
+function ecranCode(msg){
+  const el=$("#login");el.hidden=false;
+  el.innerHTML=`<form class="logincard" id="loginform"><span class="mark" aria-hidden="true"></span><h1>Carnet phyto</h1><p class="muted">SCEA d'Onglevert</p>
+    <label class="f"><span>Code d'accès</span><input id="lg-code" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="xxxx-xxxx-xxxx" class="mono"></label>
+    ${msg?`<p class="lgerr">${esc(msg)}</p>`:""}<button class="btn primary">Ouvrir le carnet</button>
+    <p class="small muted">Le code est demandé une seule fois sur ce téléphone.</p></form>`;
+  $("#loginform").addEventListener("submit",async e=>{e.preventDefault();const c=$("#lg-code").value.trim().toLowerCase();const btn=e.target.querySelector("button");btn.disabled=true;
+    try{const ok=await rpc("phyto_verifier",{p_code:c});if(!ok){btn.disabled=false;ecranCode("Code incorrect.");return}ls.set("cp-code",c);el.hidden=true;demarrer(c)}
+    catch(er){btn.disabled=false;toast("Pas de réseau pour vérifier le code. Réessayez.")}});
+}
+function demarrer(code){
+  db=makeDb(code);S.dbOk=true;S.loaded=0;
+  COLS.forEach(c=>{let first=true;
+    db.collection(c).onSnapshot(snap=>{
+      S[c]=snap.docs.map(d=>{const o={id:d.id,...d.data()};if(o.geom)o.coords=unflat(o.geom);if(Array.isArray(o.holes))o.hcoords=o.holes.map(h=>unflat(h.g||h));return o});
+      if(first){first=false;S.loaded++}
+      onData();
+    });
+  });
+}
+addEventListener("hashchange",()=>{if(new URLSearchParams(location.hash.slice(1)).get("code"))location.reload()});
+async function boot(){
+  downloads={save:({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:/\.json$/.test(filename)?"application/json":"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve()}};
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  const code=lireCode();
+  if(!code){ecranCode("");return}
+  demarrer(code);
+}
+function onData(){
+  if(S.campagne==null&&S.loaded>=2){
+    const cs=campagnes();const d=defCamp();
+    S.campagne=cs.includes(d)||!cs.length?d:Math.max(...cs);
+  }
+  if(ensureOrigin())fit();
+  if(S.sel&&!(S.sel.t==="p"?S.parcelles:S.ilots).some(x=>x.id===S.sel.id))S.sel=null;
+  if(S.pos)S.here=hitParc(S.pos.lon,S.pos.lat)?.id||null;
+  render();
+}
+const campagnes=()=>[...new Set(S.parcelles.map(p=>+p.campagne).filter(Boolean))].sort((a,b)=>b-a);
+const parcsCamp=()=>S.parcelles.filter(p=>+p.campagne===+S.campagne);
+const ilotOf=id=>S.ilots.find(i=>i.id===id);
+
+function errMsg(e){const c=e&&e.code;
+  if(c==="quota_exceeded")return"Stockage plein : supprimez d'anciennes données.";
+  if(c==="invalid_argument")return"Enregistrement refusé : vous n'avez pas le droit de modifier ce carnet.";
+  return"Enregistrement impossible pour le moment. Réessayez dans un instant."}
+async function put(col,id,data){
+  if(!db){toast("Enregistrement indisponible ici.");return null}
+  try{const ref=id?db.collection(col).doc(id):db.collection(col).doc();await ref.set(data);return ref.id}
+  catch(e){if(e&&e.code==="unavailable"){await new Promise(r=>setTimeout(r,600+Math.random()*600));try{const ref=id?db.collection(col).doc(id):db.collection(col).doc();await ref.set(data);return ref.id}catch(e2){toast(errMsg(e2));return null}}toast(errMsg(e));return null}
+}
+async function rm(col,id){try{await db.collection(col).doc(id).delete();return true}catch(e){toast(errMsg(e));return false}}
+
+/* ---------- carte ---------- */
+const svg=$("#map");
+let VB={x:-600,y:-600,w:1200,h:1200};
+const rect=()=>svg.getBoundingClientRect();
+function fixAspect(){const r=rect();if(r.width&&r.height){const cy=VB.y+VB.h/2;VB.h=VB.w*r.height/r.width;VB.y=cy-VB.h/2}}
+function fit(){
+  const r=rect();const asp=(r.height/r.width)||1;
+  const pts=(parcsCamp().length?parcsCamp().flatMap(p=>p.coords):[]).concat(...S.ilots.map(i=>i.coords));
+  if(!O||!pts.length){VB={x:-600,y:-600*asp,w:1200,h:1200*asp};return}
+  let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;pts.forEach(c=>{const p=P(c);x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+  const pad=Math.max(x1-x0,y1-y0)*.08+30;let w=x1-x0+2*pad,h=y1-y0+2*pad;if(h/w>asp)w=h/asp;else h=w*asp;
+  VB={x:(x0+x1)/2-w/2,y:(y0+y1)/2-h/2,w,h};
+}
+function toWorld(cx,cy){const r=rect();return[VB.x+(cx-r.left)/r.width*VB.w,VB.y+(cy-r.top)/r.height*VB.h]}
+function zoomAt(f,wx,wy){const nw=VB.w*f;if(nw<20||nw>200000)return;VB.x=wx-(wx-VB.x)*f;VB.y=wy-(wy-VB.y)*f;VB.w=nw;VB.h*=f;drawMap()}
+
+function drawMap(){
+  ensureOrigin();
+  svg.setAttribute("viewBox",`${VB.x} ${VB.y} ${VB.w} ${VB.h}`);
+  svg.classList.toggle("drawing",!!S.draw);
+  const rr=rect(),ppu=rr.width?rr.width/VB.w:1,fs=13/ppu,parcs=parcsCamp();let h=satLayer(ppu)+rpgLayer();
+  svg.classList.toggle("sat",satOn);$("#attrib").hidden=!satOn;
+  const box=co=>{let x0=1e12,y0=1e12,x1=-1e12,y1=-1e12;co.forEach(c=>{const p=P(c);x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});return{w:(x1-x0)*ppu,h:(y1-y0)*ppu}};
+  parcs.slice().sort((a,b)=>areaHa(b.coords)-areaHa(a.coords)).forEach(p=>{
+    const cls=["parc",S.multi&&S.multi.includes(p.id)?"msel":((S.sel&&S.sel.t==="p"&&S.sel.id===p.id)||(S.cut&&S.cut.pid===p.id)?"sel":""),S.here===p.id?"here":""].join(" ");
+    h+=`<path class="${cls}" d="${pathD(p.coords)}" style="fill:var(${kVar(p.culture)})"/>`});
+  S.ilots.forEach(i=>{h+=`<path class="ilot ${S.merge&&S.merge.includes(i.id)?"msel":S.sel&&S.sel.t==="i"&&S.sel.id===i.id?"sel":""}" d="${ilotD(i)}"/>`});
+  const sw=fs*.25;
+  parcs.forEach(p=>{const b=box(p.coords),isSel=S.sel&&S.sel.t==="p"&&S.sel.id===p.id;
+    if(!isSel&&(b.w<74||b.h<20))return;
+    const c=P(centroid(p.coords)),cult=isSel||(b.w>110&&b.h>42);
+    h+=`<text class="lbl" x="${c[0]}" y="${c[1]-(cult?fs*.35:-fs*.35)}" font-size="${fs}" stroke-width="${sw}">${esc(p.nom)}${cult?`<tspan class="lbl2" x="${c[0]}" dy="${fs*1.1}" font-size="${fs*.85}">${esc(p.culture||"")}</tspan>`:""}</text>`});
+  S.ilots.forEach(i=>{if(parcs.some(p=>p.ilotId===i.id))return;const b=box(i.coords);if(b.w<50||b.h<18)return;const c=P(centroid(i.coords));
+    h+=`<text class="lbl" x="${c[0]}" y="${c[1]+fs*.35}" font-size="${fs}" stroke-width="${sw}">Îlot ${esc(i.nom)}</text>`});
+  if(S.cut&&S.cut.pieces){const cols=["#E5484D","#3E8ED0","#F5A524","#8E4EC6","#30A46C"];
+    S.cut.pieces.forEach((pc,k)=>{h+=`<path class="cpiece" d="${pathD(pc)}" style="fill:${cols[k%5]}"/>`;const c=P(centroid(pc));h+=`<text class="lbl" x="${c[0]}" y="${c[1]+fs*.4}" font-size="${fs*1.4}" stroke-width="${sw}">${k+1}</text>`})}
+  else if(S.cut&&S.cut.pts.length){const pp=S.cut.pts.map(P);
+    h+=`<path class="cline" d="${pp.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("")}"/>`;pp.forEach(p=>{h+=`<circle class="cpt" cx="${p[0]}" cy="${p[1]}" r="${VB.w/150}"/>`})}
+  if(S.draw&&S.draw.pts.length){const pp=S.draw.pts.map(P);
+    h+=`<path class="dline" d="${pp.map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join("")}${pp.length>2?"Z":""}"/>`;
+    pp.forEach(p=>{h+=`<circle class="dpt" cx="${p[0]}" cy="${p[1]}" r="${VB.w/140}"/>`})}
+  if(S.pos){const p=P([S.pos.lon,S.pos.lat]);h+=`<circle class="acc" cx="${p[0]}" cy="${p[1]}" r="${Math.max(S.pos.acc||0,1)}"/><circle class="me" cx="${p[0]}" cy="${p[1]}" r="${VB.w/110}"/>`}
+  svg.innerHTML=h;
+  $("#mapempty").hidden=!!(S.ilots.length||parcs.length||S.draw)||S.loaded<2;
+  const r=rect();if(r.width){const mpp=VB.w/r.width,target=mpp*90;
+    const nice=[5,10,20,50,100,200,500,1000,2000,5000,10000].find(n=>n>=target)||10000;
+    $("#scale").innerHTML=`<span>${nice>=1000?nice/1000+" km":nice+" m"}</span><i style="width:${(nice/mpp).toFixed(0)}px"></i>`}
+}
+
+/* gestes : glisser, pincer, molette, toucher */
+const ptr=new Map();let moved=0,pinch=null;
+svg.addEventListener("pointerdown",e=>{svg.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;
+  if(ptr.size===2){const [a,b]=[...ptr.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+svg.addEventListener("pointermove",e=>{const o=ptr.get(e.pointerId);if(!o)return;
+  if(ptr.size===1){const r=rect(),dx=e.clientX-o.x,dy=e.clientY-o.y;moved+=Math.abs(dx)+Math.abs(dy);VB.x-=dx*VB.w/r.width;VB.y-=dy*VB.h/r.height;o.x=e.clientX;o.y=e.clientY;drawMap()}
+  else if(ptr.size===2&&pinch){o.x=e.clientX;o.y=e.clientY;const [a,b]=[...ptr.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);moved=99;
+    if(d>0){const w=toWorld((a.x+b.x)/2,(a.y+b.y)/2);zoomAt(pinch.d/d,w[0],w[1]);pinch.d=d}}});
+function endPtr(e){if(!ptr.has(e.pointerId))return;const single=ptr.size===1;ptr.delete(e.pointerId);if(ptr.size<2)pinch=null;if(single&&moved<8&&e.type==="pointerup")tap(e.clientX,e.clientY)}
+svg.addEventListener("pointerup",endPtr);svg.addEventListener("pointercancel",endPtr);
+svg.addEventListener("wheel",e=>{e.preventDefault();const w=toWorld(e.clientX,e.clientY);zoomAt(e.deltaY>0?1.18:1/1.18,w[0],w[1])},{passive:false});
+function hitParc(lon,lat){const hits=parcsCamp().filter(p=>pip([lon,lat],p.coords));hits.sort((a,b)=>areaHa(a.coords)-areaHa(b.coords));return hits[0]||null}
+function tap(cx,cy){
+  const w=toWorld(cx,cy),ll=U(w[0],w[1]);
+  if(S.draw){S.draw.pts.push(ll);drawMap();renderDrawbar();return}
+  if(S.multi){const p=hitParc(ll[0],ll[1]);if(p){toggleMulti(p.id)}else toast("Touchez l'intérieur d'une parcelle.");return}
+  if(S.cut){
+    if(S.cut.pieces)return;
+    if(!S.cut.pid){const p=hitParc(ll[0],ll[1]);if(p){S.cut.pid=p.id;drawMap();renderDrawbar()}else toast("Touchez l'intérieur d'une parcelle.");return}
+    S.cut.pts.push(ll);drawMap();renderDrawbar();return}
+  if(S.merge){const hits=S.ilots.filter(i=>inIlot(ll,i)).sort((a,b)=>ilotHa(a)-ilotHa(b));
+    if(hits.length){const id=hits[0].id,k=S.merge.indexOf(id);if(k>=0)S.merge.splice(k,1);else S.merge.push(id);drawMap();renderDrawbar()}
+    else toast("Touchez l'intérieur d'un îlot.");return}
+  const p=hitParc(ll[0],ll[1]);
+  if(p){S.sel={t:"p",id:p.id}}else{const i=S.ilots.find(i=>inIlot(ll,i));S.sel=i?{t:"i",id:i.id}:null;
+    if(!i&&rpgOn&&RPG&&openRPG(ll)){render();return}}
+  render();
+  if(S.sel&&matchMedia("(max-width:860px)").matches)$("#panel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+new ResizeObserver(()=>{fixAspect();drawMap()}).observe(svg);
+
+/* GPS */
+let watchId=null;
+function locate(){
+  if(S.pos){const p=P([S.pos.lon,S.pos.lat]);VB.x=p[0]-VB.w/2;VB.y=p[1]-VB.h/2;drawMap();return}
+  if(!navigator.geolocation){S.gps="na";render();return}
+  S.gps="wait";render();
+  try{watchId=navigator.geolocation.watchPosition(p=>{
+      const first=!S.pos;S.pos={lon:p.coords.longitude,lat:p.coords.latitude,acc:p.coords.accuracy};S.gps="on";
+      const h=hitParc(S.pos.lon,S.pos.lat);S.here=h?h.id:null;
+      if(first){if(h)S.sel={t:"p",id:h.id};const q=P([S.pos.lon,S.pos.lat]);if(q[0]<VB.x||q[0]>VB.x+VB.w||q[1]<VB.y||q[1]>VB.y+VB.h){VB.x=q[0]-VB.w/2;VB.y=q[1]-VB.h/2}}
+      if(S.draw)renderDrawbar();
+      render()},
+    ()=>{S.gps="na";render()},{enableHighAccuracy:true,maximumAge:4000,timeout:20000})}
+  catch(e){S.gps="na";render()}
+}
+
+/* ---------- rendu ---------- */
+function render(){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.view===S.view)));
+  ["carte","registre","fert","assol","produits"].forEach(v=>$("#v-"+v).hidden=S.view!==v);
+  const bn=$("#banner");
+  if(S.dbOk===false){bn.hidden=false;bn.textContent="Enregistrement indisponible : rechargez la page."}
+  else bn.hidden=true;
+  if(S.view==="carte"){drawMap();renderPanel();renderDrawbar()}
+  if(S.view==="registre")renderRegistre();
+  if(S.view==="produits")renderProduits();
+  if(S.view==="assol")renderAssol();
+  if(S.view==="fert")renderFert();
+}
+
+function campSelect(id,val,extra){
+  const cs=new Set(campagnes());cs.add(defCamp());cs.add(+S.campagne||defCamp());(extra||[]).forEach(x=>cs.add(x));
+  return `<select id="${id}">${[...cs].filter(Boolean).sort((a,b)=>b-a).map(c=>`<option value="${c}" ${+c===+val?"selected":""}>Récolte ${c}</option>`).join("")}</select>`;
+}
+
+function renderPanel(){
+  const el=$("#panel");
+  if(S.dbOk&&S.loaded<4){el.innerHTML=`<div class="card"><p class="muted">Chargement du carnet…</p></div>`;return}
+  const parcs=parcsCamp();let h="";
+  // campagne
+  h+=`<div class="card"><div class="row between"><label class="f" style="flex:1"><span>Campagne</span>${campSelect("camp",S.campagne)}</label>
+      <div class="small muted" style="align-self:end;padding-bottom:9px">${parcs.length} parcelle${parcs.length>1?"s":""} · ${fr(parcs.reduce((s,p)=>s+areaHa(p.coords),0))} ha</div></div>`;
+  const prev=campagnes().filter(c=>c<S.campagne)[0];
+  if(!parcs.length&&prev)h+=`<button class="btn sm" data-act="copy-camp" data-c="${prev}">Reprendre les contours de la récolte ${prev}</button>`;
+  h+=`</div>`;
+  // GPS
+  const g=S.gps,here=S.here&&S.parcelles.find(p=>p.id===S.here);
+  let gt="";
+  if(g==="off")gt=`<div><b>Position non activée</b><div class="small muted">Activez le GPS pour trouver la parcelle où vous êtes.</div></div><button class="btn sm" data-act="locate">Me localiser</button>`;
+  else if(g==="wait")gt=`<div><b>Recherche du signal…</b><div class="small muted">Patientez quelques secondes en plein champ.</div></div>`;
+  else if(g==="na")gt=`<div><b>GPS indisponible ici</b><div class="small muted">Touchez la parcelle sur la carte pour la choisir.</div></div>`;
+  else gt=here?`<div><b>Vous êtes sur ${esc(here.nom)}</b><div class="small muted">${esc(here.culture)} · précision ± ${Math.round(S.pos.acc)} m</div></div><button class="btn sm primary" data-act="new-int" data-id="${here.id}">Saisir ici</button>`
+    :`<div><b>Hors parcelle enregistrée</b><div class="small muted">Précision ± ${Math.round(S.pos.acc)} m. Touchez la carte pour choisir.</div></div>`;
+  h+=`<div class="card"><div class="gps"><span class="dot ${g==="on"?"on":g==="na"?"na":""}"></span><div class="row between" style="flex:1">${gt}</div></div></div>`;
+  // sélection
+  if(S.sel&&S.sel.t==="p"){const p=S.parcelles.find(x=>x.id===S.sel.id);if(p)h+=parcCard(p)}
+  else if(S.sel&&S.sel.t==="i"){const i=ilotOf(S.sel.id);if(i)h+=ilotCard(i)}
+  // liste
+  if(!S.ilots.length&&!S.parcelles.length){
+    h+=`<div class="card"><h2>Démarrer le carnet</h2><ol class="steps">
+      <li>Importez vos îlots depuis Telepac (dossier PAC .xml), ou dessinez-les avec les boutons sous la carte.</li>
+      <li>Découpez chaque îlot en parcelles selon vos cultures.</li>
+      <li>Ajoutez vos produits dans l'onglet Produits avec leur n° AMM et leurs noms Unéal, Vasken…</li>
+      <li>Au champ, touchez la parcelle ou laissez le GPS la trouver, puis saisissez l'intervention.</li></ol></div>`;
+  }else if(parcs.length||S.ilots.length){
+    let l="";
+    if(S.multi){const ps=S.multi.map(id=>S.parcelles.find(p=>p.id===id)).filter(Boolean),n=ps.length;
+      l+=`<div class="card sticky"><div class="row between"><b>${n?`${n} parcelle${n>1?"s":""} · ${fr(ps.reduce((s,p)=>s+areaHa(p.coords),0))} ha`:"Cochez les parcelles"}</b><button class="btn sm ghost" data-act="m-end">Terminer</button></div>
+        <div class="row"><button class="btn sm primary" data-act="m-int" ${n?"":"disabled"}>Saisir une intervention</button><button class="btn sm" data-act="m-ferti" ${n?"":"disabled"}>Apport d'engrais</button><button class="btn sm" data-act="m-ppf" ${n?"":"disabled"}>Plan de fumure</button><button class="btn sm" data-act="m-cult" ${n?"":"disabled"}>Changer la culture</button><button class="btn sm" data-act="m-all">Tout</button>${n?`<button class="btn sm ghost" data-act="m-none">Vider</button>`:""}</div></div>`}
+    l+=`<div class="card"><h3>Parcelles — récolte ${esc(S.campagne)}</h3><div class="plist">`;
+    const groups=new Map();parcs.forEach(p=>{const k=p.ilotId||"";if(!groups.has(k))groups.set(k,[]);groups.get(k).push(p)});
+    const keys=[...groups.keys()].sort((a,b)=>(ilotOf(a)?.nom||"zz").localeCompare(ilotOf(b)?.nom||"zz","fr",{numeric:true}));
+    keys.forEach(k=>{l+=`<div class="grp">${k&&ilotOf(k)?"Îlot "+esc(ilotOf(k).nom):"Hors îlot"}</div>`;
+      groups.get(k).sort((a,b)=>a.nom.localeCompare(b.nom,"fr",{numeric:true})).forEach(p=>{
+        const on=S.multi&&S.multi.includes(p.id);
+        l+=`<button data-act="sel-p" data-id="${p.id}" class="${on?"on":""}" ${S.multi?`aria-pressed="${on}"`:""}>${S.multi?`<span class="ck" aria-hidden="true">${on?"✓":""}</span>`:`<span class="sw" style="background:var(${kVar(p.culture)})"></span>`}<span class="n">${esc(p.nom)} <span class="muted small">· ${esc(p.culture)}</span></span><span class="ha">${fr(areaHa(p.coords))} ha</span></button>`})});
+    const libres=S.ilots.filter(i=>!parcs.some(p=>p.ilotId===i.id));
+    if(libres.length){l+=`<div class="grp">Îlots sans parcelle cette campagne</div>`;
+      libres.sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr",{numeric:true})).forEach(i=>{l+=`<button data-act="sel-i" data-id="${i.id}"><span class="sw" style="border:2px dashed var(--ink)"></span><span class="n">Îlot ${esc(i.nom)}</span><span class="ha">${fr(ilotHa(i))} ha</span></button>`})}
+    h+=l+`</div></div>`;
+  }
+  el.innerHTML=h;
+}
+function intsOf(pid){return S.interventions.filter(x=>x.parcelleId===pid).sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0))}
+function parcCard(p){
+  const i=ilotOf(p.ilotId),ints=intsOf(p.id);
+  return `<div class="card" style="border-color:var(--accent)"><div class="row between"><h2>${esc(p.nom)}</h2><button class="btn ghost sm" data-act="desel" aria-label="Fermer">Fermer</button></div>
+   <div class="row"><span class="chip"><span class="sw" style="background:var(${kVar(p.culture)})"></span>${esc(p.culture)}</span>${i?`<span class="chip">Îlot ${esc(i.nom)}</span>`:""}<span class="chip mono">${fr(areaHa(p.coords))} ha</span></div>
+   <div class="row"><button class="btn primary" data-act="new-int" data-id="${p.id}">Ajouter une intervention</button><button class="btn" data-act="f-ap" data-id="${p.id}">Apport d'engrais</button><button class="btn" data-act="edit-p" data-id="${p.id}">Modifier</button></div>
+   ${(()=>{const f=ppfOf(p.id),s=nSum(p.id);return`<div class="row small"><span class="muted">Azote :</span> ${f&&f.doseN!==""&&f.doseN!=null?`prévu <b>${fr(+f.doseN,0)}</b> · apporté <b>${fr(s.min+s.org,0)}</b> kg N/ha`:`<span class="tag warn">plan de fumure à faire</span>`} <button class="btn sm ghost" data-act="f-ppf" data-id="${p.id}">Plan de fumure</button></div>`})()}
+   <h3>Interventions de la campagne</h3>
+   ${ints.length?`<ul class="ilist">${ints.slice(0,6).map(x=>`<li><div class="d">${fdate(x.date)}</div><div><b>${esc(x.nomCommercial)}</b> · ${fr(x.dose,2)} ${esc(x.unite)}</div><div class="small muted">${esc(x.cible||"")}</div></li>`).join("")}</ul>${ints.length>6?`<button class="btn ghost sm" data-act="reg-parc" data-id="${p.id}">Voir les ${ints.length} interventions</button>`:""}`:`<p class="small muted">Aucune intervention enregistrée sur cette parcelle.</p>`}
+  </div>`;
+}
+function ilotCard(i){
+  return `<div class="card" style="border-color:var(--accent)"><div class="row between"><h2>Îlot ${esc(i.nom)}</h2><button class="btn ghost sm" data-act="desel">Fermer</button></div>
+   <div class="row"><span class="chip mono">${fr(ilotHa(i))} ha</span></div>
+   <p class="small muted">Créez les parcelles de la récolte ${esc(S.campagne)} dans cet îlot.</p>
+   <div class="row"><button class="btn primary" data-act="parc-ilot" data-id="${i.id}">Une parcelle sur tout l'îlot</button><button class="btn" data-act="draw" data-k="p">Dessiner une parcelle</button><button class="btn ghost" data-act="edit-i" data-id="${i.id}">Modifier l'îlot</button></div></div>`;
+}
+function renderDrawbar(){
+  const b=$("#drawbar");
+  document.querySelectorAll('.maptb [data-act="merge"]').forEach(x=>x.classList.toggle("on",!!S.merge));
+  document.querySelectorAll('.maptb [data-act="cut"]').forEach(x=>x.classList.toggle("on",!!S.cut));
+  document.querySelectorAll('.maptb [data-act="multi"]').forEach(x=>x.classList.toggle("on",!!S.multi));
+  if(S.multi){const ps=S.multi.map(id=>S.parcelles.find(p=>p.id===id)).filter(Boolean),n=ps.length,ha=ps.reduce((s,p)=>s+areaHa(p.coords),0);b.hidden=false;
+    b.innerHTML=`<span><b>Sélection multiple</b> · ${n?`${n} parcelle${n>1?"s":""} · ${fr(ha)} ha`:"touchez les parcelles sur la carte ou dans la liste"}</span>
+      <button class="btn sm primary" data-act="m-int" ${n?"":"disabled"}>Saisir une intervention</button>
+      <button class="btn sm" data-act="m-ferti" ${n?"":"disabled"}>Apport d'engrais</button>
+      <button class="btn sm" data-act="m-ppf" ${n?"":"disabled"}>Plan de fumure</button>
+      <button class="btn sm" data-act="m-cult" ${n?"":"disabled"}>Changer la culture</button>
+      <button class="btn sm" data-act="m-all">Tout sélectionner</button>
+      ${n?`<button class="btn sm ghost" data-act="m-none">Vider</button>`:""}
+      <button class="btn sm ghost" data-act="m-end">Terminer</button>`;return}
+  if(S.cut){b.hidden=false;const p=S.parcelles.find(x=>x.id===S.cut.pid),n=S.cut.pts.length;
+    if(!p)b.innerHTML=`<span><b>Découpe</b> · touchez la parcelle à découper</span><button class="btn sm ghost" data-act="c-cancel">Annuler</button>`;
+    else if(S.cut.pieces)b.innerHTML=`<span><b>Découpe de ${esc(p.nom)}</b> · ${S.cut.pieces.length} morceaux</span><button class="btn sm ghost" data-act="c-cancel">Annuler</button>`;
+    else b.innerHTML=`<span><b>Découpe de ${esc(p.nom)}</b> · touchez la carte pour tracer la ligne de coupe, en commençant et en finissant à l'extérieur de la parcelle (${n} point${n>1?"s":""})</span>
+      <button class="btn sm" data-act="c-undo" ${n?"":"disabled"}>Retirer le dernier</button>
+      ${S.pos?`<button class="btn sm" data-act="c-gps">Point à ma position</button>`:""}
+      <button class="btn sm primary" data-act="c-go" ${n>=2?"":"disabled"}>Découper</button>
+      <button class="btn sm ghost" data-act="c-cancel">Annuler</button>`;
+    return}
+  document.querySelectorAll('.maptb [data-act="draw"]').forEach(x=>x.classList.toggle("on",!!S.draw&&S.draw.k===x.dataset.k));
+  if(S.merge){const n=S.merge.length,ha=S.merge.reduce((s,id)=>s+areaHa((ilotOf(id)||{}).coords||[]),0);b.hidden=false;
+    b.innerHTML=`<span><b>Fusion d'îlots</b> · touchez les îlots voisins à fusionner${n?` : ${S.merge.map(id=>"îlot "+esc((ilotOf(id)||{}).nom)).join(", ")} (${fr(ha)} ha)`:""}</span>
+     <button class="btn sm primary" data-act="m-go" ${n>=2?"":"disabled"}>Fusionner</button>
+     <button class="btn sm ghost" data-act="m-cancel">Annuler</button>`;return}
+  if(!S.draw){b.hidden=true;return}
+  b.hidden=false;const n=S.draw.pts.length;
+  b.innerHTML=`<span><b>${S.draw.k==="i"?"Nouvel îlot":"Nouvelle parcelle"}</b> · touchez la carte pour poser les coins (${n} point${n>1?"s":""})</span>
+   <button class="btn sm" data-act="d-undo" ${n?"":"disabled"}>Retirer le dernier</button>
+   ${S.pos?`<button class="btn sm" data-act="d-gps">Point à ma position</button>`:""}
+   <button class="btn sm primary" data-act="d-done" ${n>=3?"":"disabled"}>Terminer</button>
+   <button class="btn sm ghost" data-act="d-cancel">Abandonner</button>`;
+}
+
+/* ---------- registre ---------- */
+/* ---------- parcelles voisines (RPG public anonyme) ---------- */
+const RPG_GRP={"1":"Blé tendre","2":"Maïs grain et ensilage","3":"Orge","4":"Autres céréales","5":"Colza","6":"Tournesol","7":"Autres oléagineux","8":"Protéagineux","9":"Plantes à fibres","11":"Gel (sans production)","14":"Riz","15":"Légumineuses à grains","16":"Fourrage","17":"Estives et landes","18":"Prairies permanentes","19":"Prairies temporaires","20":"Vergers","21":"Vignes","22":"Fruits à coque","23":"Oliviers","24":"Autres cultures industrielles","25":"Légumes ou fleurs","26":"Canne à sucre","28":"Divers"};
+const RPG_LAB={AVH:"Avoine d'hiver",AVP:"Avoine de printemps",BDH:"Blé dur d'hiver",BDP:"Blé dur de printemps",BTH:"Blé tendre d'hiver",BTP:"Blé tendre de printemps",BTN:"Betterave sucrière",BVF:"Betterave fourragère",CZH:"Colza d'hiver",EPE:"Épeautre",LIF:"Lin fibre",LIP:"Lin de printemps",ORH:"Orge d'hiver",ORP:"Orge de printemps",TTH:"Triticale d'hiver",SGH:"Seigle d'hiver",SGP:"Seigle de printemps",MIS:"Maïs grain",MIE:"Maïs ensilage",PTC:"Pomme de terre",PPR:"Pois de printemps",FVL:"Féverole",LUZ:"Luzerne",LUD:"Luzerne déshydratée",RGA:"Ray-grass",DTY:"Dactyle",FET:"Fétuque",TRE:"Trèfle",VES:"Vesce",LEC:"Lentille",HAR:"Haricot",CAR:"Carotte",OIG:"Oignon",POR:"Poireau",AIL:"Ail",NVT:"Navet",FRA:"Fraise",MOT:"Moutarde",SOG:"Sorgho",PPH:"Prairie permanente",PTR:"Prairie temporaire",PRL:"Prairie en rotation longue",MLG:"Mélange légumineuses et graminées",J5M:"Jachère de 5 ans ou moins",J6P:"Jachère de 6 ans ou plus",SNE:"Surface non exploitée",BOR:"Bordure de champ",BTA:"Bande tampon",SBO:"Surface boisée",VRG:"Verger"};
+const RPG_MAP={BTH:"Blé tendre d'hiver",BTP:"Blé tendre de printemps",BDH:"Blé dur d'hiver",ORH:"Orge d'hiver",ORP:"Orge de printemps",AVH:"Avoine d'hiver",AVP:"Avoine de printemps",TTH:"Triticale",SGH:"Seigle",SGP:"Seigle",CZH:"Colza d'hiver",BTN:"Betterave sucrière",PTC:"Pomme de terre",MIS:"Maïs grain",MIE:"Maïs ensilage",PPR:"Pois de printemps",PTR:"Prairie temporaire",PRL:"Prairie temporaire",PPH:"Prairie permanente",RGA:"Ray-grass",LUZ:"Luzerne",J5M:"Jachère",J6P:"Jachère",SNE:"Surface non exploitée"};
+const rpgLab=(c,g)=>RPG_LAB[c]||(c?`${c} (${RPG_GRP[g]||"autre"})`:"—");
+let RPG=null,rpgOn=ls.get("cp-rpg")==="1",rpgLoading=false,rpgSel=null;
+async function loadRPG(){if(RPG||rpgLoading)return;rpgLoading=true;
+  try{const r=await fetch("rpg.json");if(!r.ok)throw 0;const d=await r.json();
+    const L={};d.years.forEach(y=>{L[y]=d.L[y].map(a=>{const parts=a[3].map(unflat);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;parts.forEach(p=>p.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}));
+      return{code:a[0],grp:a[1],surf:a[2],parts,bb:[x0,y0,x1,y1],d1:a[4],d2:a[5]}})});
+    RPG={years:d.years,L};}catch(e){toast("Parcelles voisines indisponibles.");rpgOn=false}
+  rpgLoading=false;drawMap()}
+const rpgLatest=()=>RPG?RPG.years[0]:null;
+function rpgAt(y,ll){if(!RPG||!RPG.L[y])return null;return RPG.L[y].find(f=>ll[0]>=f.bb[0]&&ll[0]<=f.bb[2]&&ll[1]>=f.bb[1]&&ll[1]<=f.bb[3]&&f.parts.some(p=>pip(ll,p)))||null}
+function rpgLayer(){
+  if(!rpgOn||!RPG||!O)return"";const a=U(VB.x,VB.y),b=U(VB.x+VB.w,VB.y+VB.h),y=rpgLatest();let h="";
+  RPG.L[y].forEach(f=>{if(f.bb[2]<a[0]||f.bb[0]>b[0]||f.bb[3]<b[1]||f.bb[1]>a[1])return;h+=`<path class="rpg ${rpgSel===f?"sel":""}" d="${f.parts.map(pathD).join("")}"/>`});
+  return h}
+function openRPG(ll){
+  const y0=rpgLatest(),f=rpgAt(y0,ll);if(!f)return false;rpgSel=f;S.rpgPt=ll;drawMap();
+  const hist=RPG.years.map(y=>{const g=rpgAt(y,ll);return`<tr><td class="num">${y}</td><td>${g?esc(rpgLab(g.code,g.grp)):"<span class='muted'>non déclarée</span>"}${g&&(g.d1||g.d2)?`<div class="small muted">dérobée : ${esc([g.d1,g.d2].filter(Boolean).join(", "))}</div>`:""}</td><td class="num">${g&&g.surf!=null?fr(g.surf)+" ha":"—"}</td></tr>`}).join("");
+  const big=f.parts.slice().sort((p,q)=>areaHa(q)-areaHa(p))[0];
+  openSheet(`<h2>Parcelle voisine</h2>
+    <p class="small muted">Registre parcellaire graphique (RPG) public et anonyme de l'IGN : contour et culture déclarés à la PAC, sans le nom de l'exploitant. Surface graphique : <b class="mono">${fr(areaHa(big))} ha</b>${f.parts.length>1?` (${f.parts.length} morceaux, le plus grand est importé)`:""}.</p>
+    <div class="tablewrap"><table class="hist" style="min-width:0"><thead><tr><th>Année</th><th>Culture déclarée</th><th class="r">Surface</th></tr></thead><tbody>${hist}</tbody></table></div>
+    <p class="small muted">2024 n'est pas chargée. La campagne en cours n'est publiée par l'IGN qu'un à deux ans plus tard.</p>
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Fermer</button><button type="button" class="btn primary" data-act="rpg-imp">Importer dans mes parcelles</button></div>`);
+  return true}
+function formRPGImport(){
+  const ll=S.rpgPt,f=rpgSel;if(!f||!ll)return;const big=f.parts.slice().sort((p,q)=>areaHa(q)-areaHa(p))[0];
+  const prec={};RPG.years.forEach(y=>{const g=rpgAt(y,ll);if(g)prec[y]=RPG_MAP[g.code]||rpgLab(g.code,g.grp)});
+  const c=centroid(big),il=S.ilots.find(i=>inIlot(c,i));
+  openSheet(`<form data-form="rpgimp"><h2>Importer la parcelle</h2>
+    <div class="info"><span>Surface : <b class="mono">${fr(areaHa(big))} ha</b> · dernière culture déclarée (${rpgLatest()}) : <b>${esc(prec[rpgLatest()]||"—")}</b></span></div>
+    <div class="g2"><label class="f"><span>Nom</span><input id="ri-nom" required value="Échange ${esc(prec[rpgLatest()]||"")} ${fr(areaHa(big))} ha"></label>
+    <label class="f"><span>Campagne</span>${campSelect("ri-camp",S.campagne,[defCamp()+1])}</label></div>
+    <div class="g2"><label class="f"><span>Culture que vous allez y faire</span>${cultSelect("ri-cult","")}</label>
+    <label class="f"><span>Îlot PAC</span><select id="ri-ilot">${ilotOpts(il?il.id:"")}</select></label></div>
+    <p class="small muted">L'historique des cultures déclarées est gardé avec la parcelle : il sert de précédent cultural dans l'assolement.</p>
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Importer</button></div></form>`);
+  S.rpgImp={coords:big,prec};
+}
+/* ---------- fertilisation (directive nitrates) ---------- */
+const FERTI=[
+  {n:"Ammonitrate 33,5 %",t:"III",u:"kg/ha",N:0.335},
+  {n:"Ammonitrate 27 %",t:"III",u:"kg/ha",N:0.27},
+  {n:"Urée 46 %",t:"III",u:"kg/ha",N:0.46},
+  {n:"Solution azotée 39 %",t:"III",u:"kg/ha",N:0.39},
+  {n:"Solution azotée 30 %",t:"III",u:"kg/ha",N:0.30},
+  {n:"Sulfate d'ammoniaque 21 %",t:"III",u:"kg/ha",N:0.21},
+  {n:"Phosphate diammonique 18-46-0",t:"III",u:"kg/ha",N:0.18,P:0.46},
+  {n:"Superphosphate triple 0-45-0",t:"III",u:"kg/ha",N:0,P:0.45},
+  {n:"Chlorure de potassium 0-0-60",t:"III",u:"kg/ha",N:0,K:0.60},
+  {n:"Engrais composé (teneurs de l'étiquette)",t:"III",u:"kg/ha",N:null},
+  {n:"Fumier, compost (type I, teneur de l'analyse)",t:"I",u:"t/ha",N:null},
+  {n:"Lisier, fientes, digestat (type II, teneur de l'analyse)",t:"II",u:"m³/ha",N:null}];
+const FTYPE={I:"Type I · organique C/N > 8",II:"Type II · organique C/N ≤ 8",III:"Type III · minéral"};
+const ppfOf=pid=>S.ppf.find(x=>x.parcelleId===pid);
+const cvOf=pid=>S.couverts.find(x=>x.parcelleId===pid);
+const apOf=pid=>S.fertilisations.filter(x=>x.parcelleId===pid).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+function nSum(pid){const a=apOf(pid);return{min:a.filter(x=>x.ftype==="III").reduce((s,x)=>s+(+x.nHa||0),0),org:a.filter(x=>x.ftype!=="III").reduce((s,x)=>s+(+x.nHa||0),0),nbMin:a.filter(x=>x.ftype==="III"&&(+x.nHa||0)>0).length,n:a.length}}
+const FT={camp:null};
+function fertStats(camp){
+  const parcs=S.parcelles.filter(p=>+p.campagne===+camp).sort((a,b)=>a.nom.localeCompare(b.nom,"fr",{numeric:true}));
+  const sau=parcs.reduce((s,p)=>s+areaHa(p.coords),0);
+  const orgTot=S.fertilisations.filter(x=>+x.campagne===+camp&&x.ftype!=="III").reduce((s,x)=>s+(+x.nTotal||0),0);
+  const withPpf=parcs.filter(p=>ppfOf(p.id)).length;
+  const rsh=parcs.filter(p=>{const f=ppfOf(p.id);return f&&f.reliquat!==""&&f.reliquat!=null&&f.reliquatMesure}).length;
+  return{parcs,sau,orgTot,orgHa:sau?orgTot/sau:0,withPpf,rsh};
+}
+function renderFert(){
+  const el=$("#v-fert"),cs=campagnes();
+  if(!cs.length){el.innerHTML=`<div class="card"><div class="empty">Aucune parcelle enregistrée. Importez votre dossier PAC pour commencer.</div></div>`;return}
+  if(FT.camp==null||!cs.includes(+FT.camp))FT.camp=cs.includes(+S.campagne)?+S.campagne:cs[0];
+  const d=fertStats(FT.camp),R=REG(),zv=R.zoneVulnerable!==false;
+  const alerts=[];
+  const noPpfWithAp=d.parcs.filter(p=>!ppfOf(p.id)&&apOf(p.id).length);
+  if(noPpfWithAp.length)alerts.push(`${noPpfWithAp.length} parcelle${noPpfWithAp.length>1?"s ont":" a"} reçu de l'azote sans plan prévisionnel : ${noPpfWithAp.map(p=>esc(p.nom)).join(", ")}.`);
+  const over=d.parcs.filter(p=>{const f=ppfOf(p.id);return f&&f.doseN!=null&&f.doseN!==""&&nSum(p.id).min>+f.doseN+0.5});
+  if(over.length)alerts.push(`Azote minéral au-dessus de la dose prévue sur : ${over.map(p=>esc(p.nom)).join(", ")}.`);
+  if(d.orgHa>170)alerts.push(`Azote organique : ${fr(d.orgHa,0)} kg N/ha de SAU, au-dessus du plafond de 170 kg N/ha.`);
+  if(zv&&!d.rsh)alerts.push(`Aucune analyse de reliquat sortie d'hiver enregistrée pour cette campagne (au moins une par an en zone vulnérable).`);
+  const missing=d.parcs.length-d.withPpf;
+  el.innerHTML=`<div class="card" style="gap:14px"><div class="view-head"><div><h2>Fertilisation azotée</h2><div class="small muted">Récolte ${FT.camp} · plan prévisionnel de fumure et cahier d'enregistrement${zv?" · zone vulnérable":""}</div></div>
+    <div class="filters"><label class="f"><span>Campagne</span><select id="f-camp">${cs.map(c=>`<option value="${c}" ${c===+FT.camp?"selected":""}>Récolte ${c}</option>`).join("")}</select></label>
+    <button class="btn primary" data-act="f-new">Saisir un apport</button><button class="btn" data-act="f-exp-ppf">Exporter le PPF</button><button class="btn" data-act="f-exp-cahier">Exporter le cahier</button></div></div>
+    <div class="kpis">
+      <div class="kpi"><span>Plan de fumure</span><b>${d.withPpf} / ${d.parcs.length}</b><small>parcelles${missing?` · ${missing} à faire`:" · complet"}</small></div>
+      <div class="kpi ${d.orgHa>170?"bad":""}"><span>Azote organique</span><b>${fr(d.orgHa,0)} <small>kg N/ha SAU</small></b><small>plafond 170 · SAU ${fr(d.sau)} ha</small></div>
+      <div class="kpi ${zv&&!d.rsh?"bad":""}"><span>Reliquats sortie d'hiver</span><b>${d.rsh}</b><small>analyse${d.rsh>1?"s":""} enregistrée${d.rsh>1?"s":""}</small></div>
+      <div class="kpi"><span>Apports enregistrés</span><b>${S.fertilisations.filter(x=>+x.campagne===+FT.camp).length}</b><small>sur la campagne</small></div>
+    </div>
+    ${alerts.length?`<div class="info warn">${alerts.map(a=>`<span>⚠ ${a}</span>`).join("")}</div>`:`<div class="info"><span>Aucune anomalie détectée pour cette campagne.</span></div>`}
+    <p class="small muted">La dose prévisionnelle se calcule par la méthode du bilan avec le référentiel régional (arrêté GREN Hauts-de-France), par exemple avec l'outil de la Chambre d'agriculture ou de votre conseiller. Reportez ici la dose obtenue. Périodes d'interdiction d'épandage et règles de fractionnement : voir le programme d'actions régional en vigueur.</p>
+    <div class="tablewrap"><table class="ftable"><thead><tr><th>Parcelle</th><th>Culture</th><th class="r">Surface</th><th class="r">Objectif</th><th class="r">N prévu</th><th class="r">Reliquat</th><th class="r">N minéral</th><th class="r">N organique</th><th class="r">Reste</th><th>Couvert</th><th></th></tr></thead><tbody>
+    ${d.parcs.map(p=>{const f=ppfOf(p.id),s=nSum(p.id),cv=cvOf(p.id),dose=f&&f.doseN!==""&&f.doseN!=null?+f.doseN:null,reste=dose!=null?dose-s.min:null;
+      return`<tr><td><b>${esc(p.nom)}</b></td><td><span class="sw" style="background:var(${kVar(p.culture)})"></span> ${esc(p.culture)}</td><td class="num">${fr(areaHa(p.coords))} ha</td>
+      <td class="num">${f&&f.rendement?esc(f.rendement)+" "+esc(f.rendUnite||""):"—"}</td>
+      <td class="num">${dose!=null?fr(dose,0):`<span class="tag warn">à faire</span>`}</td>
+      <td class="num">${f&&f.reliquat!==""&&f.reliquat!=null?fr(+f.reliquat,0)+(f.reliquatMesure?"":" (réf.)"):"—"}</td>
+      <td class="num">${s.min?fr(s.min,0):"—"}${s.nbMin>1?`<div class="small muted">${s.nbMin} apports</div>`:""}</td>
+      <td class="num">${s.org?fr(s.org,0):"—"}</td>
+      <td class="num">${reste==null?"—":reste<-0.5?`<span style="color:var(--danger)">${fr(reste,0)}</span>`:fr(reste,0)}</td>
+      <td class="small">${cv?esc(cv.espece||"couvert")+(cv.dateDestruction?` · détruit ${fdate(cv.dateDestruction)}`:""):"—"}</td>
+      <td><div class="row" style="flex-wrap:nowrap"><button class="btn sm" data-act="f-ppf" data-id="${p.id}">Plan</button><button class="btn sm" data-act="f-ap" data-id="${p.id}">Apport</button><button class="btn sm ghost" data-act="f-cv" data-id="${p.id}">Couvert</button></div></td></tr>`}).join("")}
+    </tbody></table></div>
+    <p class="small muted">Valeurs en kg N/ha. « Reste » = dose prévue − azote minéral déjà apporté. « (réf.) » : reliquat de référence, non mesuré sur la parcelle.</p></div>
+  <div class="card" style="gap:12px"><h2>Cahier d'enregistrement des apports</h2>
+    ${(()=>{const ap=S.fertilisations.filter(x=>+x.campagne===+FT.camp).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+      return ap.length?`<div class="tablewrap"><table class="ftable"><thead><tr><th>Date</th><th>Parcelle</th><th>Fertilisant</th><th>Type</th><th class="r">Dose</th><th class="r">N/ha</th><th class="r">Surface</th><th class="r">N total</th><th></th></tr></thead><tbody>
+      ${ap.map(x=>`<tr><td class="num">${fdate(x.date)}</td><td><b>${esc(x.parcelleNom)}</b></td><td>${esc(x.produit)}</td><td>${esc(x.ftype)}</td><td class="num">${fr(x.dose)} ${esc(x.unite)}</td><td class="num">${fr(x.nHa,0)}</td><td class="num">${fr(x.surface)} ha</td><td class="num">${fr(x.nTotal,0)} kg</td><td><button class="btn sm" data-act="f-edit" data-id="${x.id}">Modifier</button></td></tr>`).join("")}
+      </tbody></table></div>`:`<div class="empty">Aucun apport enregistré. Utilisez « Saisir un apport », ou sélectionnez des parcelles sur la carte.</div>`})()}
+  </div>`;
+}
+/* plan prévisionnel de fumure */
+function formPPF(pids){
+  const ps=pids.map(id=>S.parcelles.find(p=>p.id===id)).filter(Boolean);if(!ps.length)return;
+  const f=ppfOf(ps[0].id)||{};
+  openSheet(`<form data-form="ppf" data-pids="${ps.map(p=>p.id).join(",")}"><h2>Plan prévisionnel de fumure</h2>
+    <p class="small muted">${ps.length>1?`${ps.length} parcelles : ${ps.map(p=>esc(p.nom)).join(", ")}. Les mêmes valeurs seront appliquées à toutes.`:`${esc(ps[0].nom)} · ${esc(ps[0].culture)} · ${fr(areaHa(ps[0].coords))} ha · récolte ${ps[0].campagne}`}</p>
+    <div class="g2"><label class="f"><span>Objectif de rendement</span><input id="pp-rdt" inputmode="decimal" value="${esc(f.rendement||"")}" placeholder="ex. 90"></label>
+    <label class="f"><span>Unité</span><select id="pp-ru">${["q/ha","t/ha"].map(u=>`<option ${f.rendUnite===u?"selected":""}>${u}</option>`).join("")}</select></label></div>
+    <div class="g3"><label class="f"><span>Dose N prévue (kg N/ha)</span><input id="pp-n" required type="number" min="0" step="1" inputmode="numeric" value="${esc(f.doseN??"")}"></label>
+    <label class="f"><span>P₂O₅ prévu (kg/ha)</span><input id="pp-p" type="number" min="0" step="1" inputmode="numeric" value="${esc(f.doseP??"")}"></label>
+    <label class="f"><span>K₂O prévu (kg/ha)</span><input id="pp-k" type="number" min="0" step="1" inputmode="numeric" value="${esc(f.doseK??"")}"></label></div>
+    <div class="g3"><label class="f"><span>Reliquat sortie d'hiver (kg N/ha)</span><input id="pp-rsh" type="number" min="0" step="1" inputmode="numeric" value="${esc(f.reliquat??"")}"></label>
+    <label class="f"><span>Date de l'analyse</span><input id="pp-rshd" type="date" value="${esc(f.reliquatDate||"")}"></label>
+    <label class="f"><span>Origine</span><select id="pp-rshm"><option value="1">Mesuré sur la parcelle</option><option value="0" ${f.reliquatMesure===false?"selected":""}>Valeur de référence</option></select></label></div>
+    <div class="g2"><label class="f"><span>Outil ou méthode de calcul</span><input id="pp-outil" value="${esc(f.outil||"")}" placeholder="ex. méthode du bilan, outil Chambre d'agriculture"></label>
+    <label class="f"><span>Établi le</span><input id="pp-date" type="date" value="${esc(f.date||today())}"></label></div>
+    <label class="f"><span>Notes</span><textarea id="pp-notes">${esc(f.notes||"")}</textarea></label>
+    <div class="foot">${ps.length===1&&f.id?delBtn("del-ppf",f.id,"Supprimer"):""}<button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+/* apport d'engrais */
+function formFerti(pids,x){
+  const ps=(x?[x.parcelleId]:pids).map(id=>S.parcelles.find(p=>p.id===id)).filter(Boolean);
+  if(!ps.length&&!x){toast("Choisissez d'abord une parcelle.");return}
+  const fi=x?FERTI.findIndex(f=>f.n===x.produit):0;
+  openSheet(`<form data-form="ferti" data-id="${x?x.id:""}" data-pids="${ps.map(p=>p.id).join(",")}"><h2>${x?"Modifier l'apport":"Apport de fertilisant"}</h2>
+    <div class="g2"><label class="f"><span>Date</span><input id="fe-date" type="date" required value="${esc(x?x.date:today())}"></label>
+    <label class="f"><span>Fertilisant</span><select id="fe-prod">${FERTI.map((f,k)=>`<option value="${k}" ${k===fi?"selected":""}>${esc(f.n)}</option>`).join("")}<option value="autre" ${x&&fi<0?"selected":""}>Autre…</option></select></label></div>
+    <div class="g2" id="fe-autre-w" ${x&&fi<0?"":"hidden"}><label class="f"><span>Nom du fertilisant</span><input id="fe-autre" value="${esc(x&&fi<0?x.produit:"")}"></label>
+    <label class="f"><span>Type</span><select id="fe-type">${Object.entries(FTYPE).map(([k,v])=>`<option value="${k}" ${x&&x.ftype===k?"selected":""}>${v}</option>`).join("")}</select></label></div>
+    <div class="g3"><label class="f"><span>Dose</span><input id="fe-dose" required type="number" min="0" step="0.01" inputmode="decimal" value="${esc(x?x.dose:"")}"></label>
+    <label class="f"><span>Unité</span><select id="fe-u">${["kg/ha","L/ha","t/ha","m³/ha"].map(u=>`<option ${x&&x.unite===u?"selected":""}>${u}</option>`).join("")}</select></label>
+    <label class="f"><span id="fe-nlab">kg N par unité</span><input id="fe-n" required type="number" min="0" step="0.001" inputmode="decimal" value="${esc(x?x.nParUnite:"")}"></label></div>
+    <div class="g2"><label class="f"><span>P₂O₅ par unité</span><input id="fe-p" type="number" min="0" step="0.001" inputmode="decimal" value="${esc(x&&x.pParUnite||"")}"></label>
+    <label class="f"><span>K₂O par unité</span><input id="fe-k" type="number" min="0" step="0.001" inputmode="decimal" value="${esc(x&&x.kParUnite||"")}"></label></div>
+    <div class="f"><span>Surface fertilisée (ha)</span><div class="mlist">${ps.map(q=>`<label class="mrow"><span class="small"><b>${esc(q.nom)}</b> <span class="muted">· ${esc(q.culture)}</span></span><input class="fe-ms" data-pid="${q.id}" type="number" step="0.01" min="0" inputmode="decimal" value="${x?x.surface:areaHa(q.coords).toFixed(2)}" aria-label="Surface ${esc(q.nom)}"></label>`).join("")}</div></div>
+    <div id="fe-info" class="info"></div>
+    <div class="g2"><label class="f"><span>Opérateur</span><input id="fe-op" value="${esc(x?x.operateur:(ls.get("cp-op")||""))}"></label>
+    <label class="f"><span>Notes</span><input id="fe-notes" value="${esc(x?x.notes:"")}" placeholder="ex. n° d'analyse d'effluent"></label></div>
+    <div class="foot">${x?delBtn("del-ferti",x.id,"Supprimer"):""}<button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+  if(!x)feProd();feRefresh();
+}
+function feProd(){const v=$("#fe-prod").value,f=FERTI[+v];$("#fe-autre-w").hidden=v!=="autre";
+  if(f){$("#fe-u").value=f.u;$("#fe-n").value=f.N==null?"":f.N;$("#fe-p").value=f.P||"";$("#fe-k").value=f.K||"";$("#fe-type").value=f.t}}
+function feRefresh(){
+  const box=$("#fe-info");if(!box)return;
+  const u=$("#fe-u").value,base=u.split("/")[0];$("#fe-nlab").textContent=`kg N par ${base==="kg"?"kg de produit":base==="L"?"litre":base==="t"?"tonne":"m³"}`;
+  const v=$("#fe-prod").value,f=FERTI[+v],ty=f?f.t:$("#fe-type").value;
+  const dose=parseFloat($("#fe-dose").value),n=parseFloat($("#fe-n").value),nHa=(!isNaN(dose)&&!isNaN(n))?dose*n:null;
+  const l=[],w=[];
+  if(nHa!=null)l.push(`<span>Azote apporté : <b>${fr(nHa,1)} kg N/ha</b>${ty==="III"?"":" (azote total organique)"}</span>`);
+  if(ty!=="III"&&(isNaN(n)||!n))w.push("Indiquez la teneur en azote de votre effluent : elle doit venir d'une analyse ou d'une référence reconnue.");
+  if(ty==="III"&&f&&f.N==null)l.push("<span>Reportez la teneur en azote de l'étiquette (ex. engrais 15-15-15 : 0,15 kg N par kg).</span>");
+  if(u!=="kg/ha"&&ty==="III")l.push("<span>En L/ha, la teneur se calcule avec la densité du produit (voir le bon de livraison).</span>");
+  const form=$('form[data-form="ferti"]'),xid=form.dataset.id;
+  document.querySelectorAll(".fe-ms").forEach(i=>{const p=S.parcelles.find(q=>q.id===i.dataset.pid);if(!p)return;const pp=ppfOf(p.id),s=nSum(p.id);
+    const deja=s.min-(xid?(S.fertilisations.find(z=>z.id===xid&&z.ftype==="III")||{}).nHa||0:0);
+    if(!pp)w.push(`${esc(p.nom)} : pas de plan prévisionnel de fumure.`);
+    else if(ty==="III"&&nHa!=null&&pp.doseN!=null&&pp.doseN!==""&&deja+nHa>+pp.doseN+0.5)w.push(`${esc(p.nom)} : ${fr(deja+nHa,0)} kg N/ha minéral au total pour ${fr(+pp.doseN,0)} prévus.`)});
+  box.className="info"+(w.length?" warn":"");box.innerHTML=l.join("")+w.map(x=>`<span>⚠ ${x}</span>`).join("")||"<span>Choisissez le fertilisant et la dose.</span>";
+}
+/* couvert d'interculture */
+function formCouvert(pid){
+  const p=S.parcelles.find(q=>q.id===pid);if(!p)return;const c=cvOf(pid)||{};
+  openSheet(`<form data-form="couvert" data-pid="${pid}"><h2>Couvert d'interculture</h2>
+    <p class="small muted">${esc(p.nom)} · interculture avant la récolte ${p.campagne}</p>
+    <label class="f"><span>Espèces semées</span><input id="cv-esp" value="${esc(c.espece||"")}" placeholder="ex. moutarde, phacélie, repousses de colza"></label>
+    <div class="g2"><label class="f"><span>Date d'implantation</span><input id="cv-ds" type="date" value="${esc(c.dateSemis||"")}"></label>
+    <label class="f"><span>Date de destruction</span><input id="cv-dd" type="date" value="${esc(c.dateDestruction||"")}"></label></div>
+    <label class="f"><span>Mode de destruction</span><select id="cv-mode">${["","Broyage","Labour","Déchaumage","Roulage","Gel","Chimique"].map(m=>`<option ${c.mode===m?"selected":""}>${m}</option>`).join("")}</select></label>
+    <label class="f"><span>Notes</span><input id="cv-notes" value="${esc(c.notes||"")}"></label>
+    <div class="foot">${c.id?delBtn("del-cv",c.id,"Supprimer"):""}<button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+function exportPPF(){
+  const d=fertStats(FT.camp),R=REG(),q=v=>{v=v==null?"":String(v);return/[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},n=v=>v==null||v===""||isNaN(v)?"":String(+(+v).toFixed(2)).replace(".",",");
+  const L=[`Plan prévisionnel de fumure - récolte ${FT.camp} - ${R.raison||""} - SIRET ${R.siret||""}`,"","N° îlot;N° parcelle;Commune INSEE;Parcelle;Culture;Surface (ha);Objectif de rendement;Unité;Dose N prévue (kg N/ha);P2O5 prévu (kg/ha);K2O prévu (kg/ha);Reliquat sortie hiver (kg N/ha);Date analyse;Origine reliquat;Outil de calcul;Établi le;Notes"];
+  d.parcs.forEach(p=>{const f=ppfOf(p.id)||{},lo=locOf(p.id)||{};L.push([lo.ilot,lo.parc,lo.commune,q(p.nom),q(p.culture),n(areaHa(p.coords)),n(f.rendement),f.rendUnite||"",n(f.doseN),n(f.doseP),n(f.doseK),n(f.reliquat),f.reliquatDate?fdate(f.reliquatDate):"",f.reliquat!=null&&f.reliquat!==""?(f.reliquatMesure?"mesuré":"référence"):"",q(f.outil),f.date?fdate(f.date):"",q(f.notes)].join(";"))});
+  dl(L,`plan-fumure-onglevert-${FT.camp}.csv`);
+}
+function exportCahier(){
+  const d=fertStats(FT.camp),R=REG(),q=v=>{v=v==null?"":String(v);return/[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},n=v=>v==null||v===""||isNaN(v)?"":String(+(+v).toFixed(2)).replace(".",",");
+  const L=[`Cahier d'enregistrement des pratiques de fertilisation - récolte ${FT.camp} - ${R.raison||""} - SIRET ${R.siret||""}`,"","Apports de fertilisants","Date;N° îlot;N° parcelle;Commune INSEE;Parcelle;Culture;Surface fertilisée (ha);Fertilisant;Type (I/II/III);Dose;Unité;kg N par unité;N apporté (kg N/ha);N total (kg);P2O5 (kg/ha);K2O (kg/ha);Opérateur;Notes"];
+  S.fertilisations.filter(x=>+x.campagne===+FT.camp).sort((a,b)=>(a.date||"").localeCompare(b.date||"")).forEach(x=>{const lo=locOf(x.parcelleId)||{};
+    L.push([fdate(x.date),lo.ilot,lo.parc,lo.commune,q(x.parcelleNom),q(x.culture),n(x.surface),q(x.produit),x.ftype,n(x.dose),x.unite,String(x.nParUnite??"").replace(".",","),n(x.nHa),n(x.nTotal),n((+x.pParUnite||0)*x.dose),n((+x.kParUnite||0)*x.dose),q(x.operateur),q(x.notes)].join(";"))});
+  L.push("",`Azote organique total : ${n(d.orgTot)} kg ; SAU : ${n(d.sau)} ha ; soit ${n(d.orgHa)} kg N/ha (plafond 170)`,"","Couverts d'interculture","Parcelle;Culture suivante;Espèces;Date d'implantation;Date de destruction;Mode de destruction;Notes");
+  d.parcs.forEach(p=>{const c=cvOf(p.id);if(c)L.push([q(p.nom),q(p.culture),q(c.espece),c.dateSemis?fdate(c.dateSemis):"",c.dateDestruction?fdate(c.dateDestruction):"",q(c.mode),q(c.notes)].join(";"))});
+  L.push("","Reliquats azotés","Parcelle;Reliquat (kg N/ha);Date;Origine");
+  d.parcs.forEach(p=>{const f=ppfOf(p.id);if(f&&f.reliquat!==""&&f.reliquat!=null)L.push([q(p.nom),n(f.reliquat),f.reliquatDate?fdate(f.reliquatDate):"",f.reliquatMesure?"mesuré":"référence"].join(";"))});
+  dl(L,`cahier-fertilisation-onglevert-${FT.camp}.csv`);
+}
+function dl(L,name){const csv="﻿"+L.join("\r\n");if(downloads){downloads.save({filename:name,data:csv}).then(()=>toast("Fichier exporté.")).catch(e=>{if(e&&e.code==="declined")return;showCSV(csv)})}else showCSV(csv)}
+
+/* ---------- assolement ---------- */
+function prevCult(p,prevParcs){if(!prevParcs.length)return null;
+  const c=centroid(p.coords);let hit=prevParcs.filter(q=>pip(c,q.coords));
+  if(!hit.length){const pts=p.coords.concat([c]);const cnt=new Map();pts.forEach(pt=>prevParcs.forEach(q=>{if(pip(pt,q.coords))cnt.set(q,(cnt.get(q)||0)+1)}));hit=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).map(e=>e[0])}
+  return hit[0]||null}
+function assolData(camp){
+  const parcs=S.parcelles.filter(p=>+p.campagne===+camp),prev=S.parcelles.filter(p=>+p.campagne===+camp-1);
+  const by=new Map();parcs.forEach(p=>{const k=p.culture||"À définir";const o=by.get(k)||{c:k,n:0,ha:0};o.n++;o.ha+=areaHa(p.coords);by.set(k,o)});
+  const byPrev=new Map();prev.forEach(p=>{const k=p.culture||"À définir";byPrev.set(k,(byPrev.get(k)||0)+areaHa(p.coords))});
+  const rows=[...by.values()].sort((a,b)=>b.ha-a.ha),tot=rows.reduce((s,r)=>s+r.ha,0);
+  const gone=[...byPrev.entries()].filter(([k])=>!by.has(k)).map(([c,ha])=>({c,n:0,ha:0,prevHa:ha}));
+  rows.forEach(r=>r.prevHa=byPrev.get(r.c)||0);
+  const rot=parcs.map(p=>{const q=prevCult(p,prev);return{p,prev:q?q.culture:((p.precedentRPG&&p.precedentRPG[String(camp-1)])||"")}}).sort((a,b)=>a.p.nom.localeCompare(b.p.nom,"fr",{numeric:true}));
+  return{camp,parcs,prev,rows,gone,tot,prevTot:[...byPrev.values()].reduce((s,v)=>s+v,0),rot};
+}
+const SA={camp:null};
+function renderAssol(){
+  const el=$("#v-assol"),cs=campagnes();
+  if(!cs.length){el.innerHTML=`<div class="card"><div class="empty">Aucune parcelle enregistrée. Importez votre dossier PAC pour voir l'assolement.</div></div>`;return}
+  if(SA.camp==null||!cs.includes(+SA.camp))SA.camp=cs.includes(+S.campagne)?+S.campagne:cs[0];
+  const d=assolData(SA.camp),hasPrev=d.prev.length>0;
+  const dv=v=>{if(Math.abs(v)<0.005)return`<span class="muted">=</span>`;return`<span style="color:${v>0?"var(--accent)":"var(--danger)"}">${v>0?"+":"−"}${fr(Math.abs(v))}</span>`};
+  const bar=d.rows.map(r=>`<span title="${esc(r.c)} · ${fr(r.ha)} ha" style="flex:${r.ha} 1 0;background:var(${kVar(r.c)})"></span>`).join("");
+  const rotCount=new Map();d.rot.forEach(x=>{if(!x.prev)return;const k=x.prev+" → "+(x.p.culture||"À définir");const o=rotCount.get(k)||{k,n:0,ha:0};o.n++;o.ha+=areaHa(x.p.coords);rotCount.set(k,o)});
+  const same=d.rot.filter(x=>x.prev&&x.prev===x.p.culture&&!/prairie|jach|non exploit/i.test(x.p.culture));
+  el.innerHTML=`<div class="card" style="gap:16px"><div class="view-head"><div><h2>Assolement</h2><div class="small muted">Récolte ${d.camp} · ${d.parcs.length} parcelles · ${fr(d.tot)} ha${hasPrev?` · ${dv(d.tot-d.prevTot)} ha par rapport à ${d.camp-1}`:""}</div></div>
+    <div class="filters"><label class="f"><span>Campagne</span><select id="a-camp">${cs.map(c=>`<option value="${c}" ${c===+SA.camp?"selected":""}>Récolte ${c}</option>`).join("")}</select></label>
+    <button class="btn primary" data-act="a-export">Exporter en CSV</button></div></div>
+    <div class="abar" role="img" aria-label="Répartition des surfaces par culture">${bar}</div>
+    <div class="tablewrap"><table class="atable"><thead><tr><th>Culture</th><th class="r">Parcelles</th><th class="r">Surface</th><th class="r">Part</th>${hasPrev?`<th class="r">Récolte ${d.camp-1}</th><th class="r">Écart</th>`:""}</tr></thead><tbody>
+      ${d.rows.map(r=>`<tr><td><span class="sw" style="background:var(${kVar(r.c)})"></span> <b>${esc(r.c)}</b></td><td class="num">${r.n}</td><td class="num">${fr(r.ha)} ha</td><td class="num">${fr(r.ha/d.tot*100,1)} %</td>${hasPrev?`<td class="num">${r.prevHa?fr(r.prevHa)+" ha":"—"}</td><td class="num">${dv(r.ha-r.prevHa)}</td>`:""}</tr>`).join("")}
+      ${hasPrev?d.gone.map(r=>`<tr class="muted"><td><span class="sw" style="background:var(${kVar(r.c)})"></span> ${esc(r.c)}</td><td class="num">0</td><td class="num">—</td><td class="num">—</td><td class="num">${fr(r.prevHa)} ha</td><td class="num">${dv(-r.prevHa)}</td></tr>`).join(""):""}
+      <tr class="tot"><td><b>Total</b></td><td class="num">${d.parcs.length}</td><td class="num"><b>${fr(d.tot)} ha</b></td><td class="num">100 %</td>${hasPrev?`<td class="num">${fr(d.prevTot)} ha</td><td class="num">${dv(d.tot-d.prevTot)}</td>`:""}</tr>
+    </tbody></table></div>
+    <p class="small muted">Surfaces calculées d'après les contours de la carte (surface graphique). Elles peuvent différer légèrement de la surface admissible déclarée à la PAC.</p>
+  </div>
+  <div class="card" style="gap:14px"><div><h2>Rotation par parcelle</h2><div class="small muted">${hasPrev?`Précédent cultural retrouvé en superposant les contours de ${d.camp-1} et ${d.camp}.`:`Aucune parcelle enregistrée pour la récolte ${d.camp-1} : le précédent cultural n'est pas disponible.`}</div></div>
+    ${hasPrev&&same.length?`<div class="info warn"><span>⚠ ${same.length} parcelle${same.length>1?"s":""} en même culture deux ans de suite : ${same.map(x=>esc(x.p.nom)+" ("+esc(x.p.culture)+")").join(", ")}.</span></div>`:""}
+    ${hasPrev&&rotCount.size?`<div class="names">${[...rotCount.values()].sort((a,b)=>b.ha-a.ha).slice(0,8).map(o=>`<span class="chip"><b>${esc(o.k)}</b><span class="muted">${fr(o.ha)} ha</span></span>`).join("")}</div>`:""}
+    <div class="tablewrap"><table class="atable"><thead><tr><th>Parcelle</th><th>Îlot</th><th class="r">Surface</th>${hasPrev?`<th>Précédent (${d.camp-1})</th>`:""}<th>Culture ${d.camp}</th></tr></thead><tbody>
+      ${d.rot.map(x=>`<tr><td><button class="linkbtn" data-act="a-goto" data-id="${x.p.id}">${esc(x.p.nom)}</button></td><td>${esc(ilotOf(x.p.ilotId)?.nom||"—")}</td><td class="num">${fr(areaHa(x.p.coords))} ha</td>${hasPrev?`<td>${x.prev?`<span class="sw" style="background:var(${kVar(x.prev)})"></span> ${esc(x.prev)}`:`<span class="muted">—</span>`}</td>`:""}<td><span class="sw" style="background:var(${kVar(x.p.culture)})"></span> ${esc(x.p.culture)}</td></tr>`).join("")}
+    </tbody></table></div></div>`;
+}
+function exportAssol(){
+  const d=assolData(SA.camp),q=v=>{v=v==null?"":String(v);return/[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},n=v=>String(+v.toFixed(2)).replace(".",",");
+  const L=[`Assolement récolte ${d.camp} - SCEA d'Onglevert`,"","Culture;Parcelles;Surface (ha);Part (%)"+(d.prev.length?`;Récolte ${d.camp-1} (ha);Écart (ha)`:"")];
+  d.rows.forEach(r=>L.push([q(r.c),r.n,n(r.ha),n(r.ha/d.tot*100)].concat(d.prev.length?[n(r.prevHa),n(r.ha-r.prevHa)]:[]).join(";")));
+  L.push(["Total",d.parcs.length,n(d.tot),"100"].concat(d.prev.length?[n(d.prevTot),n(d.tot-d.prevTot)]:[]).join(";"));
+  L.push("","Parcelle;Îlot;Surface (ha)"+(d.prev.length?`;Précédent ${d.camp-1}`:"")+`;Culture ${d.camp}`);
+  d.rot.forEach(x=>L.push([q(x.p.nom),q(ilotOf(x.p.ilotId)?.nom||""),n(areaHa(x.p.coords))].concat(d.prev.length?[q(x.prev)]:[]).concat([q(x.p.culture)]).join(";")));
+  const csv="\ufeff"+L.join("\r\n"),name=`assolement-onglevert-${d.camp}.csv`;
+  if(downloads){downloads.save({filename:name,data:csv}).then(()=>toast("Assolement exporté.")).catch(e=>{if(e&&e.code==="declined")return;showCSV(csv)})}else showCSV(csv);
+}
+function renderRegistre(){
+  const el=$("#v-registre");
+  const cs=[...new Set(S.interventions.map(x=>+x.campagne).filter(Boolean))].sort((a,b)=>b-a);
+  if(!S.regCamp)S.regCamp=String(cs.includes(+S.campagne)?S.campagne:(cs[0]||S.campagne||defCamp()));
+  let rows=regRows();const R=REG();
+  rows.sort((a,b)=>(b.date||"").localeCompare(a.date||"")||(b.createdAt||0)-(a.createdAt||0));
+  const pIds=[...new Set(S.interventions.filter(x=>S.regCamp==="all"||String(x.campagne)===S.regCamp).map(x=>x.parcelleId))];
+  const pName=id=>{const p=S.parcelles.find(p=>p.id===id);if(p)return p.nom;const x=S.interventions.find(x=>x.parcelleId===id);return x?x.parcelleNom:"?"};
+  const opts=new Set(cs);opts.add(+S.regCamp);
+  el.innerHTML=`<div class="card" style="gap:14px"><div class="view-head"><div><h2>Registre phytosanitaire</h2><div class="small muted">${rows.length} intervention${rows.length>1?"s":""} · registre électronique conforme à l'arrêté du 24 décembre 2025</div>
+    <div class="row small" style="margin-top:6px">${R.siret?`<span class="chip">SIRET <b class="mono">${esc(String(R.siret).replace(/(\d{3})(\d{3})(\d{3})(\d{5})/,"$1 $2 $3 $4"))}</b></span>`:`<span class="tag warn">SIRET manquant</span>`}<span class="chip">${R.bio?"Production biologique":"Production conventionnelle"}</span><button class="btn sm ghost" data-act="reglages">Modifier</button></div></div>
+    <div class="filters">
+      <label class="f"><span>Campagne</span><select id="r-camp">${[...opts].sort((a,b)=>b-a).map(c=>`<option value="${c}" ${String(c)===S.regCamp?"selected":""}>Récolte ${c}</option>`).join("")}<option value="all" ${S.regCamp==="all"?"selected":""}>Toutes (5 ans)</option></select></label>
+      <label class="f"><span>Parcelle</span><select id="r-parc"><option value="">Toutes</option>${pIds.map(id=>`<option value="${esc(id)}" ${id===S.regParc?"selected":""}>${esc(pName(id))}</option>`).join("")}</select></label>
+      <button class="btn primary" data-act="export" ${rows.length?"":"disabled"}>Exporter en CSV</button></div></div>
+    ${rows.length?`<div class="tablewrap"><table><thead><tr><th>Date</th><th>Parcelle</th><th>Culture</th><th>Produit</th><th>N° AMM</th><th>Dose</th><th>Surface</th><th>Quantité</th><th>Cible</th><th>Opérateur</th><th></th></tr></thead><tbody>
+      ${rows.map(x=>`<tr><td class="num">${fdate(x.date)}</td><td><b>${esc(x.parcelleNom)}</b>${x.ilotNom?`<div class="small muted">Îlot ${esc(x.ilotNom)}</div>`:""}</td><td>${esc(x.culture)}</td>
+        <td>${x.type==="semis"?`<span class="tag">Semis traité</span> <b>${esc(x.semence)}</b><div class="small muted">${esc(x.substances)}${x.nomCommercial?" · "+esc(x.nomCommercial):""}</div>`:`<b>${esc(x.nomCommercial)}</b>${x.distributeur?`<div class="small muted">${esc(x.distributeur)}</div>`:""}`}</td><td class="mono">${esc(x.amm)}</td>
+        <td class="num">${fr(x.dose)} ${esc(x.unite)}</td><td class="num">${fr(x.surface)} ha</td><td class="num">${fr(x.quantite)} ${esc(unitTot(x.unite))}</td>
+        <td>${esc(x.cible)}${x.stade||x.bbch?`<div class="small muted">${esc(x.stade||"")}${x.bbch?` · BBCH ${esc(x.bbch)}`:""}</div>`:""}${x.hDebut?`<div class="small muted">${esc(x.hDebut)}–${esc(x.hFin||"")}</div>`:""}</td><td>${esc(x.operateur)}</td>
+        <td><div class="row" style="flex-wrap:nowrap"><button class="btn sm" data-act="edit-int" data-id="${x.id}">Modifier</button></div></td></tr>`).join("")}
+    </tbody></table></div>`:`<div class="empty">Aucune intervention pour cette sélection. Elles apparaissent ici dès que vous en saisissez une depuis la carte.</div>`}
+  </div>`;
+}
+const unitTot=u=>(u||"").split("/")[0]||"";
+
+/* ---------- catalogue E-Phy ---------- */
+let CAT=null,CATERR=false;
+const norm=s=>String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const cmp=s=>norm(s).replace(/[^a-z0-9]/g,"");
+async function loadCat(){
+  try{const r=await fetch("ephy.json");if(!r.ok)throw new Error(r.status);const d=await r.json();
+    const prods=d.P.map(p=>({amm:p[0],nom:p[1],seconds:p[2],tit:p[3],fn:p[4],sa:p[5],form:p[6],etat:p[7],fin:p[8],ref:p[9],type:p[10],gamme:p[11]}));
+    const names=[];prods.forEach(p=>{names.push({n:p.nom,k:cmp(p.nom),p});p.seconds.forEach(s=>names.push({n:s,k:cmp(s),p,second:true}))});
+    CAT={date:d.date,labels:d.labels,conds:d.conds,X:d.X,prods,byAmm:new Map(prods.map(p=>[p.amm,p])),names};
+  }catch(e){CATERR=true}
+  if(S.view==="produits")renderProduits();
+  if($('form[data-form="int"]'))intRefresh();
+}
+function usagesOf(p){if(!CAT||!p)return[];const k=p.etat==="P"?p.ref:p.amm;
+  return(CAT.X[k]||[]).map(u=>({lab:CAT.labels[u[0]],dose:u[1],unit:u[2],dar:u[3],darBbch:u[4],nb:u[5],zA:u[6],zArth:u[7],zP:u[8],bMin:u[9],bMax:u[10],cond:u[11]>=0?CAT.conds[u[11]]:"",prov:u[12],fin:u[13]}))}
+const CULT_MAP=[[/bl[eé]|froment|triticale|[eé]peautre/i,["Blé","Céréales à paille","Céréales"]],[/orge|escourgeon/i,["Orge","Céréales à paille","Céréales"]],
+  [/avoine/i,["Avoine","Céréales à paille","Céréales"]],[/seigle/i,["Seigle","Céréales à paille","Céréales"]],[/colza|navette|moutarde|cameline/i,["Crucifères oléagineuses"]],
+  [/\blin\b/i,["Lin"]],[/pomme de terre/i,["Pomme de terre"]],[/betterave/i,["Betterave industrielle et fourragère"]],[/ma[iï]s/i,["Maïs"]],
+  [/pois|f[eé]verole|lupin/i,["Graines protéagineuses","Pois"]],[/prairie|ray.?grass|f[eé]tuque|dactyle/i,["Prairies","Graminées fourragères"]],
+  [/luzerne|tr[eè]fle/i,["Légumineuses fourragères","Prairies"]],[/jach[eè]re|interculture|cipan|couvert/i,["Jachères et cultures intermédiaires"]],
+  [/tournesol/i,["Tournesol"]],[/chicor/i,["Chicorées - Production de racines"]],[/soja/i,["Soja"]],[/chanvre/i,["Chanvre"]],[/sorgho/i,["Sorgho"]]];
+const COMMON=["Traitements généraux","Grandes cultures","Adjuvants"];
+function cultKeys(c){const k=[];CULT_MAP.forEach(([r,v])=>{if(r.test(c||""))k.push(...v)});return k.length?[...new Set(k.concat(COMMON))]:null}
+const fits=(u,keys)=>!!keys&&keys.includes(u.lab.split("*")[0]);
+const shortLab=l=>{const s=l.split("*");return s.length>2?s.slice(2).join(" · "):s.slice(1).join(" · ")||l};
+const modeLab=l=>(l.split("*")[1]||"");
+const cultLab=c=>{const k=cultKeys(c);return k?k[0]:c};
+const aliasOf=amm=>S.produits.find(p=>p.amm===amm);
+function prodBadge(p){
+  if(p.etat==="A")return`<span class="tag ok">Autorisé</span>`;
+  if(p.etat==="P")return`<span class="tag">Import parallèle · réf. AMM ${esc(p.ref)}</span>`;
+  return`<span class="tag warn">Retiré · utilisable jusqu'au ${fdate(p.fin)}</span>`}
+function fmtZnt(u){const z=[];if(u.zA!=null)z.push(`eau ${u.zA} m`);if(u.zArth!=null)z.push(`arthropodes ${u.zArth} m`);if(u.zP!=null)z.push(`plantes ${u.zP} m`);return z.join(" · ")}
+
+/* produits hors E-Phy (engrais foliaires, biostimulants, oligo-éléments) : pas d'AMM */
+const HCATS=["Engrais foliaire","Oligo-élément","Biostimulant","Adjuvant hors AMM","Autre"];
+const horsList=()=>S.produits.filter(a=>a.hors).sort((a,b)=>(a.nom||"").localeCompare(b.nom||"","fr"));
+const horsP=a=>({hors:true,hid:a.id,amm:"h:"+a.id,nom:a.nom||"",fn:a.categorie||"Hors E-Phy",type:"",etat:"H",unite:a.unite||"",dist:a.distributeur||"",doc:a});
+/* recherche commune : noms E-Phy + noms distributeurs enregistrés + produits hors E-Phy */
+function searchProds(q,keys,lim){
+  if(!CAT)return[];const nq=cmp(q),digits=q.replace(/\D/g,"");const hits=new Map();
+  const add=(p,n,dist,score)=>{const cur=hits.get(p.amm);if(!cur||cur.score>score)hits.set(p.amm,{p,n,dist,score})};
+  if(nq){
+    horsList().forEach(a=>{const k=cmp(a.nom);if(k.startsWith(nq))add(horsP(a),a.nom,a.distributeur||"",0);else if(k.includes(nq))add(horsP(a),a.nom,a.distributeur||"",2)});
+    S.produits.forEach(a=>{const p=CAT.byAmm.get(a.amm);if(!p)return;(a.noms||[]).forEach(x=>{const k=cmp(x.nom);if(k.startsWith(nq))add(p,x.nom,x.distributeur,0);else if(k.includes(nq))add(p,x.nom,x.distributeur,2)})});
+    for(const x of CAT.names){if(x.k.startsWith(nq))add(x.p,x.n,"",x.second?1:0);else if(nq.length>=3&&x.k.includes(nq))add(x.p,x.n,"",3)}
+    if(digits.length>=4)CAT.prods.forEach(p=>{if(p.amm.startsWith(digits))add(p,p.nom,"",0)});
+    if(nq.length>=4)CAT.prods.forEach(p=>{if(cmp(p.sa).includes(nq))add(p,p.nom,"",4)});
+  }
+  let arr=[...hits.values()];
+  arr.forEach(h=>{h.fit=keys&&!h.p.hors?usagesOf(h.p).some(u=>fits(u,keys)):null});
+  arr.sort((a,b)=>(keys?((b.fit===false?0:1)-(a.fit===false?0:1)):0)||a.score-b.score||(a.p.etat==="A"?0:1)-(b.p.etat==="A"?0:1)||a.n.localeCompare(b.n,"fr"));
+  return lim?arr.slice(0,lim):arr;
+}
+
+/* ---------- onglet produits ---------- */
+const PF={q:"",cult:"",fn:"",open:""};
+function renderProduits(){
+  const el=$("#v-produits");
+  if(!$("#p-res")){
+    const cults=[...new Set(S.parcelles.map(p=>p.culture).filter(c=>cultKeys(c)))].sort((a,b)=>a.localeCompare(b,"fr"));
+    el.innerHTML=`<div class="card" style="gap:14px"><div class="view-head"><div><h2>Produits</h2><div class="small muted" id="p-sub">Catalogue officiel E-Phy (ANSES)</div></div></div>
+      <div class="filters">
+        <label class="f" style="flex:2 1 220px"><span>Rechercher</span><input id="p-q" value="${esc(PF.q)}" placeholder="Nom sur le bidon, n° AMM ou substance" autocomplete="off"></label>
+        <label class="f" style="flex:1 1 160px"><span>Autorisé sur</span><select id="p-cult"><option value="">Toutes cultures</option>${cults.map(c=>`<option ${c===PF.cult?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+        <label class="f" style="flex:1 1 140px"><span>Type</span><select id="p-fn">${["","Herbicide","Fongicide","Insecticide","Régulateur","Molluscicide","Adjuvant"].map(f=>`<option value="${f}" ${f===PF.fn?"selected":""}>${f||"Tous"}</option>`).join("")}</select></label>
+      </div><div id="p-hors"></div><div id="p-res"></div></div>`;
+  }
+  renderProdRes();
+}
+function renderHors(){
+  const el=$("#p-hors");if(!el)return;const nq=cmp(PF.q);
+  const list=horsList().filter(a=>!nq||cmp(a.nom).includes(nq)||cmp(a.distributeur).includes(nq));
+  el.innerHTML=`<div class="card" style="background:var(--bg)"><div class="row between"><div><b>Produits hors E-Phy</b><div class="small muted">Engrais foliaires, oligo-éléments, biostimulants : sans AMM, utilisables dans un mélange.</div></div><button class="btn sm" data-act="h-new">+ Ajouter</button></div>
+    ${list.length?`<div class="names">${list.map(a=>`<button class="chip" data-act="h-edit" data-id="${esc(a.id)}" style="cursor:pointer"><b>${esc(a.nom)}</b><span class="muted">${esc(a.categorie||"")}${a.distributeur?" · "+esc(a.distributeur):""}</span></button>`).join("")}</div>`:`<p class="small muted">${horsList().length?"Aucun produit hors E-Phy ne correspond.":"Aucun pour l'instant."}</p>`}</div>`;
+}
+function formHors(a){
+  openSheet(`<form data-form="hors" data-id="${a?esc(a.id):""}" autocomplete="off"><h2>${a?"Modifier le produit":"Produit hors E-Phy"}</h2>
+    <p class="small muted">Pour les produits sans n° AMM (engrais foliaire, oligo-élément, biostimulant). Ils apparaîtront dans la recherche de produit à la saisie.</p>
+    <div class="g2"><label class="f"><span>Nom commercial</span><input id="h-nom" required value="${esc(a?a.nom:"")}"></label>
+    <label class="f"><span>Catégorie</span><select id="h-cat">${HCATS.map(c=>`<option ${a&&a.categorie===c?"selected":""}>${c}</option>`).join("")}</select></label></div>
+    <div class="g3"><label class="f"><span>Distributeur</span><input id="h-dist" value="${esc(a?a.distributeur||"":"Unéal")}"></label>
+    <label class="f"><span>Unité de dose</span><select id="h-u">${UNITS.map(u=>`<option ${a&&a.unite===u?"selected":""}>${u}</option>`).join("")}</select></label>
+    <label class="f"><span>Conditionnement</span><input id="h-cond" value="${esc(a?a.conditionnement||"":"")}" placeholder="ex. bidon 10 L"></label></div>
+    <label class="f"><span>Composition</span><input id="h-compo" value="${esc(a?a.composition||"":"")}" placeholder="ex. bore 150 g/L (voir l'étiquette)"></label>
+    <label class="f"><span>Notes</span><textarea id="h-notes">${esc(a?a.notes||"":"")}</textarea></label>
+    <div class="foot">${a?delBtn("del-hors",a.id,"Supprimer"):""}<button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+function renderProdRes(){
+  renderHors();
+  const box=$("#p-res");if(!box)return;
+  if(!CAT){box.innerHTML=`<div class="empty">${CATERR?"Le catalogue E-Phy n'a pas pu être chargé. Rechargez la page.":"Chargement du catalogue E-Phy…"}</div>`;return}
+  $("#p-sub").textContent=`Catalogue officiel E-Phy (ANSES) du ${fdate(CAT.date)} · ${CAT.prods.filter(p=>p.etat==="A").length} produits autorisés, ${CAT.prods.filter(p=>p.etat==="P").length} imports parallèles, ${CAT.prods.filter(p=>p.etat==="R").length} retirés encore utilisables`;
+  const keys=PF.cult?cultKeys(PF.cult):null;
+  let list;
+  if(PF.q.trim())list=searchProds(PF.q,keys,0).map(h=>h.p);
+  else if(keys||PF.fn)list=CAT.prods.slice().sort((a,b)=>a.nom.localeCompare(b.nom,"fr"));
+  else{const used=[...new Set(S.interventions.map(x=>x.amm))].map(a=>CAT.byAmm.get(a)).filter(Boolean);const al=S.produits.map(a=>CAT.byAmm.get(a.amm)).filter(Boolean);
+    list=[...new Set(used.concat(al))];
+    if(!list.length){box.innerHTML=`<div class="empty">Tapez le nom inscrit sur le bidon, un n° AMM ou une substance active.<br>Ou choisissez une culture pour voir tous les produits autorisés dessus.</div>`;return}}
+  if(keys)list=list.filter(p=>usagesOf(p).some(u=>fits(u,keys)));
+  if(PF.fn)list=list.filter(p=>norm(p.fn).includes(norm(PF.fn)));
+  const total=list.length;list=list.slice(0,60);
+  if(!total){box.innerHTML=`<div class="empty">Aucun produit ne correspond.</div>`;return}
+  box.innerHTML=`<div class="small muted" style="margin-bottom:8px">${total} produit${total>1?"s":""}${total>60?" · 60 premiers affichés, affinez la recherche":""}${!PF.q.trim()&&!keys&&!PF.fn?" · produits que vous utilisez":""}</div>
+    <div class="prods">${list.map(p=>prodCard(p,keys)).join("")}</div>`;
+}
+function prodCard(p,keys){
+  const al=aliasOf(p.amm),us=usagesOf(p),show=PF.open===p.amm;
+  let ul=keys?us.filter(u=>fits(u,keys)):us;
+  return`<div class="card"><div class="row between" style="align-items:flex-start"><h2 style="font-size:1.2rem">${esc(p.nom)}</h2><span class="amm">${p.etat==="P"?"Permis":"AMM"} ${esc(p.amm)}</span></div>
+    <div class="row">${prodBadge(p)}${p.fn?`<span class="tag">${esc(p.fn)}</span>`:""}</div>
+    ${p.seconds.length?`<div class="small"><span class="muted">Autres noms :</span> ${p.seconds.map(esc).join(" · ")}</div>`:""}
+    ${al&&al.noms&&al.noms.length?`<div class="names">${al.noms.map(n=>`<span class="chip"><span class="muted">${esc(n.distributeur)}</span><b>${esc(n.nom)}</b></span>`).join("")}</div>`:""}
+    <dl class="facts small"><dt>Titulaire</dt><dd>${esc(p.tit)}</dd>${p.sa?`<dt>Substances</dt><dd>${esc(p.sa)}</dd>`:""}${p.form?`<dt>Formulation</dt><dd>${esc(p.form)}</dd>`:""}</dl>
+    <div class="row"><button class="btn sm" data-act="p-open" data-id="${esc(p.amm)}" aria-expanded="${show}">${show?"Masquer":"Voir"} les usages${keys?` sur ${esc(cultLab(PF.cult))}`:""} (${ul.length})</button><button class="btn sm ghost" data-act="alias" data-id="${esc(p.amm)}">Noms distributeurs</button></div>
+    ${show?usageTable(ul):""}</div>`;
+}
+function usageTable(ul){
+  if(!ul.length)return`<p class="small muted">Aucun usage autorisé.</p>`;
+  return`<div class="tablewrap"><table class="utable"><thead><tr><th>Usage</th><th>Dose max</th><th>DAR</th><th>Appl. max</th><th>ZNT</th></tr></thead><tbody>${ul.slice(0,80).map(u=>`<tr><td><b>${esc(u.lab.split("*")[0])}</b> · ${esc(shortLab(u.lab))}${u.prov?` <span class="tag warn">provisoire</span>`:""}${u.fin?` <span class="tag warn">jusqu'au ${fdate(u.fin)}</span>`:""}</td><td class="num">${u.dose!=null?fr(u.dose,u.dose%1?3:0).replace(/,?0+$/,"")+" "+esc(u.unit):"—"}</td><td class="num">${u.dar!=null?u.dar+" j":esc(u.darBbch||"—")}</td><td class="num">${u.nb??"—"}</td><td class="small">${esc(fmtZnt(u)||"—")}</td></tr>`).join("")}</tbody></table></div>${ul.length>80?`<p class="small muted">${ul.length-80} usages de plus : filtrez par culture.</p>`:""}`;
+}
+function formAlias(amm){
+  const p=CAT&&CAT.byAmm.get(amm);if(!p)return;const al=aliasOf(amm);
+  const noms=al&&al.noms&&al.noms.length?al.noms:[{distributeur:"Unéal",nom:""},{distributeur:"Vasken",nom:""}];
+  openSheet(`<form data-form="alias" data-amm="${esc(amm)}"><h2>Noms distributeurs</h2>
+    <p class="small muted">${esc(p.nom)} · ${p.etat==="P"?"Permis":"AMM"} ${esc(amm)}. Ajoutez le nom sous lequel votre distributeur vend ce produit : il sera reconnu à la saisie.</p>
+    <div id="pr-noms" style="display:flex;flex-direction:column;gap:6px">${noms.map(nameRow).join("")}</div>
+    <div><button type="button" class="btn sm" data-act="add-nom">Ajouter un nom</button></div>
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+const nameRow=n=>`<div class="namerow"><input aria-label="Distributeur" placeholder="Distributeur" value="${esc(n.distributeur||"")}" data-nd><input aria-label="Nom commercial" placeholder="Nom commercial" value="${esc(n.nom||"")}" data-nn><button type="button" class="btn ghost sm" data-act="rm-nom" aria-label="Retirer">✕</button></div>`;
+
+/* ---------- fusion d'îlots ---------- */
+function mergeRings(pc,rings,tol){
+  const open=r=>{const c=r.slice();const f=c[0],l=c[c.length-1];if(f[0]===l[0]&&f[1]===l[1])c.pop();return c};
+  const close=r=>r.concat([r[0]]);
+  const area=r=>{let s=0;for(let i=0;i<r.length;i++){const a=r[i],b=r[(i+1)%r.length];s+=a[0]*b[1]-b[0]*a[1]}return s/2};
+  function nearest(p,B){let best=null;for(let i=0;i<B.length;i++){const a=B[i],b=B[(i+1)%B.length],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy;let t=L2?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L2:0;t=Math.max(0,Math.min(1,t));const q=[a[0]+t*dx,a[1]+t*dy],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(!best||d<best.d)best={d,q,s:i,t}}return best}
+  function snap(A,B){
+    const n=B.length,cum=[0];for(let i=0;i<n;i++)cum.push(cum[i]+Math.hypot(B[(i+1)%n][0]-B[i][0],B[(i+1)%n][1]-B[i][1]));const P=cum[n];
+    const pos=h=>cum[h.s]+h.t*(cum[h.s+1]-cum[h.s]);
+    const info=A.map(p=>{const h=nearest(p,B);return h.d<=tol?{p:h.q,h,u:pos(h)}:{p}});
+    const out=[];
+    for(let i=0;i<info.length;i++){const a=info[i],b=info[(i+1)%info.length];out.push(a.p);
+      if(a.h&&b.h){let fw=(b.u-a.u+P)%P,bw=P-fw;const chord=Math.hypot(b.p[0]-a.p[0],b.p[1]-a.p[1]);
+        if(Math.min(fw,bw)<=chord*1.5+tol){
+          if(fw<=bw){let k=(a.h.s+1)%n,guard=0;while(guard++<n){const uk=cum[k];const d=(uk-a.u+P)%P;if(d<=0||d>=fw)break;out.push(B[k]);k=(k+1)%n}}
+          else{let k=a.h.s,guard=0;if(a.h.t===0)k=(k-1+n)%n;while(guard++<n){const uk=cum[k];const d=(a.u-uk+P)%P;if(d<=0||d>=bw)break;out.push(B[k]);k=(k-1+n)%n}}
+        }}}
+    return out;
+  }
+  const q=v=>Math.round(v*1000)/1000;
+  let acc=[[open(rings[0]).map(p=>[q(p[0]),q(p[1])])]];
+  for(let i=1;i<rings.length;i++){
+    let R=open(rings[i]).map(p=>[q(p[0]),q(p[1])]);
+    // recolle sur le plus grand anneau extérieur courant
+    for(const poly of acc){R=snap(R,open(poly[0]))}
+    R=R.map(p=>[q(p[0]),q(p[1])]);
+    const u=pc.union(acc.map(poly=>poly.map(r=>close(open(r)))),[close(R)]);
+    acc=u.map(poly=>[open(poly[0])].concat(poly.slice(1).map(open).filter(h=>Math.abs(area(h))>=25)));
+  }
+  return acc;
+}
+
+
+function doMerge(){
+  const PC=window.polygonClipping;
+  if(!PC){toast("Module de fusion non chargé : vérifiez la connexion et rechargez la page.");return}
+  const ils=S.merge.map(ilotOf).filter(Boolean);if(ils.length<2)return;
+  let res;
+  try{res=mergeRings(PC,ils.map(i=>i.coords.map(P)),3)}catch(e){toast("Fusion impossible sur ces contours.");return}
+  if(res.length!==1){toast("Ces îlots ne se touchent pas (ou seulement par un coin) : la fusion n'est possible qu'entre îlots voisins.");return}
+  const toLL=r=>r.map(p=>{const u=U(p[0],p[1]);return[+u[0].toFixed(7),+u[1].toFixed(7)]});
+  const coords=toLL(res[0][0]),holes=res[0].slice(1).map(toLL);
+  const holesHa=holes.reduce((s,h)=>s+areaHa(h),0),newHa=areaHa(coords)-holesHa;
+  S.mergeRes={ids:ils.map(i=>i.id),coords,holes};
+  const names=ils.map(i=>String(i.nom)).sort((a,b)=>a.localeCompare(b,"fr",{numeric:true}));
+  const nParc=S.parcelles.filter(p=>S.mergeRes.ids.includes(p.ilotId)).length;
+  openSheet(`<form data-form="merge"><h2>Fusionner ${ils.length} îlots</h2>
+    <div class="info">${ils.map(i=>`<span>Îlot ${esc(i.nom)} · <span class="mono">${fr(ilotHa(i))} ha</span></span>`).join("")}<span><b>Nouvel îlot : <span class="mono">${fr(newHa)} ha</span></b>${holes.length?` · garde ${holes.length>1?holes.length+" vides":"un vide"} de ${fr(holesHa)} ha à l'intérieur (terrain d'autres îlots)`:""}</span></div>
+    <label class="f"><span>Numéro de l'îlot fusionné</span><select id="mf-nom">${names.map(n=>`<option>${esc(n)}</option>`).join("")}</select></label>
+    <p class="small muted">${nParc?`Les ${nParc} parcelles de ces îlots (toutes campagnes) seront rattachées à l'îlot fusionné. `:""}Les interventions déjà enregistrées ne changent pas.</p>
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Fusionner</button></div></form>`);
+}
+
+/* ---------- découpe de parcelle ---------- */
+function cutRing(pc,ring,line,w){
+  const q=v=>Math.round(v*1000)/1000,Q=p=>[q(p[0]),q(p[1])];
+  const open=r=>{const c=r.slice();const f=c[0],l=c[c.length-1];if(f[0]===l[0]&&f[1]===l[1])c.pop();return c};
+  // prolonge la ligne de 15 m à chaque bout pour bien traverser le contour
+  const L=line.slice();const ext=(a,b)=>{const dx=a[0]-b[0],dy=a[1]-b[1],d=Math.hypot(dx,dy)||1;return[a[0]+dx/d*15,a[1]+dy/d*15]};
+  L[0]=ext(L[0],L[1]);L[L.length-1]=ext(L[L.length-1],L[L.length-2]);
+  const strips=[];
+  for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);if(d<1e-6)continue;
+    const nx=-dy/d*w/2,ny=dx/d*w/2,ex=dx/d*w/2,ey=dy/d*w/2;
+    const p0=Q([a[0]-ex+nx,a[1]-ey+ny]);strips.push([[p0,Q([b[0]+ex+nx,b[1]+ey+ny]),Q([b[0]+ex-nx,b[1]+ey-ny]),Q([a[0]-ex-nx,a[1]-ey-ny]),p0]])}
+  const R=open(ring).map(Q);R.push(R[0]);
+  const knife=strips.length>1?pc.union(...strips):strips;
+  return pc.difference([R],knife).map(poly=>poly.map(open));
+}
+
+
+function doCut(){
+  const PC=window.polygonClipping;if(!PC){toast("Module de découpe non chargé : vérifiez la connexion et rechargez la page.");return}
+  const p=S.parcelles.find(x=>x.id===S.cut.pid);if(!p)return;
+  let res;try{res=cutRing(PC,p.coords.map(P),S.cut.pts.map(P),0.02)}catch(e){toast("Découpe impossible avec ce tracé. Essayez une ligne plus simple.");return}
+  const toLL=r=>r.map(q=>{const u=U(q[0],q[1]);return[+u[0].toFixed(7),+u[1].toFixed(7)]});
+  const pieces=res.map(poly=>toLL(poly[0])).filter(r=>r.length>=3&&areaHa(r)>0.0001).sort((a,b)=>areaHa(b)-areaHa(a));
+  if(pieces.length<2){toast("La ligne doit traverser la parcelle d'un bord à l'autre : commencez et finissez le tracé à l'extérieur.");return}
+  S.cut.pieces=pieces;drawMap();renderDrawbar();
+  const letters="bcdefgh",cols=["#E5484D","#3E8ED0","#F5A524","#8E4EC6","#30A46C"];
+  const nInt=S.interventions.filter(x=>x.parcelleId===p.id).length;
+  openSheet(`<form data-form="cut"><h2>Découper ${esc(p.nom)}</h2>
+    <p class="small muted">${fr(areaHa(p.coords))} ha découpés en ${pieces.length} morceaux, numérotés sur la carte.</p>
+    ${pieces.map((pc,k)=>`<div class="card" style="gap:8px;border-left:4px solid ${cols[k%5]}"><div class="row between"><b>Morceau ${k+1}</b><span class="mono">${fr(areaHa(pc))} ha</span></div>
+      <div class="g2"><label class="f"><span>Nom</span><input id="cf-nom-${k}" required value="${esc(k?p.nom+" "+letters[k-1]:p.nom)}"></label>
+      <label class="f"><span>Culture</span>${cultSelect("cf-cult-"+k,p.culture)}</label></div></div>`).join("")}
+    ${nInt?`<label class="f"><span>Les ${nInt} intervention${nInt>1?"s":""} déjà saisie${nInt>1?"s":""} restent sur</span><select id="cf-keep">${pieces.map((pc,k)=>`<option value="${k}">Morceau ${k+1}</option>`).join("")}</select></label>`:""}
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Revenir au tracé</button><button class="btn primary">Découper</button></div></form>`);
+}
+/* ---------- feuilles (formulaires) ---------- */
+function openSheet(html){$("#sheetcard").innerHTML=html;$("#sheet").hidden=false;const f=$("#sheetcard input,#sheetcard select");if(f&&!matchMedia("(pointer:coarse)").matches)f.focus()}
+function closeSheet(){$("#sheet").hidden=true;$("#sheetcard").innerHTML="";S.imp=null;if(rpgSel){rpgSel=null;setTimeout(drawMap,0)}if(S.cut&&S.cut.pieces){S.cut.pieces=null;drawMap();renderDrawbar()}}
+$("#sheet").addEventListener("pointerdown",e=>{if(e.target.id==="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheet").hidden)closeSheet()});
+const ilotOpts=sel=>`<option value="">Aucun</option>`+S.ilots.slice().sort((a,b)=>String(a.nom).localeCompare(String(b.nom),"fr",{numeric:true})).map(i=>`<option value="${i.id}" ${i.id===sel?"selected":""}>Îlot ${esc(i.nom)}</option>`).join("");
+const delBtn=(act,id,label)=>`<button type="button" class="btn danger left" data-act="${act}" data-id="${id}">${label}</button>`;
+
+function formParcelle(p){
+  const coords=p?p.coords:S.pending;let ilot=p?p.ilotId:"";
+  if(!p&&coords){const c=centroid(coords);const i=S.ilots.find(i=>inIlot(c,i));if(i)ilot=i.id}
+  if(!p&&S.pendingIlot)ilot=S.pendingIlot;
+  openSheet(`<form data-form="parc" data-id="${p?p.id:""}"><h2>${p?"Modifier la parcelle":"Nouvelle parcelle"}</h2>
+   <div class="g2"><label class="f"><span>Nom</span><input id="pf-nom" required value="${esc(p?p.nom:"")}" placeholder="ex. Le Grand Champ"></label>
+   <label class="f"><span>Culture</span>${cultSelect("pf-cult",p?p.culture:"")}</label></div>
+   <div class="g2"><label class="f"><span>Îlot PAC</span><select id="pf-ilot">${ilotOpts(ilot)}</select></label>
+   <label class="f"><span>Campagne</span>${campSelect("pf-camp",p?p.campagne:S.campagne,[defCamp()+1])}</label></div>
+   <div class="info">Surface calculée : <b class="mono">${fr(areaHa(coords))} ha</b></div>
+   <div class="foot">${p?delBtn("del-p",p.id,"Supprimer"):""}<button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+function formIlot(i){
+  openSheet(`<form data-form="ilot" data-id="${i?i.id:""}"><h2>${i?"Modifier l'îlot":"Nouvel îlot"}</h2>
+   <div class="g2"><label class="f"><span>Numéro ou nom de l'îlot</span><input id="if-nom" required value="${esc(i?i.nom:"")}" placeholder="ex. 3"></label>
+   <label class="f"><span>Commune (code INSEE)</span><input id="if-com" inputmode="numeric" pattern="[0-9AB]{5}" maxlength="5" value="${esc(i&&i.commune||"")}" placeholder="ex. 62054"></label></div>
+   <div class="info">Surface calculée : <b class="mono">${fr(areaHa(i?i.coords:S.pending))} ha</b></div>
+   <div class="foot">${i?delBtn("del-i",i.id,"Supprimer l'îlot"):""}<button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+
+/* ---------- sélection multiple ---------- */
+function toggleMulti(id){const k=S.multi.indexOf(id);if(k>=0)S.multi.splice(k,1);else S.multi.push(id);drawMap();renderDrawbar();renderPanel()}
+function formMultiCult(){
+  const ps=S.multi.map(id=>S.parcelles.find(p=>p.id===id)).filter(Boolean);
+  openSheet(`<form data-form="mcult"><h2>Changer la culture</h2>
+    <p class="small muted">${ps.length} parcelle${ps.length>1?"s":""} : ${ps.map(p=>esc(p.nom)).join(", ")}</p>
+    <label class="f"><span>Nouvelle culture</span>${cultSelect("mc-cult",ps.every(p=>p.culture===ps[0].culture)?ps[0].culture:"")}</label>
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+/* ---------- saisie d'intervention (plusieurs produits possibles : mélange en cuve) ---------- */
+const UNITS=["L/ha","kg/ha","g/ha","mL/ha","grains/m²","doses/ha"];
+const lineFS=l=>l?l._fs||null:null;
+const plines=()=>[...document.querySelectorAll('form[data-form="int"] .pline')];
+function prodLine(x,semis){
+  const units=UNITS.slice();if(x&&x.unite&&!units.includes(x.unite))units.unshift(x.unite);
+  return`<div class="pline">
+   <div class="row between"><b class="small pl-num">Produit</b><button type="button" class="btn sm ghost pl-rm" data-act="rm-prod">Retirer ce produit</button></div>
+   <div class="f"><span class="pl-lab">${semis?"Produit de traitement de semence (si connu)":"Produit utilisé"}</span><input class="pl-prod" aria-label="Produit utilisé" ${semis?"":"required"} value="${esc(x?x.nomCommercial:"")}" placeholder="Tapez le nom inscrit sur le bidon ou le n° AMM" role="combobox" aria-expanded="false">
+   <div class="sugg pl-sugg" role="listbox" hidden></div></div>
+   <label class="f pl-uwrap" hidden><span>Usage autorisé (culture · cible)</span><select class="pl-usage"></select></label>
+   <div class="info pl-info" hidden></div>
+   <div class="g3"><label class="f"><span>Dose</span><input class="pl-dose" type="number" step="0.001" min="0" ${semis?"":"required"} inputmode="decimal" value="${x?esc(x.dose):""}"></label>
+   <label class="f"><span>Unité</span><select class="pl-unite">${units.map(u=>`<option ${x&&x.unite===u?"selected":""}>${esc(u)}</option>`).join("")}</select></label>
+   <div class="f"><span>Quantité totale</span><div class="total pl-qte" style="padding-top:8px">—</div></div></div>
+   <label class="f"><span>Cible</span><input class="pl-cible" value="${esc(x?x.cible||"":"")}" placeholder="ex. altises, septoriose"></label>
+  </div>`;
+}
+function addProdLine(x,semis){
+  const box=$("#if-lines");box.insertAdjacentHTML("beforeend",prodLine(x,semis));
+  const l=box.lastElementChild;l._fs=x?{amm:x.amm,nom:x.nomCommercial,dist:x.distributeur||"",usage:x.usage||"",fixed:true,hors:!!x.horsEphy,hid:x.horsId||"",cat:x.horsEphy?x.fonction||"":""}:null;
+  numberLines();return l;
+}
+function numberLines(){const ls=plines();ls.forEach((l,i)=>{l.querySelector(".pl-num").textContent=ls.length>1?`Produit ${i+1}`:"Produit";l.querySelector(".pl-rm").hidden=ls.length<2||(i===0&&l.dataset.keep==="1")})}
+function formInt(pid,x,pids){
+  const p=S.parcelles.find(p=>p.id===pid)||(x&&S.parcelles.find(p=>p.id===x.parcelleId));
+  const multi=!x&&pids&&pids.length>1?pids.map(id=>S.parcelles.find(q=>q.id===id)).filter(Boolean):null;
+  const parcs=S.parcelles.filter(q=>+q.campagne===+(x?x.campagne:S.campagne));
+  const op=x?x.operateur:(ls.get("cp-op")||"");
+  const semis=x&&x.type==="semis";
+  openSheet(`<form data-form="int" data-id="${x?x.id:""}" data-multi="${multi?"1":""}" autocomplete="off"><h2>${x?"Modifier l'intervention":multi?"Intervention groupée":"Nouvelle intervention"}</h2>
+   <label class="f"><span>Type d'intervention</span><select id="if-type"><option value="trait">Traitement phytosanitaire</option><option value="semis" ${semis?"selected":""}>Semis de semences ou plants traités</option></select></label>
+   <div class="g2"><label class="f"><span>Date</span><input id="if-date" type="date" required value="${esc(x?x.date:today())}"></label>
+   ${multi?`<input type="hidden" id="if-parc" value="${multi[0].id}"><div class="f"><span>Parcelles</span><div class="small" style="padding-top:8px"><b>${multi.length} parcelles</b> · même traitement sur toutes</div></div></div>
+   <div class="f"><span>Surface traitée par parcelle (ha)</span><div class="mlist">${multi.map(q=>`<label class="mrow"><span class="small"><b>${esc(q.nom)}</b> <span class="muted">· ${esc(q.culture)}</span></span><input class="if-ms" data-pid="${q.id}" type="number" step="0.01" min="0" inputmode="decimal" value="${areaHa(q.coords).toFixed(2)}" aria-label="Surface ${esc(q.nom)}"></label>`).join("")}</div></div>`
+   :`<label class="f"><span>Parcelle</span><select id="if-parc" required>${parcs.map(q=>`<option value="${q.id}" ${p&&q.id===p.id?"selected":""}>${esc(q.nom)} · ${esc(q.culture)}</option>`).join("")}</select></label></div>`}
+   <label class="f"><span>${multi?"Surface totale (ha)":"Surface traitée (ha)"}</span><input id="if-surf" type="number" step="0.01" min="0" required inputmode="decimal" ${multi?"readonly":""} value="${x?x.surface:multi?multi.reduce((s,q)=>s+areaHa(q.coords),0).toFixed(2):(p?areaHa(p.coords).toFixed(2):"")}"></label>
+   <div class="g2 t-semis" ${semis?"":"hidden"}><label class="f"><span>Semence ou plant (espèce, variété)</span><input id="if-semence" value="${esc(x&&x.semence||"")}" placeholder="ex. blé tendre LG Absalon"></label>
+   <label class="f"><span>Substances actives du traitement</span><input id="if-sa" value="${esc(x&&x.substances||"")}" placeholder="inscrites sur le sac"></label></div>
+   <div id="if-lines" class="plines"></div>
+   <button type="button" class="btn" data-act="add-prod">+ Ajouter un produit (mélange)</button>
+   <label class="f"><span>Stade de la culture</span><input id="if-stade" value="${esc(x?x.stade:"")}" placeholder="ex. 4 feuilles"></label>
+   <fieldset class="regbox"><legend>Mentions du registre (arrêté du 24/12/2025)</legend>
+   <div class="g3"><label class="f"><span>Stade BBCH</span><input id="if-bbch" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" value="${esc(x&&x.bbch||"")}" placeholder="ex. 32"></label>
+   <label class="f"><span>Heure de début</span><input id="if-h1" type="time" value="${esc(x&&x.hDebut||"")}"></label>
+   <label class="f"><span>Heure de fin</span><input id="if-h2" type="time" value="${esc(x&&x.hFin||"")}"></label></div>
+   <div class="g2"><label class="f"><span>N° de lot (semences ou plants traités)</span><input id="if-lot" value="${esc(x&&x.lot||"")}"></label>
+   <label class="f"><span>Rentrée anticipée</span><input id="if-rentree" value="${esc(x&&x.rentree||"")}" placeholder="moment, lieu, motif, protections"></label></div>
+   <p class="small muted">Horaires à remplir quand l'autorisation du produit l'exige (par exemple traitement en floraison, mention abeilles). Rentrée anticipée et n° de lot seulement si c'est le cas.</p></fieldset>
+   <label class="f"><span>Opérateur</span><input id="if-op" value="${esc(op)}"></label>
+   <label class="f"><span>Notes</span><textarea id="if-notes">${esc(x?x.notes:"")}</textarea></label>
+   <div class="foot">${x?delBtn("del-int",x.id,"Supprimer"):""}<button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>`);
+  const l0=addProdLine(x,semis);if(x){l0.dataset.keep="1";numberLines()}
+  intRefresh();
+}
+const intParc=()=>S.parcelles.find(p=>p.id===($("#if-parc")||{}).value);
+const intParcs=()=>{const ms=[...document.querySelectorAll(".if-ms")];return ms.length?ms.map(i=>S.parcelles.find(p=>p.id===i.dataset.pid)).filter(Boolean):[intParc()].filter(Boolean)};
+const unionKeys=ps=>{const k=new Set();let any=false;ps.forEach(p=>{const c=cultKeys(p.culture);if(c){any=true;c.forEach(x=>k.add(x))}});return any?[...k]:null};
+function intSugg(l){
+  const box=l.querySelector(".pl-sugg"),inp=l.querySelector(".pl-prod"),FS=lineFS(l);
+  const q=inp.value.trim();
+  if(!q||(FS&&FS.nom===q)){box.hidden=true;inp.setAttribute("aria-expanded","false");return}
+  if(!CAT){box.hidden=false;box.innerHTML=`<div class="small muted" style="padding:8px">Chargement du catalogue E-Phy…</div>`;return}
+  const ps=intParcs(),parc=ps[0],keys=unionKeys(ps);
+  const hs=searchProds(q,keys,8);
+  box.hidden=false;inp.setAttribute("aria-expanded","true");
+  box.innerHTML=hs.length?hs.map((h,i)=>`<button type="button" role="option" data-act="pick" data-amm="${esc(h.p.amm)}" data-hid="${esc(h.p.hid||"")}" data-n="${esc(h.n)}" data-d="${esc(h.dist)}"><span class="n"><b>${esc(h.n)}</b>${h.dist?` <span class="muted">· ${esc(h.dist)}</span>`:""}${h.n!==h.p.nom?` <span class="muted">= ${esc(h.p.nom)}</span>`:""}</span>
+    <span class="small muted">${h.p.hors?"Hors E-Phy · sans AMM":`${h.p.etat==="P"?"Permis":"AMM"} ${esc(h.p.amm)}`} · ${esc(h.p.fn||h.p.type)}${h.p.etat==="R"?" · retiré":""}</span>
+    ${h.p.hors?`<span class="tag">${esc(h.p.fn)}</span>`:keys?(h.fit?`<span class="tag ok">Autorisé sur ${esc(ps.length>1?"ces cultures":cultLab(parc.culture))}</span>`:`<span class="tag warn">Pas d'usage sur ${esc(ps.length>1?"ces cultures":cultLab(parc.culture))}</span>`):""}</button>`).join("")
+    :`<div class="small muted" style="padding:8px">Aucun produit E-Phy ne correspond à « ${esc(q)} ». Vérifiez l'orthographe ou tapez le n° AMM inscrit sur l'étiquette.</div>`;
+}
+function intRefresh(){
+  const f=$('form[data-form="int"]');if(!f)return;
+  const ms=[...document.querySelectorAll(".if-ms")];if(ms.length)$("#if-surf").value=ms.reduce((s,i)=>s+(parseFloat(i.value)||0),0).toFixed(2);
+  const L=plines(),amms=L.map(l=>(lineFS(l)||{}).amm).filter(Boolean);
+  L.forEach(l=>lineRefresh(f,l,amms));
+}
+function lineRefresh(f,l,amms){
+  const ps=intParcs(),parc=ps[0],keys=unionKeys(ps),FS=lineFS(l);
+  const p=FS&&CAT?CAT.byAmm.get(FS.amm):null;
+  const uw=l.querySelector(".pl-uwrap"),us=l.querySelector(".pl-usage"),info=l.querySelector(".pl-info");
+  const dose=parseFloat(l.querySelector(".pl-dose").value),surf=parseFloat($("#if-surf").value),unit=l.querySelector(".pl-unite").value;
+  l.querySelector(".pl-qte").textContent=(!isNaN(dose)&&!isNaN(surf))?`${fr(dose*surf,2)} ${unitTot(unit)}`:"—";
+  if(!FS){uw.hidden=true;info.hidden=true;return}
+  if(FS.hors){uw.hidden=true;info.hidden=false;const d=S.produits.find(a=>a.id===FS.hid)||{};const dup=amms&&amms.filter(a=>a===FS.amm).length>1;
+    info.className="info pl-info"+(dup?" warn":"");info.innerHTML=`<span><b>${esc(FS.nom)}</b> · ${esc(d.categorie||FS.cat||"Hors E-Phy")} · sans AMM</span><span class="small muted">Produit hors E-Phy : pas de dose maximale ni de DAR officiels à contrôler.${d.composition?` Composition : ${esc(d.composition)}.`:""}</span>${dup?"<span>⚠ Ce produit est saisi deux fois dans le mélange.</span>":""}`;return}
+  if(!p){uw.hidden=true;info.hidden=false;info.className="info pl-info"+(CAT?" warn":"");info.innerHTML=CAT?`<span>${esc(FS.nom)} (AMM ${esc(FS.amm)}) n'est plus dans le catalogue E-Phy actuel.</span>`:`<span>Chargement du catalogue E-Phy…</span>`;return}
+  const all=usagesOf(p),fit=keys?all.filter(u=>fits(u,keys)):all,list=fit.length?fit:all;
+  const cur=us.dataset.amm===p.amm&&us.dataset.parc===ps.map(q=>q.id).join(",")?us.value:FS.usage;
+  us.innerHTML=`<option value="">— Choisir l'usage —</option>`+list.map(u=>`<option value="${esc(u.lab)}" ${u.lab===cur?"selected":""}>${esc(u.lab.split("*")[0])} · ${esc(shortLab(u.lab))}${u.dose!=null?` · max ${String(u.dose).replace(".",",")} ${esc(u.unit)}`:""}</option>`).join("");
+  {const uu=list.find(u=>u.lab===us.value);if(uu)autoDose(l,uu)}
+  us.dataset.amm=p.amm;us.dataset.parc=ps.map(q=>q.id).join(",");uw.hidden=!list.length;
+  const u=list.find(u=>u.lab===us.value);FS.usage=us.value;
+  const w=[],li=[];
+  li.push(`<span><b>${esc(p.nom)}</b> · ${p.etat==="P"?"Permis":"AMM"} <b class="mono">${esc(p.amm)}</b>${p.seconds.length?` · aussi vendu sous : ${p.seconds.map(esc).join(", ")}`:""}</span>`);
+  if(amms&&amms.filter(a=>a===p.amm).length>1)w.push("Ce produit est saisi deux fois dans le mélange.");
+  if(p.etat==="R")w.push(`Produit retiré : utilisation autorisée jusqu'au ${fdate(p.fin)}.`);
+  if(ps.length>1){const no=ps.filter(q=>{const k=cultKeys(q.culture);return k&&!all.some(u=>fits(u,k))});if(no.length)w.push(`Aucun usage autorisé pour ce produit sur : ${no.map(q=>esc(q.nom)+" ("+esc(q.culture)+")").join(", ")}.`)}
+  else if(keys&&!fit.length)w.push(`Aucun usage autorisé sur ${esc(parc.culture)} pour ce produit.`);
+  if(u){
+    li.push(`<span>Dose maximale : <b>${String(u.dose??"—").replace(".",",")} ${esc(u.unit)}</b>${u.nb!=null?` · ${u.nb} application${u.nb>1?"s":""} max par campagne`:""}${u.bMin!=null||u.bMax!=null?` · stades BBCH ${u.bMin??"?"} à ${u.bMax??"?"}`:""}</span>`);
+    const z=fmtZnt(u);if(z)li.push(`<span>ZNT : ${esc(z)}</span>`);
+    if(u.dar!=null&&$("#if-date").value){const d=new Date($("#if-date").value+"T12:00:00");d.setDate(d.getDate()+u.dar);li.push(`<span>DAR ${u.dar} j : récolte possible à partir du <b>${d.toLocaleDateString("fr-FR")}</b>.</span>`)}
+    else if(u.darBbch)li.push(`<span>Délai avant récolte : ${esc(u.darBbch)}</span>`);
+    if(u.dose!=null&&!isNaN(dose)&&norm(unit)===norm(u.unit).replace("/an","")&&dose>u.dose)w.push(`Dose supérieure à la dose maximale autorisée (${String(u.dose).replace(".",",")} ${esc(u.unit)}).`);
+    if(ps.length>1){const uc=u.lab.split("*")[0];const off=ps.filter(q=>{const k=cultKeys(q.culture);return k&&!k.includes(uc)});if(off.length)w.push(`L'usage choisi (${esc(uc)}) ne correspond pas à la culture de : ${off.map(q=>esc(q.nom)+" ("+esc(q.culture)+")").join(", ")}.`)}
+    if(u.nb!=null)ps.forEach(q=>{const n=S.interventions.filter(x=>x.parcelleId===q.id&&x.amm===p.amm&&x.id!==f.dataset.id).length;if(n>=u.nb)w.push(`Déjà ${n} application${n>1?"s":""} de ce produit sur ${ps.length>1?esc(q.nom):"cette parcelle"} cette campagne (maximum ${u.nb}).`)});
+    if(u.prov)w.push("Usage autorisé à titre provisoire.");
+    if(u.fin)w.push(`Usage retiré : utilisation possible jusqu'au ${fdate(u.fin)}.`);
+    if(u.cond)li.push(`<details><summary class="small">Conditions d'emploi</summary><div class="small">${esc(u.cond)}</div></details>`);
+  }
+  info.hidden=false;info.className="info pl-info"+(w.length?" warn":"");
+  info.innerHTML=li.join("")+w.map(x=>`<span>⚠ ${x}</span>`).join("");
+}
+function intPickUsage(l){
+  const FS=lineFS(l);const p=FS&&CAT&&CAT.byAmm.get(FS.amm);if(!p)return;const u=usagesOf(p).find(u=>u.lab===l.querySelector(".pl-usage").value);if(!u)return;
+  const sel=l.querySelector(".pl-unite");if(u.unit){const v=u.unit.replace("/an","");if(![...sel.options].some(o=>o.value===v))sel.insertAdjacentHTML("afterbegin",`<option>${esc(v)}</option>`);sel.value=v}
+  const c=l.querySelector(".pl-cible");if(!c.value.trim()||c.dataset.auto==="1"){c.value=shortLab(u.lab).replace(/^Trt Part\.Aer\. · |^Trt Sol · |^Trt Semences · /,"");c.dataset.auto="1"}
+  autoDose(l,u);
+}
+/* dose pré-remplie avec la dose maximale autorisée de l'usage (modifiable ; dose à l'hectare, la quantité totale suit la surface) */
+function autoDose(l,u){const d=l.querySelector(".pl-dose");if(!d||!u||u.dose==null)return;
+  if(!d.value||d.dataset.auto==="1"){d.value=u.dose;d.dataset.auto="1";
+    const surf=parseFloat($("#if-surf").value),unit=l.querySelector(".pl-unite").value;l.querySelector(".pl-qte").textContent=!isNaN(surf)?`${fr(u.dose*surf,2)} ${unitTot(unit)}`:"—"}}
+document.addEventListener("input",e=>{if(e.target.classList&&e.target.classList.contains("pl-dose"))delete e.target.dataset.auto},true);
+
+function formImport(){
+  openSheet(`<form data-form="imp"><h2>Importer des contours</h2>
+   <p class="small muted">Le plus simple : le dossier PAC exporté depuis Telepac (fichier .xml). Il contient vos îlots et vos parcelles avec leurs cultures. Un shapefile (.zip) ou un GeoJSON fonctionnent aussi. Réimporter le même dossier met à jour les contours sans créer de doublons.</p>
+   <label class="f"><span>Fichier</span><input id="im-file" type="file" accept=".xml,.zip,.geojson,.json"></label>
+   <div id="im-res"></div>
+   <div class="foot"><button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary" id="im-go" disabled>Importer</button></div></form>`);
+}
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function readImport(file){
+  const res=$("#im-res");res.innerHTML=`<p class="small muted">Lecture du fichier…</p>`;
+  try{
+    let gj;
+    if(/\.xml$/i.test(file.name)){
+      const r=parseTelepac(await file.text(),file.name);
+      if(!r.ilots.length){res.innerHTML=`<div class="info warn">Aucun îlot trouvé : ce fichier n'est pas un export de dossier PAC Telepac.</div>`;return}
+      S.imp={xml:true,...r};
+      res.innerHTML=`<div class="info"><b>Dossier PAC${r.camp?" "+r.camp:""}</b><span>${r.ilots.length} îlots · ${r.parcs.length} parcelles · ${fr(r.parcs.reduce((s,p)=>s+areaHa(p.coords),0))} ha</span></div>
+       <label class="f"><span>Campagne des parcelles</span>${campSelect("im-camp",r.camp||S.campagne,r.camp?[r.camp]:[])}</label>`;
+      $("#im-go").disabled=false;return;
+    }
+    if(/\.zip$/i.test(file.name)){
+      if(!window.shp)await loadScript("https://cdn.jsdelivr.net/npm/shpjs@4.0.4/dist/shp.min.js");
+      gj=await window.shp(await file.arrayBuffer());
+    }else gj=JSON.parse(await file.text());
+    const feats=(Array.isArray(gj)?gj:[gj]).flatMap(g=>g.type==="FeatureCollection"?g.features:g.type==="Feature"?[g]:[{type:"Feature",geometry:g,properties:{}}]);
+    const items=[];
+    feats.forEach((f,ix)=>{const g=f.geometry;if(!g)return;let rings=[];
+      if(g.type==="Polygon")rings=[g.coordinates[0]];else if(g.type==="MultiPolygon")rings=g.coordinates.map(c=>c[0]);else return;
+      rings.forEach(r=>{let c=r.map(p=>[+p[0],+p[1]]);if(Math.abs(c[0][0])>180)c=c.map(p=>l93(p[0],p[1]));
+        if(c.length>3&&c[0][0]===c[c.length-1][0]&&c[0][1]===c[c.length-1][1])c.pop();
+        if(c.length>=3)items.push({coords:c,props:f.properties||{},ix})})});
+    if(!items.length){res.innerHTML=`<div class="info warn">Aucun polygone trouvé dans ce fichier.</div>`;return}
+    const key=(o,re)=>{const k=Object.keys(o).find(k=>re.test(k));return k?o[k]:""};
+    items.forEach((it,i)=>{const pr=it.props;
+      it.ilot=String(key(pr,/^num_?ilot$|^ilot|^n_?ilot/i)||"");
+      it.parc=String(key(pr,/^num_?parcel|^parcelle|^num_?parc/i)||"");
+      it.nom=String(key(pr,/^nom$|^name$|^libell/i)||"");
+      const cc=String(key(pr,/code_?cult|^cult/i)||"");it.cult=PAC[cc.toUpperCase()]||cc;
+      it.label=it.nom||it.parc||it.ilot||String(i+1)});
+    S.imp=items;
+    const hasCult=items.some(i=>i.cult);
+    res.innerHTML=`<div class="info"><b>${items.length} contour${items.length>1?"s":""} trouvé${items.length>1?"s":""}</b><span>${fr(items.reduce((s,i)=>s+areaHa(i.coords),0))} ha au total</span></div>
+     <div class="f"><span>Importer comme</span><div class="row"><label class="chip"><input type="radio" name="im-k" value="i" ${hasCult?"":"checked"}> Îlots PAC</label><label class="chip"><input type="radio" name="im-k" value="p" ${hasCult?"checked":""}> Parcelles</label></div></div>
+     <label class="f"><span>Campagne (pour les parcelles)</span>${campSelect("im-camp",S.campagne,[defCamp()+1])}</label>`;
+    $("#im-go").disabled=false;
+  }catch(e){res.innerHTML=`<div class="info warn">Lecture impossible : ${esc(e.message||"format non reconnu")}. Essayez un export GeoJSON.</div>`}
+}
+
+/* ---------- actions ---------- */
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const a=b.dataset.act,id=b.dataset.id;
+  if(b.classList.contains("danger")&&!b.classList.contains("armed")){b.classList.add("armed");b.dataset.label=b.textContent;b.textContent="Confirmer la suppression";setTimeout(()=>{if(b.isConnected){b.classList.remove("armed");b.textContent=b.dataset.label}},4000);return}
+  switch(a){
+    case"view":S.view=b.dataset.view;try{b.scrollIntoView({inline:"nearest",block:"nearest"})}catch(_){}if(S.view!=="registre")S.regParc="";render();if(S.view==="carte"){fixAspect();drawMap()}break;
+    case"zin":zoomAt(1/1.4,VB.x+VB.w/2,VB.y+VB.h/2);break;
+    case"zout":zoomAt(1.4,VB.x+VB.w/2,VB.y+VB.h/2);break;
+    case"fit":fit();drawMap();break;
+    case"locate":locate();break;
+    case"rpg":rpgOn=!rpgOn;ls.set("cp-rpg",rpgOn?"1":"0");b.setAttribute("aria-pressed",String(rpgOn));if(rpgOn){loadRPG();toast("Parcelles voisines affichées : touchez-en une pour voir son historique.")}rpgSel=null;drawMap();break;
+    case"rpg-imp":formRPGImport();break;
+    case"sat":satOn=!satOn;ls.set("cp-sat",satOn?"1":"0");b.setAttribute("aria-pressed",String(satOn));drawMap();break;
+    case"sel-p":if(S.multi){toggleMulti(id);break}S.sel={t:"p",id};render();$("#panel").scrollIntoView({behavior:"smooth",block:"start"});break;
+    case"sel-i":S.sel={t:"i",id};render();break;
+    case"desel":S.sel=null;render();break;
+    case"new-int":if(!parcsCamp().length){toast("Créez d'abord une parcelle.");break}formInt(id||(S.sel&&S.sel.t==="p"?S.sel.id:S.here));break;
+    case"edit-int":{const x=S.interventions.find(x=>x.id===id);if(x)formInt(x.parcelleId,x);break}
+    case"edit-p":{const p=S.parcelles.find(p=>p.id===id);if(p){S.pending=null;formParcelle(p)}break}
+    case"edit-i":{const i=ilotOf(id);if(i)formIlot(i);break}
+    case"parc-ilot":{const i=ilotOf(id);S.pending=i.coords;S.pendingIlot=i.id;formParcelle(null);break}
+    case"draw":S.merge=null;S.cut=null;S.multi=null;S.draw={k:b.dataset.k,pts:[]};S.pendingIlot=S.sel&&S.sel.t==="i"?S.sel.id:null;render();svg.scrollIntoView({behavior:"smooth",block:"center"});break;
+    case"d-undo":S.draw.pts.pop();drawMap();renderDrawbar();break;
+    case"d-gps":if(S.pos){S.draw.pts.push([S.pos.lon,S.pos.lat]);drawMap();renderDrawbar()}break;
+    case"d-cancel":S.draw=null;render();break;
+    case"multi":S.draw=null;S.merge=null;S.cut=null;S.multi=S.multi?null:(S.sel&&S.sel.t==="p"?[S.sel.id]:[]);render();break;
+    case"m-all":S.multi=parcsCamp().map(p=>p.id);render();break;
+    case"m-none":S.multi=[];render();break;
+    case"m-end":S.multi=null;render();break;
+    case"m-int":if(S.multi&&S.multi.length)formInt(S.multi[0],null,S.multi.slice());break;
+    case"m-cult":if(S.multi&&S.multi.length)formMultiCult();break;
+    case"m-ferti":if(S.multi&&S.multi.length)formFerti(S.multi.slice());break;
+    case"m-ppf":if(S.multi&&S.multi.length)formPPF(S.multi.slice());break;
+    case"f-ppf":formPPF([id]);break;
+    case"f-ap":formFerti([id]);break;
+    case"f-cv":formCouvert(id);break;
+    case"f-edit":{const x=S.fertilisations.find(z=>z.id===id);if(x)formFerti(null,x);break}
+    case"f-new":{const ps=S.parcelles.filter(p=>+p.campagne===+FT.camp);if(!ps.length)break;S.view="carte";S.campagne=+FT.camp;S.multi=[];render();toast("Touchez les parcelles qui reçoivent l'apport, puis « Apport d'engrais ».");break}
+    case"f-exp-ppf":exportPPF();break;
+    case"f-exp-cahier":exportCahier();break;
+    case"del-ppf":if(await rm("ppf",id)){closeSheet();toast("Plan supprimé.")}break;
+    case"del-ferti":if(await rm("fertilisations",id)){closeSheet();toast("Apport supprimé.")}break;
+    case"del-cv":if(await rm("couverts",id)){closeSheet();toast("Couvert supprimé.")}break;
+    case"cut":S.draw=null;S.merge=null;S.multi=null;S.cut=S.cut?null:{pid:S.sel&&S.sel.t==="p"?S.sel.id:null,pts:[]};render();if(S.cut)svg.scrollIntoView({behavior:"smooth",block:"center"});break;
+    case"c-undo":S.cut.pts.pop();drawMap();renderDrawbar();break;
+    case"c-gps":if(S.pos){S.cut.pts.push([S.pos.lon,S.pos.lat]);drawMap();renderDrawbar()}break;
+    case"c-cancel":S.cut=null;closeSheet();render();break;
+    case"c-go":doCut();break;
+    case"merge":S.draw=null;S.cut=null;S.multi=null;S.merge=S.merge?null:(S.sel&&S.sel.t==="i"?[S.sel.id]:[]);render();if(S.merge)svg.scrollIntoView({behavior:"smooth",block:"center"});break;
+    case"m-cancel":S.merge=null;render();break;
+    case"m-go":doMerge();break;
+    case"d-done":{const d=S.draw;S.draw=null;S.pending=d.pts;render();if(d.k==="i")formIlot(null);else formParcelle(null);break}
+    case"copy-camp":{const c=+b.dataset.c;const src=S.parcelles.filter(p=>+p.campagne===c);b.disabled=true;
+      for(const p of src)await put("parcelles",null,{nom:p.nom,culture:"À définir",ilotId:p.ilotId||"",campagne:+S.campagne,geom:p.geom});
+      toast(`${src.length} parcelles reprises : indiquez leurs cultures.`);break}
+    case"import":formImport();break;
+    case"close":closeSheet();break;
+    case"p-open":PF.open=PF.open===id?"":id;renderProdRes();break;
+    case"alias":formAlias(id);break;
+    case"pick":{const l=b.closest(".pline");if(!l)break;const hd=b.dataset.hid&&S.produits.find(a=>a.id===b.dataset.hid);l._fs=hd?{amm:"h:"+hd.id,hid:hd.id,hors:true,cat:hd.categorie||"",nom:hd.nom,dist:hd.distributeur||"",usage:""}:{amm:b.dataset.amm,nom:b.dataset.n,dist:b.dataset.d||"",usage:""};
+      if(hd&&hd.unite){const sel=l.querySelector(".pl-unite");if(![...sel.options].some(o=>o.value===hd.unite))sel.insertAdjacentHTML("afterbegin",`<option>${esc(hd.unite)}</option>`);sel.value=hd.unite}const ip=l.querySelector(".pl-prod");ip.value=l._fs.nom;l.querySelector(".pl-sugg").hidden=true;ip.setAttribute("aria-expanded","false");l.querySelector(".pl-usage").dataset.amm="";intRefresh();
+      const us=l.querySelector(".pl-usage");if(us.options.length===2){us.selectedIndex=1;intPickUsage(l);intRefresh()}else if(!us.closest("[hidden]"))us.focus();break}
+    case"add-prod":{const l=addProdLine(null,$("#if-type").value==="semis");intRefresh();const ip=l.querySelector(".pl-prod");ip.scrollIntoView({behavior:"smooth",block:"center"});ip.focus();break}
+    case"rm-prod":{const l=b.closest(".pline");if(l&&plines().length>1){l.remove();numberLines();intRefresh()}break}
+    case"h-new":formHors(null);break;
+    case"h-edit":{const a=S.produits.find(x=>x.id===id);if(a)formHors(a);break}
+    case"del-hors":if(await rm("produits",id)){closeSheet();toast("Produit supprimé.")}break;
+    case"add-nom":$("#pr-noms").insertAdjacentHTML("beforeend",nameRow({}));break;
+    case"rm-nom":b.closest(".namerow").remove();break;
+    case"reg-parc":S.view="registre";S.regCamp=String(S.campagne);S.regParc=id;render();break;
+    case"del-p":if(await rm("parcelles",id)){closeSheet();S.sel=null;toast("Parcelle supprimée.")}break;
+    case"del-i":if(await rm("ilots",id)){closeSheet();S.sel=null;toast("Îlot supprimé.")}break;
+    case"del-int":if(await rm("interventions",id)){closeSheet();toast("Intervention supprimée.")}break;
+    case"export":exportCSV();break;
+    case"reglages":formReglages();break;
+    case"acces-lien":{const u=lienAcces();try{await navigator.clipboard.writeText(u);toast("Lien copié : collez-le dans un SMS.")}catch(e){prompt("Lien d'accès :",u)}break}
+    case"sauv-export":{const d=new Date().toISOString().slice(0,10);downloads.save({filename:`carnet-phyto-onglevert-sauvegarde-${d}.json`,data:JSON.stringify({app:"carnet-phyto-onglevert",le:new Date().toISOString(),docs:db.dump()})});toast("Sauvegarde téléchargée.");break}
+    case"sauv-import":{const f=$("#sauv-file");f.value="";f.onchange=()=>{if(f.files[0])importerSauvegarde(f.files[0])};f.click();break}
+    case"deco":if(confirmer("Déconnecter ce téléphone ? Il faudra retaper le code d'accès.")){closeSheet();deconnecter("")}break;
+    case"a-export":exportAssol();break;
+    case"a-goto":{const p=S.parcelles.find(x=>x.id===id);if(p){S.view="carte";S.campagne=+p.campagne;S.sel={t:"p",id};render();const c=P(centroid(p.coords));VB.w=1200;fixAspect();VB.x=c[0]-VB.w/2;VB.y=c[1]-VB.h/2;drawMap()}break}
+    case"copy-csv":{const t=$("#csv-out");try{await navigator.clipboard.writeText(t.value);toast("Copié.")}catch(_){t.select();toast("Texte sélectionné : copiez-le.")}break}
+  }
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.id==="camp"){S.campagne=+t.value;S.sel=null;fit();render()}
+  if(t.matches&&t.matches("select[data-cult]")){const o=$("#"+t.id+"-autre");if(o){o.hidden=t.value!=="__autre";o.required=t.value==="__autre";if(!o.hidden)o.focus()}}
+  if(t.id==="f-camp"){FT.camp=+t.value;renderFert()}
+  if(t.id==="fe-prod")feProd();
+  if(t.closest&&t.closest('form[data-form="ferti"]'))feRefresh();
+  if(t.id==="a-camp"){SA.camp=+t.value;renderAssol()}
+  if(t.id==="r-camp"){S.regCamp=t.value;S.regParc="";renderRegistre()}
+  if(t.id==="r-parc"){S.regParc=t.value;renderRegistre()}
+  if(t.id==="im-file"&&t.files[0])readImport(t.files[0]);
+  if(t.id==="p-cult"){PF.cult=t.value;renderProdRes()}
+  if(t.id==="p-fn"){PF.fn=t.value;renderProdRes()}
+  if(t.classList&&t.classList.contains("pl-usage")){intPickUsage(t.closest(".pline"))}
+  if(t.id==="if-type"){const s=t.value==="semis";document.querySelectorAll(".t-semis").forEach(e=>e.hidden=!s);document.querySelectorAll(".pl-prod,.pl-dose").forEach(e=>e.required=!s);document.querySelectorAll(".pl-lab").forEach(e=>e.textContent=s?"Produit de traitement de semence (si connu)":"Produit utilisé");$("#if-semence").required=s;$("#if-sa").required=s}
+  if(t.closest&&t.closest('form[data-form="int"]'))intRefresh();
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="p-q"){PF.q=t.value;PF.open="";clearTimeout(PF.t);PF.t=setTimeout(renderProdRes,120)}
+  if(t.classList&&t.classList.contains("pl-prod")){const l=t.closest(".pline");if(l._fs&&l._fs.nom!==t.value.trim())l._fs=null;intSugg(l)}
+  if(t.classList&&t.classList.contains("pl-cible"))t.dataset.auto="0";
+  if(t.closest&&t.closest('form[data-form="ferti"]'))feRefresh();
+  if(t.closest&&t.closest('form[data-form="int"]'))intRefresh();
+});
+
+document.addEventListener("submit",async e=>{
+  e.preventDefault();const f=e.target,id=f.dataset.id||null,btn=f.querySelector("button.primary");
+  if(btn){btn.disabled=true}
+  const done=ok=>{if(btn&&btn.isConnected)btn.disabled=false;if(ok)closeSheet()};
+  if(f.dataset.form==="parc"){
+    const ex=id&&S.parcelles.find(p=>p.id===id);const coords=ex?ex.coords:S.pending;
+    const camp=+$("#pf-camp").value;
+    const r=await put("parcelles",id,{nom:$("#pf-nom").value.trim(),culture:cultVal("pf-cult"),ilotId:$("#pf-ilot").value,campagne:camp,geom:flat(coords)});
+    if(r){S.pending=null;S.pendingIlot=null;S.campagne=camp;S.sel={t:"p",id:r};toast("Parcelle enregistrée.")}done(!!r);
+  }else if(f.dataset.form==="ilot"){
+    const ex=id&&ilotOf(id);const keep={};if(ex){const{id:_i,coords:_c,hcoords:_h,...rest}=ex;Object.assign(keep,rest)}
+    const r=await put("ilots",id,{...keep,nom:$("#if-nom").value.trim(),commune:$("#if-com").value.trim(),geom:flat(ex?ex.coords:S.pending)});
+    if(r){S.pending=null;S.sel={t:"i",id:r};toast("Îlot enregistré.")}done(!!r);
+  }else if(f.dataset.form==="int"){
+    const isS=$("#if-type").value==="semis";
+    const bb=$("#if-bbch").value.trim();if(bb&&!/^\d{1,2}$/.test(bb)){toast("Le stade BBCH doit être un nombre de 0 à 99.");done(false);return}
+    const regF={type:isS?"semis":"traitement",semence:isS?$("#if-semence").value.trim():"",substances:isS?$("#if-sa").value.trim():"",bbch:bb?bb.padStart(2,"0"):"",hDebut:$("#if-h1").value,hFin:$("#if-h2").value,lot:$("#if-lot").value.trim(),rentree:$("#if-rentree").value.trim()};
+    const old=id&&S.interventions.find(x=>x.id===id);
+    // une ligne par produit du mélange
+    let L=plines().map((l,i)=>{const FS=lineFS(l),pr=FS&&CAT?CAT.byAmm.get(FS.amm):null;
+      return{i,l,FS,pr,u:pr?usagesOf(pr).find(u=>u.lab===FS.usage):null,dose:parseFloat(l.querySelector(".pl-dose").value),unite:l.querySelector(".pl-unite").value,cible:l.querySelector(".pl-cible").value.trim(),txt:l.querySelector(".pl-prod").value.trim()}});
+    if(isS){const keep=L.filter(r=>r.FS||(r.i===0&&old));L=keep.length?keep:[L[0]]}
+    const bad=L.findIndex(r=>!r.FS&&!(isS&&!r.txt));
+    if(bad>=0){toast(L.length>1?`Produit ${bad+1} : choisissez le produit dans la liste proposée.`:"Choisissez le produit dans la liste proposée.");done(false);return}
+    const bd=L.findIndex(r=>isNaN(r.dose)&&!isS);if(bd>=0){toast(L.length>1?`Produit ${bd+1} : indiquez la dose.`:"Indiquez la dose.");done(false);return}
+    const grp=old?(old.groupe||"g"+Date.now().toString(36)):"g"+Date.now().toString(36),now=Date.now(),mix=L.length>1;
+    const prodF=(r,o)=>{const FS=r.FS,pr=r.pr,u=r.u,keepOld=o&&FS&&FS.fixed,d=isNaN(r.dose)?0:r.dose;
+      if(FS&&FS.hors){const hd=S.produits.find(a=>a.id===FS.hid)||{};return{amm:"",ammRef:"",nomReference:"",nomCommercial:FS.nom,distributeur:FS.dist||"",fonction:hd.categorie||FS.cat||"Hors E-Phy",horsEphy:true,horsId:FS.hid||"",
+        usage:"",doseMax:null,uniteMax:"",dar:"",znt:"",dose:d,unite:r.unite,cible:r.cible}}
+      return{horsEphy:false,horsId:"",amm:FS?FS.amm:"",ammRef:pr&&pr.etat==="P"?pr.ref:"",nomReference:pr?pr.nom:(keepOld?o.nomReference||"":""),nomCommercial:FS?FS.nom:"",distributeur:(FS&&FS.dist)||"",fonction:pr?pr.fn:(keepOld?o.fonction||"":""),
+        usage:(FS&&FS.usage)||"",doseMax:u?u.dose:(keepOld?o.doseMax??null:null),uniteMax:u?u.unit:(keepOld?o.uniteMax||"":""),dar:u&&u.dar!=null?u.dar:(keepOld?o.dar??"":""),znt:u?fmtZnt(u):(keepOld?o.znt||"":""),
+        dose:d,unite:r.unite,cible:r.cible}};
+    const common={date:$("#if-date").value,stade:$("#if-stade").value.trim(),operateur:$("#if-op").value.trim(),meteo:"",notes:$("#if-notes").value.trim(),...regF};
+    let parcRows;
+    if(f.dataset.multi==="1"){
+      parcRows=[...f.querySelectorAll(".if-ms")].map(i=>({p:S.parcelles.find(q=>q.id===i.dataset.pid),s:parseFloat(i.value)})).filter(r=>r.p&&r.s>0);
+      if(!parcRows.length){toast("Indiquez au moins une surface traitée.");done(false);return}
+    }else{
+      const p=S.parcelles.find(p=>p.id===$("#if-parc").value);if(!p){toast("Choisissez une parcelle.");done(false);return}
+      parcRows=[{p,s:parseFloat($("#if-surf").value)}];
+    }
+    btn.textContent="Enregistrement…";let n=0,tot=parcRows.length*L.length,fail=false;
+    for(const pr of parcRows){const q=pr.p;
+      for(const r of L){const editThis=old&&r.i===0&&r.l.dataset.keep==="1";
+        const pf=prodF(r,editThis?old:null);
+        const data={...common,campagne:+q.campagne,parcelleId:q.id,parcelleNom:q.nom,ilotNom:ilotOf(q.ilotId)?.nom||"",culture:q.culture,...pf,
+          surface:pr.s,quantite:+(pf.dose*pr.s).toFixed(3),groupe:(mix||f.dataset.multi==="1"||(old&&old.groupe))?grp:"",createdAt:editThis?old.createdAt:now};
+        if(await put("interventions",editThis?id:null,data))n++;else{fail=true;break}}
+      if(fail)break}
+    ls.set("cp-op",common.operateur);
+    if(n){const np=parcRows.length;toast(L.length>1?`Mélange de ${L.length} produits enregistré${np>1?` sur ${np} parcelles`:""}.`:np>1?`Intervention enregistrée sur ${np} parcelles.`:"Intervention enregistrée.");if(f.dataset.multi==="1"){S.multi=null;render()}}
+    done(n===tot);
+  }else if(f.dataset.form==="rpgimp"){
+    const m=S.rpgImp;if(!m){done(false);return}const camp=+$("#ri-camp").value;
+    const r=await put("parcelles",null,{nom:$("#ri-nom").value.trim(),culture:cultVal("ri-cult"),ilotId:$("#ri-ilot").value,campagne:camp,origine:"RPG "+rpgLatest(),precedentRPG:m.prec,geom:flat(m.coords)});
+    if(r){S.rpgImp=null;rpgSel=null;S.campagne=camp;S.sel={t:"p",id:r};toast("Parcelle importée.")}done(!!r);if(r)render();
+  }else if(f.dataset.form==="ppf"){
+    const num=v=>v===""?null:+v,pids=f.dataset.pids.split(",");btn.textContent="Enregistrement…";let k=0;
+    for(const pid of pids){const p=S.parcelles.find(q=>q.id===pid);if(!p)continue;
+      const data={parcelleId:pid,campagne:+p.campagne,parcelleNom:p.nom,culture:p.culture,rendement:$("#pp-rdt").value.trim(),rendUnite:$("#pp-ru").value,doseN:num($("#pp-n").value),doseP:num($("#pp-p").value),doseK:num($("#pp-k").value),
+        reliquat:num($("#pp-rsh").value),reliquatDate:$("#pp-rshd").value,reliquatMesure:$("#pp-rshm").value==="1",outil:$("#pp-outil").value.trim(),date:$("#pp-date").value,notes:$("#pp-notes").value.trim()};
+      if(await put("ppf","ppf-"+pid,data))k++;else break}
+    if(k){toast(`Plan de fumure enregistré${k>1?` sur ${k} parcelles`:""}.`);if(S.multi){S.multi=null;render()}}done(k===pids.length);
+  }else if(f.dataset.form==="ferti"){
+    const v=$("#fe-prod").value,fd=FERTI[+v],prod=fd?fd.n:$("#fe-autre").value.trim(),ty=fd?fd.t:$("#fe-type").value;
+    if(!prod){toast("Indiquez le nom du fertilisant.");done(false);return}
+    const dose=parseFloat($("#fe-dose").value),nU=parseFloat($("#fe-n").value),pU=parseFloat($("#fe-p").value)||0,kU=parseFloat($("#fe-k").value)||0;
+    if(isNaN(nU)){toast("Indiquez la teneur en azote.");done(false);return}
+    const rows=[...f.querySelectorAll(".fe-ms")].map(i=>({p:S.parcelles.find(q=>q.id===i.dataset.pid),s:parseFloat(i.value)})).filter(r=>r.p&&r.s>0);
+    if(!rows.length){toast("Indiquez une surface.");done(false);return}
+    const id0=f.dataset.id||null,grp="g"+Date.now().toString(36);btn.textContent="Enregistrement…";let k=0;
+    for(const r of rows){const q=r.p,old=id0&&S.fertilisations.find(z=>z.id===id0);
+      const data={date:$("#fe-date").value,campagne:+q.campagne,parcelleId:q.id,parcelleNom:q.nom,ilotNom:ilotOf(q.ilotId)?.nom||"",culture:q.culture,produit:prod,ftype:ty,dose,unite:$("#fe-u").value,
+        nParUnite:nU,pParUnite:pU,kParUnite:kU,nHa:+(dose*nU).toFixed(2),surface:r.s,nTotal:+(dose*nU*r.s).toFixed(2),operateur:$("#fe-op").value.trim(),notes:$("#fe-notes").value.trim(),groupe:old?old.groupe||"":grp,createdAt:old?old.createdAt:Date.now()};
+      if(await put("fertilisations",id0,data))k++;else break}
+    ls.set("cp-op",$("#fe-op").value.trim());
+    if(k){toast(`Apport enregistré${k>1?` sur ${k} parcelles`:""}.`);if(S.multi){S.multi=null;render()}}done(k===rows.length);
+  }else if(f.dataset.form==="couvert"){
+    const pid=f.dataset.pid,p=S.parcelles.find(q=>q.id===pid);
+    const ok=await put("couverts","cv-"+pid,{parcelleId:pid,campagne:+p.campagne,parcelleNom:p.nom,espece:$("#cv-esp").value.trim(),dateSemis:$("#cv-ds").value,dateDestruction:$("#cv-dd").value,mode:$("#cv-mode").value,notes:$("#cv-notes").value.trim()});
+    if(ok)toast("Couvert enregistré.");done(!!ok);
+  }else if(f.dataset.form==="reglages"){
+    const ok=await put("reglages","exploitation",{raison:$("#rg-rs").value.trim(),siret:$("#rg-siret").value.replace(/\D/g,""),pacage:$("#rg-pacage").value.trim(),bio:$("#rg-bio").value==="1",zoneVulnerable:$("#rg-zv").value==="1"});
+    if(ok)toast("Informations de l'exploitation enregistrées.");done(!!ok);
+  }else if(f.dataset.form==="mcult"){
+    const c=cultVal("mc-cult");if(!c){toast("Indiquez la culture.");done(false);return}btn.textContent="Enregistrement…";let n=0;
+    for(const id of S.multi){const p=S.parcelles.find(q=>q.id===id);if(!p)continue;const {id:pid,coords,...rest}=p;if(await put("parcelles",pid,{...rest,culture:c}))n++;else break}
+    toast(`Culture « ${c} » appliquée à ${n} parcelle${n>1?"s":""}.`);done(true);
+  }else if(f.dataset.form==="cut"){
+    const p=S.parcelles.find(x=>x.id===S.cut.pid),pieces=S.cut.pieces;if(!p||!pieces){done(false);return}
+    const keep=$("#cf-keep")?+$("#cf-keep").value:0;btn.textContent="Découpe en cours…";
+    const base={ilotId:p.ilotId||"",campagne:+p.campagne};if(p.code)base.code=p.code;
+    if(!await put("parcelles",p.id,{...base,nom:$("#cf-nom-"+keep).value.trim(),culture:cultVal("cf-cult-"+keep),geom:flat(pieces[keep])})){done(false);return}
+    for(let k=0;k<pieces.length;k++){if(k===keep)continue;
+      if(!await put("parcelles",null,{...base,nom:$("#cf-nom-"+k).value.trim(),culture:cultVal("cf-cult-"+k),geom:flat(pieces[k])})){done(false);return}}
+    S.cut=null;S.sel={t:"p",id:p.id};toast(`Parcelle découpée en ${pieces.length} morceaux.`);done(true);render();
+  }else if(f.dataset.form==="merge"){
+    const m=S.mergeRes;if(!m){done(false);return}
+    const nom=$("#mf-nom").value,keep=m.ids.map(ilotOf).find(i=>String(i.nom)===nom),kid=keep?keep.id:m.ids[0];
+    btn.textContent="Fusion en cours…";
+    const comm=(keep&&keep.commune)||(m.ids.map(ilotOf).find(i=>i&&i.commune)||{}).commune||"";
+    if(!await put("ilots",kid,{nom,commune:comm,geom:flat(m.coords),holes:m.holes.map(h=>({g:flat(h)}))})){done(false);return}
+    for(const p of S.parcelles.filter(p=>m.ids.includes(p.ilotId)&&p.ilotId!==kid)){
+      const {id:pid,coords,...rest}=p;if(!await put("parcelles",pid,{...rest,ilotId:kid})){done(false);return}}
+    for(const id of m.ids)if(id!==kid&&!await rm("ilots",id)){done(false);return}
+    S.merge=null;S.mergeRes=null;S.sel={t:"i",id:kid};toast(`Îlots fusionnés en îlot ${nom}.`);done(true);render();
+  }else if(f.dataset.form==="hors"){
+    const nom=$("#h-nom").value.trim();if(!nom){toast("Indiquez le nom du produit.");done(false);return}
+    const slug=cmp(nom).slice(0,40)||String(Date.now());
+    const data={hors:true,nom,categorie:$("#h-cat").value,distributeur:$("#h-dist").value.trim(),unite:$("#h-u").value,conditionnement:$("#h-cond").value.trim(),composition:$("#h-compo").value.trim(),notes:$("#h-notes").value.trim()};
+    const r=await put("produits",id||("hors-"+slug),data);if(r){toast("Produit enregistré.");if(S.view==="produits")renderProdRes()}done(!!r);
+  }else if(f.dataset.form==="alias"){
+    const amm=f.dataset.amm,pr=CAT&&CAT.byAmm.get(amm);
+    const noms=[...f.querySelectorAll(".namerow")].map(r=>({distributeur:r.querySelector("[data-nd]").value.trim(),nom:r.querySelector("[data-nn]").value.trim()})).filter(n=>n.nom);
+    const ex=aliasOf(amm);
+    const ok=noms.length?await put("produits",ex?ex.id:"amm-"+amm,{amm,nomRef:pr?pr.nom:"",noms}):(ex?await rm("produits",ex.id):true);
+    if(ok){toast("Noms enregistrés.");setTimeout(renderProdRes,300)}done(!!ok);
+  }else if(f.dataset.form==="imp"){
+    const items=S.imp;if(!items){done(false);return}
+    if(items.xml){
+      const camp=+$("#im-camp").value;btn.textContent="Import en cours…";let n=0;
+      for(const il of items.ilots){const ex=ilotOf("ilot-"+il.num);if(await put("ilots","ilot-"+il.num,{nom:ex?ex.nom:il.num,commune:il.commune||(ex&&ex.commune)||"",geom:flat(il.coords)}))n++;else break}
+      for(const p of items.parcs){const id=`p${camp}-${p.ilot}-${p.num}`,ex=S.parcelles.find(x=>x.id===id);
+        if(await put("parcelles",id,{nom:ex?ex.nom:`Îlot ${p.ilot} – P${p.num}`,culture:ex&&ex.code===p.code?ex.culture:(PAC[p.code]||p.code||"À définir"),code:p.code,ilotId:"ilot-"+p.ilot,campagne:camp,geom:flat(p.coords)}))n++;else break}
+      S.campagne=camp;if(O)O.data=false;S.sel=null;
+      toast(`${items.ilots.length} îlots et ${items.parcs.length} parcelles importés (récolte ${camp}).`);done(true);return;
+    }
+    const k=(f.querySelector('input[name="im-k"]:checked')||{}).value||"i",camp=+$("#im-camp").value;
+    btn.textContent="Import en cours…";let n=0;
+    for(const it of items){
+      let r;
+      if(k==="i")r=await put("ilots",null,{nom:it.ilot||it.label,geom:flat(it.coords)});
+      else{const c=centroid(it.coords);const il=S.ilots.find(i=>inIlot(c,i))||S.ilots.find(i=>String(i.nom)===it.ilot);
+        r=await put("parcelles",null,{nom:it.nom||(it.ilot?`Îlot ${it.ilot}`+(it.parc?`-${it.parc}`:""):`Parcelle ${it.label}`),culture:it.cult||"À définir",ilotId:il?il.id:"",campagne:camp,geom:flat(it.coords)})}
+      if(r)n++;else break;
+    }
+    if(k==="p")S.campagne=camp;
+    if(O)O.data=false;
+    toast(`${n} contour${n>1?"s":""} importé${n>1?"s":""}.`);done(true);
+  }
+});
+
+/* ---------- export ---------- */
+function regRows(){return S.interventions.filter(x=>(S.regCamp==="all"||String(x.campagne)===S.regCamp)&&(!S.regParc||x.parcelleId===S.regParc))}
+function exportCSV(){
+  const rows=regRows().sort((a,b)=>(a.date||"").localeCompare(b.date||""));const R=REG();
+  const q=v=>{v=v==null?"":String(v);return/[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const n=v=>v==null||v===""||isNaN(v)?"":String(v).replace(".",",");
+  const mode=u=>{const s=(u||"").split("*")[1]||"";return s.replace("Trt Part.Aer.","Traitement des parties aériennes").replace("Trt Sol","Traitement du sol").replace("Trt Semences","Traitement des semences")};
+  const head=["SIRET de l'établissement","SIRET du bénéficiaire (prestation)","Date d'utilisation ou de semis","Heure de début","Heure de fin","Nom commercial du produit","N° d'autorisation (AMM)","Substances actives (semis de semences traitées)","Dose appliquée","Unité de dose","Surface traitée","Unité de surface","Culture (code OEPP)","Culture (dénomination)","N° d'îlot (RPG)","N° de parcelle (RPG)","Code commune INSEE","Latitude (WGS84)","Longitude (WGS84)","Production biologique","Stade phénologique (BBCH)","Rentrée anticipée","N° de lot","Cible","Mode d'application","Type d'intervention","Semence ou plant","Parcelle","Campagne (récolte)","Quantité totale","Usage E-Phy","Dose maximale autorisée","DAR (jours)","ZNT","Opérateur","Conditions","Notes"];
+  const lines=[head.join(";")].concat(rows.map(x=>{const L=locOf(x.parcelleId)||{};return[R.siret||"","",fdate(x.date),x.hDebut||"",x.hFin||"",x.nomCommercial||"",x.amm||"",x.substances||"",n(x.dose),x.unite,n(x.surface),"ha",oepp(x.culture),x.culture,L.ilot||"",L.parc||"",L.commune||"",L.lat||"",L.lon||"",R.bio?"oui":"non",x.bbch||"",x.rentree||"",x.lot||"",x.cible||"",mode(x.usage),x.type==="semis"?"Semis de semences traitées":"Traitement",x.semence||"",x.parcelleNom,x.campagne,n(x.quantite)+" "+unitTot(x.unite),x.usage||"",x.doseMax!=null&&x.doseMax!==""?n(x.doseMax)+" "+(x.uniteMax||""):"",x.dar??"",x.znt||"",x.operateur||"",x.meteo||"",x.notes||""].map(q).join(";")}));
+  const csv="\ufeff"+lines.join("\r\n"),name=`registre-phyto-onglevert-${S.regCamp==="all"?"complet":S.regCamp}.csv`;
+  if(downloads){downloads.save({filename:name,data:csv}).then(()=>toast("Registre exporté.")).catch(e=>{if(e&&e.code==="declined")return;showCSV(csv)});}
+  else showCSV(csv);
+}
+function formReglages(){const R=REG();
+  openSheet(`<form data-form="reglages"><h2>Exploitation</h2>
+    <label class="f"><span>Raison sociale</span><input id="rg-rs" value="${esc(R.raison||"")}"></label>
+    <div class="g2"><label class="f"><span>N° SIRET (14 chiffres)</span><input id="rg-siret" required inputmode="numeric" pattern="[0-9]{14}" maxlength="14" class="mono" value="${esc(R.siret||"")}"></label>
+    <label class="f"><span>N° PACAGE</span><input id="rg-pacage" inputmode="numeric" class="mono" value="${esc(R.pacage||"")}"></label></div>
+    <div class="g2"><label class="f"><span>Production biologique</span><select id="rg-bio"><option value="0">Non</option><option value="1" ${R.bio?"selected":""}>Oui</option></select></label>
+    <label class="f"><span>En zone vulnérable nitrates</span><select id="rg-zv"><option value="1">Oui</option><option value="0" ${R.zoneVulnerable===false?"selected":""}>Non</option></select></label></div>
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Annuler</button><button class="btn primary">Enregistrer</button></div></form>
+    <h2 style="margin-top:22px">Accès et sauvegarde</h2>
+    <p class="small muted">Le lien d'accès ouvre directement le carnet sur un autre téléphone (à envoyer par SMS à votre salarié). Gardez-le pour vous : il donne accès au carnet.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-act="acces-lien">Copier le lien d'accès</button>
+    <button type="button" class="btn" data-act="sauv-export">Télécharger une sauvegarde</button>
+    <button type="button" class="btn" data-act="sauv-import">Restaurer / importer une sauvegarde</button>
+    <button type="button" class="btn ghost" data-act="deco">Se déconnecter de ce téléphone</button></div>
+    <input type="file" id="sauv-file" accept=".json,application/json" hidden>`)}
+function lienAcces(){return location.origin+location.pathname+"#code="+encodeURIComponent(ls.get("cp-code")||"")}
+async function importerSauvegarde(file){
+  let j;try{j=JSON.parse(await file.text())}catch(e){toast("Fichier illisible.");return}
+  const docs=(Array.isArray(j)?j:j.docs||[]).filter(d=>d&&COLS.includes(d.col)&&d.id&&d.data&&typeof d.data==="object");
+  if(!docs.length){toast("Aucune donnée du carnet dans ce fichier.");return}
+  if(!confirmer(`Importer ${docs.length} éléments dans le carnet partagé ? Ceux qui existent déjà seront remplacés par la version du fichier.`))return;
+  try{const n=await db.importer(docs);closeSheet();toast(`${n} éléments importés.`)}catch(e){toast("Import impossible : "+(e.message||"réessayez"))}
+}
+function confirmer(m){try{return window.confirm(m)}catch(e){return true}}
+function showCSV(csv){openSheet(`<h2>Registre au format CSV</h2><p class="small muted">Le téléchargement n'est pas possible ici. Copiez ce texte et collez-le dans un fichier ouvert avec Excel.</p>
+  <label class="f"><span>Contenu</span><textarea id="csv-out" style="min-height:220px;font-family:var(--f-mono);font-size:.8rem" readonly>${esc(csv.replace(/^﻿/,""))}</textarea></label>
+  <div class="foot"><button class="btn ghost" data-act="close">Fermer</button><button class="btn primary" data-act="copy-csv">Copier</button></div>`)}
+
+let tt=null;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),3200)}
+
+$("#satbtn").setAttribute("aria-pressed",String(satOn));$("#rpgbtn").setAttribute("aria-pressed",String(rpgOn));if(rpgOn)loadRPG();fixAspect();render();boot();loadCat();
+</script>
+
+</body></html>
