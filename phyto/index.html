@@ -1070,7 +1070,7 @@ const subTabs5=()=>`<div class="row"><div class="tabs" role="tablist" aria-label
 function surf5(y){const m=new Map();let vide=0;parcs5().forEach(p=>{const c=cult5(p,y),f=famOf(c),a=areaHa(p.coords);if(!f){vide+=a;return}const o=m.get(f)||{f,c,ha:0};o.ha+=a;m.set(f,o)});return{m,vide}}
 /* échanges de terres (chez des voisins) et objectifs de surface par culture */
 const ECH5=()=>(S.reglages.find(r=>r.id==="plan5-echanges")||{}).partenaires||[];
-const OBJ5=()=>REG5().objectifs||{};
+const OBJ5=()=>REG5().objectifs||{},MAX5=()=>REG5().maxi||{};
 function ech5(y){const m=new Map();ECH5().forEach(pa=>{const x=(pa.cultures||{})[y];if(!x||!x.c)return;const f=famOf(x.c);if(!f)return;const o=m.get(f)||{f,c:x.c,ha:0};o.ha+=+x.ha||0;m.set(f,o)});return m}
 function tropTotEch5(pa,y){if(!pa.delais)return 0;const g=z=>((pa.cultures||{})[z]||{}).c||"";return tropTot5(g,y)}
 async function ecrireEch5(list){const old=S.reglages.find(r=>r.id==="plan5-echanges");let o=null;if(old){const{id,coords,hcoords,...r}=old;o=r}
@@ -1089,9 +1089,9 @@ function formEchC5(id,y){const pa=ECH5().find(x=>x.id===id);if(!pa)return;const 
     <div class="g2"><label class="f"><span>Culture</span>${cultSelect("ec-cult",x.c||"")}</label>
     <label class="f"><span>Surface (ha)</span><input id="ec-ha" type="number" min="0" step="0.1" inputmode="decimal" required value="${esc(x.ha??"")}"></label></div>
     <div class="foot">${x.c?`<button type="button" class="btn danger left" data-a5="ech-vider" data-id="${esc(id)}" data-y="${y}">Vider la case</button>`:""}<button type="button" class="btn ghost" data-act="close">Fermer</button><button class="btn primary">Enregistrer</button></div></form>`)}
-function formObj5(){const o=OBJ5(),fs=FAMS.filter(f=>!PERM.has(f[0])).map(f=>f[0]);
-  openSheet(`<form data-form="obj5"><h2>Objectifs de surface</h2><p class="small muted">Surface voulue chaque année, échanges compris. Laissez vide pour ne pas suivre une culture.</p>
-    <div class="mlist" style="max-height:none">${fs.map(f=>`<label class="mrow"><span class="small"><b>${esc(f)}</b> (ha par an)</span><input type="number" min="0" step="0.5" class="ob5" data-f="${esc(f)}" value="${esc(o[f]??"")}"></label>`).join("")}</div>
+function formObj5(){const o=OBJ5(),mx=MAX5(),fs=FAMS.filter(f=>!PERM.has(f[0])).map(f=>f[0]);
+  openSheet(`<form data-form="obj5"><h2>Objectifs de surface</h2><p class="small muted">Surface voulue chaque année et surface maximum possible, échanges compris. Laissez vide pour ne pas suivre une culture.</p>
+    <div class="tablewrap"><table class="atable" style="min-width:0;width:100%"><thead><tr><th>Culture (ha)</th><th class="r">Objectif</th><th class="r">Maximum</th></tr></thead><tbody>${fs.map(f=>`<tr><td><b>${esc(f)}</b></td><td><input type="number" min="0" step="0.5" inputmode="decimal" class="ob5" style="width:68px" data-f="${esc(f)}" value="${esc(o[f]??"")}" aria-label="Objectif ${esc(f)}"></td><td><input type="number" min="0" step="0.5" inputmode="decimal" class="mx5" style="width:68px" data-f="${esc(f)}" value="${esc(mx[f]??"")}" aria-label="Maximum ${esc(f)}"></td></tr>`).join("")}</tbody></table></div>
     <div class="foot"><button type="button" class="btn ghost" data-act="close">Fermer</button><button class="btn primary">Enregistrer</button></div></form>`)}
 function renderPlan(){
   if(A5.busy)return;
@@ -1100,7 +1100,7 @@ function renderPlan(){
   const sx=(el.querySelector(".p5wrap")||{}).scrollLeft||0,sy=(el.querySelector(".p5wrap")||{}).scrollTop||0,px=(el.querySelector(".p5pal")||{}).scrollLeft||0;
   const al=[];ps.forEach(p=>ys.forEach(y=>{const r=tropTot5(z=>cult5(p,z),y);if(r)al.push({p,y,r})}));
   const EP=ECH5(),alE=[];EP.forEach(pa=>ys.forEach(y=>{const r=tropTotEch5(pa,y);if(r)alE.push({pa,y,r})}));
-  const ech=new Map(cols.map(y=>[y,ech5(y)])),OB=OBJ5();
+  const ech=new Map(cols.map(y=>[y,ech5(y)])),MX=MAX5(),OB={...Object.fromEntries(Object.keys(MX).map(k=>[k,null])),...OBJ5()};
   const alK=new Set(al.map(a=>a.p.id+a.y));
   const ech0=new Map(cols.map(y=>[y,ech5(y)]));
   const fams=[...new Set(cols.flatMap(y=>[...sf.get(y).m.keys(),...ech0.get(y).keys()]))].map(f=>({f,c:(cols.map(y=>sf.get(y).m.get(f)).find(Boolean)||cols.map(y=>ech0.get(y).get(f)).find(Boolean)).c,s:cols.reduce((s,y)=>s+((sf.get(y).m.get(f)||{}).ha||0),0)})).sort((a,b)=>b.s-a.s);
@@ -1130,9 +1130,9 @@ function renderPlan(){
         return`<td><button class="p5c ${c?"":"vide"} ${w?"bad":""}" ${st} data-a5="ech-cell" data-id="${esc(pa.id)}" data-y="${y}" aria-label="Chez ${esc(pa.nom)} ${y} : ${esc(c||"rien")}">${w?"⚠ ":""}${c?`${esc(courtOf(c))} ${fr(+x.ha||0,1)}`:"+"}</button></td>`}).join("")}</tr>`}).join("")}
     </tbody></table></div>`:`<p class="small muted">Aucun échange enregistré.</p>`}
     ${Object.keys(OB).length?`<div class="tablewrap"><table class="atable"><thead><tr><th>Objectif</th>${cols.map(y=>`<th class="r">${y}</th>`).join("")}</tr></thead><tbody>
-      ${Object.entries(OB).map(([f,v])=>`<tr><td><b>${esc(f)}</b> <span class="muted">· ${fr(+v,1)} ha</span></td>${cols.map(y=>{const own=(sf.get(y).m.get(f)||{}).ha||0,ex=(ech.get(y).get(f)||{}).ha||0,tot=own+ex,d=tot-(+v);
-        return`<td class="num" title="${fr(own,1)} ha chez vous + ${fr(ex,1)} ha en échange">${fr(tot,1)}<div class="small" style="color:${d<-0.05?"var(--danger)":"var(--accent)"}">${d<-0.05?"−"+fr(-d,1):d>0.05?"+"+fr(d,1):"="}</div></td>`}).join("")}</tr>`).join("")}
-    </tbody></table></div><p class="small muted">Sous chaque total : l'écart avec l'objectif (en rouge s'il manque des hectares).</p>`:""}
+      ${Object.entries(OB).map(([f,v])=>`<tr><td><b>${esc(f)}</b> <span class="muted">${v!=null?`· ${fr(+v,1)} ha`:""}${MX[f]!=null?` · maxi ${fr(+MX[f],1)}`:""}</span></td>${cols.map(y=>{const own=(sf.get(y).m.get(f)||{}).ha||0,ex=(ech.get(y).get(f)||{}).ha||0,tot=own+ex,d=v!=null?tot-(+v):0,trop=MX[f]!=null&&tot>+MX[f]+0.05;
+        return`<td class="num" title="${fr(own,1)} ha chez vous + ${fr(ex,1)} ha en échange">${fr(tot,1)}<div class="small" style="color:${d<-0.05||trop?"var(--danger)":"var(--accent)"}">${trop?"⚠ +"+fr(tot-MX[f],1)+" au-dessus du maxi":v==null?"":d<-0.05?"−"+fr(-d,1):d>0.05?"+"+fr(d,1):"="}</div></td>`}).join("")}</tr>`).join("")}
+    </tbody></table></div><p class="small muted">Sous chaque total : l'écart avec l'objectif (en rouge s'il manque des hectares ou si le maximum est dépassé).</p>`:""}
   </div>
   <div class="card" style="gap:12px"><h2>Surfaces par culture (ha)</h2><div class="tablewrap"><table class="atable"><thead><tr><th>Culture</th>${cols.map(y=>`<th class="r">${y}</th>`).join("")}</tr></thead><tbody>
     ${fams.map(f=>`<tr><td><span class="sw" style="background:var(${kVar(f.c)})"></span> <b>${esc(f.f)}</b></td>${cols.map(y=>{const o=sf.get(y).m.get(f.f),ex=(ech.get(y).get(f.f)||{}).ha||0;return`<td class="num">${o||ex?fr(((o||{}).ha||0)+ex,1):`<span class="muted">—</span>`}${ex?`<div class="small muted">dont ${fr(ex,1)} éch.</div>`:""}</td>`}).join("")}</tr>`).join("")}
@@ -1196,7 +1196,7 @@ function exportPlan5(){
   L.push("","Surface par culture (ha);;;"+cols.join(";"));fs.forEach(f=>L.push([q(f),"","",...sf.map(s=>n((s.m.get(f)||{ha:0}).ha))].join(";")));
   L.push(["À définir","","",...sf.map(s=>n(s.vide))].join(";"));
   if(ECH5().length){L.push("","Échanges;;;"+cols.join(";"));ECH5().forEach(pa=>L.push([q("Chez "+pa.nom),q(pa.surface||""),"",...cols.map(y=>{const x=(pa.cultures||{})[y];return x&&x.c?q(`${x.c} ${n(+x.ha||0)} ha`):""})].join(";")))}
-  const OB=OBJ5();if(Object.keys(OB).length){L.push("","Objectif (ha, échanges compris);Objectif;;"+cols.join(";"));Object.entries(OB).forEach(([f,v])=>L.push([q(f),n(+v),"",...cols.map((y,i)=>n(((sf[i].m.get(f)||{}).ha||0)+((ech5(y).get(f)||{}).ha||0)))].join(";")))}
+  const OB=OBJ5();if(Object.keys(OB).length){L.push("","Objectif (ha, échanges compris);Objectif;;"+cols.join(";"));Object.entries(OB).forEach(([f,v])=>L.push([q(f),n(+v),MAX5()[f]!=null?"maxi "+n(+MAX5()[f]):"",...cols.map((y,i)=>n(((sf[i].m.get(f)||{}).ha||0)+((ech5(y).get(f)||{}).ha||0)))].join(";")))}
   dl(L,`plan-assolement-onglevert-${cols[2]}-${cols[6]}.csv`);
 }
 document.addEventListener("click",async e=>{
@@ -1242,8 +1242,8 @@ document.addEventListener("submit",async e=>{
     closeSheet();if(await ecrireEch5(L))toast("Échange enregistré.");}
   else if(k==="echc5"){const L=JSON.parse(JSON.stringify(ECH5())),pa=L.find(x=>x.id===f.dataset.id),c=cultVal("ec-cult"),ha=parseFloat($("#ec-ha").value);if(!pa)return;if(!c){non("Indiquez la culture.");return}
     pa.cultures=pa.cultures||{};pa.cultures[f.dataset.y]={c,ha:isNaN(ha)?0:ha};closeSheet();await ecrireEch5(L)}
-  else if(k==="obj5"){const objectifs={};f.querySelectorAll(".ob5").forEach(i=>{if(i.value!=="")objectifs[i.dataset.f]=+i.value});const{id,coords,...r}=REG5();
-    if(await put("reglages","plan5-regles",{...r,objectifs})){closeSheet();toast("Objectifs enregistrés.")}else non("Enregistrement impossible.")}
+  else if(k==="obj5"){const objectifs={};f.querySelectorAll(".ob5").forEach(i=>{if(i.value!=="")objectifs[i.dataset.f]=+i.value});const maxi={};f.querySelectorAll(".mx5").forEach(i=>{if(i.value!=="")maxi[i.dataset.f]=+i.value});const{id,coords,...r}=REG5();
+    if(await put("reglages","plan5-regles",{...r,objectifs,maxi})){closeSheet();toast("Objectifs enregistrés.")}else non("Enregistrement impossible.")}
   else if(k==="autre5"){const c=cultVal("a5-cult");if(!c){non("Indiquez la culture.");return}A5.brush=c;closeSheet();renderPlan()}
 });
 function exportAssol(){
