@@ -234,6 +234,34 @@ a{color:var(--accent)}
 @media (max-width:600px){.maptb{display:grid;grid-template-columns:1fr 1fr;gap:6px}.maptb .btn{font-size:.85rem;padding:8px 10px;justify-content:flex-start}
  .maptools button,.maptools a{width:44px;height:44px}.scale span{background:rgba(0,0,0,.35);color:#fff;padding:0 4px;border-radius:3px;align-self:flex-start}#map.sat~.scale i{border-color:#fff}}
 @media (max-width:600px){#drawbar.multi .sec{display:none}#drawbar.multi{top:auto;bottom:34px;left:8px;right:60px;padding:6px 8px;gap:4px}#drawbar.multi span{flex-basis:100%;font-size:.85rem}#drawbar.multi .btn{font-size:.8rem;padding:5px 9px}}
+/* plan sur 5 ans */
+#v-assol{display:flex;flex-direction:column;gap:12px}
+.p5top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media (max-width:860px){.p5top{grid-template-columns:minmax(0,1fr)}}
+.p5years{display:flex;flex-direction:column;gap:4px}
+.p5years p{margin:4px 8px 0}
+.p5years button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;padding:7px 8px;border-radius:8px;border:1px solid transparent}
+.p5years button[aria-pressed="true"]{border-color:var(--accent);background:var(--bg)}
+.p5map{width:100%;height:clamp(220px,38vh,360px);background:var(--map);border:1px solid var(--line);border-radius:8px;display:block}
+.p5map path{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.p5map .vide{fill:var(--surface);stroke-dasharray:3 2}
+.p5pal{display:flex;gap:6px;flex-wrap:wrap}
+.p5pal .chip{cursor:pointer;font-weight:600;padding:6px 12px;white-space:nowrap;flex:none}
+.p5pal .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.p5wrap{max-height:75vh;overflow:auto}
+.p5t{table-layout:fixed;min-width:760px;border-collapse:separate;border-spacing:0}
+.p5t th,.p5t td{padding:3px;vertical-align:middle}
+.p5t thead th{text-align:center;padding:8px 4px;z-index:2}
+.p5t tr>th:first-child{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;padding:4px 8px;width:150px;text-transform:none;letter-spacing:0;font-size:.88rem;color:var(--ink);border-right:1px solid var(--line)}
+.p5t thead tr>th:first-child{z-index:3;background:var(--bg)}
+.p5t th small{display:block;font-weight:500;color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+.p5c{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:2px 4px;border-radius:6px;text-align:center;font-size:.84rem;font-weight:600;line-height:1.15;cursor:pointer;border:1px solid transparent;background:color-mix(in srgb,var(--c,transparent) 55%,var(--surface));color:var(--ink)}
+.p5c:focus-visible{outline:3px solid var(--pos)}
+.p5c.vide{background:none;border:1px dashed var(--line);color:var(--muted)}
+.p5c.old{cursor:default;font-weight:500;background:color-mix(in srgb,var(--c,transparent) 25%,var(--surface))}
+.p5c.old.vide{border:0}
+.p5c.bad{border:2px solid var(--danger)}
+@media (max-width:600px){.p5pal{flex-wrap:nowrap;overflow-x:auto;margin-inline:-14px;padding-inline:14px}.p5t{min-width:570px}.p5t tr>:nth-child(2){display:none}.p5t tr>th:first-child{width:108px}}
 .logincard .mark{margin:0 auto;width:48px;height:48px}
 .logincard h1{font-family:var(--f-display);text-transform:uppercase;font-size:2rem;margin:0}
 .logincard p{margin:0}.logincard .f{text-align:left}
@@ -965,13 +993,14 @@ const SA={camp:null};
 function renderAssol(){
   const el=$("#v-assol"),cs=campagnes();
   if(!cs.length){el.innerHTML=`<div class="card"><div class="empty">Aucune parcelle enregistrée. Importez votre dossier PAC pour voir l'assolement.</div></div>`;return}
+  if(A5.sub==="plan"){renderPlan();return}
   if(SA.camp==null||!cs.includes(+SA.camp))SA.camp=cs.includes(+S.campagne)?+S.campagne:cs[0];
   const d=assolData(SA.camp),hasPrev=d.prev.length>0;
   const dv=v=>{if(Math.abs(v)<0.005)return`<span class="muted">=</span>`;return`<span style="color:${v>0?"var(--accent)":"var(--danger)"}">${v>0?"+":"−"}${fr(Math.abs(v))}</span>`};
   const bar=d.rows.map(r=>`<span title="${esc(r.c)} · ${fr(r.ha)} ha" style="flex:${r.ha} 1 0;background:var(${kVar(r.c)})"></span>`).join("");
   const rotCount=new Map();d.rot.forEach(x=>{if(!x.prev)return;const k=x.prev+" → "+(x.p.culture||"À définir");const o=rotCount.get(k)||{k,n:0,ha:0};o.n++;o.ha+=areaHa(x.p.coords);rotCount.set(k,o)});
   const same=d.rot.filter(x=>x.prev&&x.prev===x.p.culture&&!/prairie|jach|non exploit/i.test(x.p.culture));
-  el.innerHTML=`<div class="card" style="gap:16px"><div class="view-head"><div><h2>Assolement</h2><div class="small muted">Récolte ${d.camp} · ${d.parcs.length} parcelles · ${fr(d.tot)} ha${hasPrev?` · ${dv(d.tot-d.prevTot)} ha par rapport à ${d.camp-1}`:""}</div></div>
+  el.innerHTML=subTabs5()+`<div class="card" style="gap:16px"><div class="view-head"><div><h2>Assolement</h2><div class="small muted">Récolte ${d.camp} · ${d.parcs.length} parcelles · ${fr(d.tot)} ha${hasPrev?` · ${dv(d.tot-d.prevTot)} ha par rapport à ${d.camp-1}`:""}</div></div>
     <div class="filters"><label class="f"><span>Campagne</span><select id="a-camp">${cs.map(c=>`<option value="${c}" ${c===+SA.camp?"selected":""}>Récolte ${c}</option>`).join("")}</select></label>
     <button class="btn primary" data-act="a-export">Exporter en CSV</button></div></div>
     <div class="abar" role="img" aria-label="Répartition des surfaces par culture">${bar}</div>
@@ -989,6 +1018,177 @@ function renderAssol(){
       ${d.rot.map(x=>`<tr><td><button class="linkbtn" data-act="a-goto" data-id="${x.p.id}">${esc(x.p.nom)}</button></td><td>${esc(ilotOf(x.p.ilotId)?.nom||"—")}</td><td class="num">${fr(areaHa(x.p.coords))} ha</td>${hasPrev?`<td>${x.prev?`<span class="sw" style="background:var(${kVar(x.prev)})"></span> ${esc(x.prev)}`:`<span class="muted">—</span>`}</td>`:""}<td><span class="sw" style="background:var(${kVar(x.p.culture)})"></span> ${esc(x.p.culture)}</td></tr>`).join("")}
     </tbody></table></div></div>`;
 }
+/* ---------- plan d'assolement sur 5 ans ----------
+   Un document par parcelle dans la collection « reglages » : {type:"plan5",campagne,nom,geom,cultures:{2028:"…"}}.
+   Le contour est gardé avec le plan : quand les parcelles sont redessinées pour une nouvelle récolte,
+   le plan est retrouvé en superposant les contours. Une récolte déjà saisie sur la carte passe avant le plan. */
+const A5={sub:"camp",y:null,brush:null,undo:[],busy:false};
+const FAMS=[["Blé",/bl[eé]|froment/i,2],["Orge",/orge|escourgeon/i,2],["Avoine",/avoine/i,2],["Triticale, seigle",/triticale|seigle/i,2],["Colza",/colza/i,3],["Lin",/\blin\b/i,6],["Betterave",/betterave/i,3],["Pomme de terre",/pommes? de terre|patate|pdt/i,4],["Maïs",/ma[iï]s/i,1],["Pois, féverole",/pois|f[eé]verole/i,5],["Prairie, herbe",/prairie|herbe|ray.?gras|luzerne/i,1],["Jachère",/jach|non exploit/i,1]];
+const famOf=c=>{c=String(c||"").trim();if(!c||/^à définir$/i.test(c))return"";const f=FAMS.find(f=>f[1].test(c));return f?f[0]:c[0].toUpperCase()+c.slice(1)};
+const CEREAL=new Set(["Blé","Orge","Avoine","Triticale, seigle"]),PERM=new Set(["Prairie, herbe","Jachère"]);
+const courtOf=c=>{const f=famOf(c);if(!f)return"";const pr=/printemps/i.test(c),hi=/hiver/i.test(c);
+  if(f==="Pomme de terre")return"PDT";if(f==="Orge")return pr?"Orge print.":hi||/escourgeon/i.test(c)?"Orge hiver":"Orge";
+  if(f==="Lin")return hi?"Lin hiver":"Lin";if(f==="Blé")return pr?"Blé print.":"Blé";if(f==="Colza")return pr?"Colza print.":"Colza";
+  if(f==="Prairie, herbe")return/luzerne/i.test(c)?"Luzerne":/ray/i.test(c)?"Ray-grass":"Prairie";
+  if(["Betterave","Maïs","Jachère","Avoine"].includes(f))return f;return c};
+const PAL5=["Blé tendre d'hiver","Orge d'hiver","Orge de printemps","Colza d'hiver","Betterave sucrière","Lin fibre de printemps","Pomme de terre","Jachère"];
+const ROT_DEF=["Blé tendre d'hiver","Betterave sucrière","Blé tendre d'hiver","Lin fibre de printemps","Blé tendre d'hiver","Pomme de terre"];
+const REG5=()=>S.reglages.find(r=>r.id==="plan5-regles")||{};
+const delai5=f=>{const d=(REG5().delais||{})[f];if(d!=null)return+d;const x=FAMS.find(z=>z[0]===f);return x?x[2]:1};
+function base5(){const cs=campagnes(),d=defCamp();return cs.includes(d)?d:(cs.find(c=>c<d)||cs[cs.length-1])}
+const years5=()=>{const b=base5();return[1,2,3,4,5].map(i=>b+i)};
+let M5={k1:null,k2:null,m:new Map()};
+function memo5(key,fn){if(M5.k1!==S.parcelles||M5.k2!==S.reglages)M5={k1:S.parcelles,k2:S.reglages,m:new Map()};if(!M5.m.has(key))M5.m.set(key,fn());return M5.m.get(key)}
+const parcs5=()=>memo5("parcs",()=>{const b=base5();return S.parcelles.filter(p=>+p.campagne===b).sort((a,b)=>a.nom.localeCompare(b.nom,"fr",{numeric:true})||areaHa(b.coords)-areaHa(a.coords))});
+/* culture réellement enregistrée sur la carte pour l'année y */
+function reel5(p,y){return memo5("r"+p.id+y,()=>{let c="";if(+p.campagne===y)c=p.culture;
+  else{const q=prevCult(p,S.parcelles.filter(z=>+z.campagne===y));c=q?q.culture:(p.precedentRPG&&p.precedentRPG[String(y)])||""}
+  return famOf(c)?c:""})}
+function planDoc5(p){return memo5("d"+p.id,()=>{
+  const own=S.reglages.find(r=>r.id==="plan5-"+p.id);if(own)return own;
+  const all=S.reglages.filter(r=>r.type==="plan5"&&r.coords&&r.coords.length>2);
+  for(const c of [...new Set(all.map(r=>+r.campagne))].sort((a,b)=>b-a)){const h=prevCult(p,all.filter(r=>+r.campagne===c));if(h)return h}
+  return null})}
+const prevu5=(p,y)=>{const d=planDoc5(p);return(d&&d.cultures&&d.cultures[y])||""};
+const cult5=(p,y)=>reel5(p,y)||(y>base5()?prevu5(p,y):"");
+/* même famille revenue trop tôt : renvoie l'année fautive */
+function tropTot5(get,y){const f=famOf(get(y));if(!f||PERM.has(f))return 0;const d=delai5(f);for(let k=1;k<d;k++)if(famOf(get(y-k))===f)return y-k;return 0}
+async function ecrire5(chg){ /* chg : [{p,cultures}] ; garde de quoi annuler */
+  const av=[];A5.busy=true;
+  try{for(const{p,cultures}of chg){const id="plan5-"+p.id,old=S.reglages.find(r=>r.id===id);let o=null;if(old){const{id:_,coords,hcoords,...r}=old;o=r}
+    av.push({id,data:o});
+    if(!await put("reglages",id,{type:"plan5",campagne:+p.campagne,nom:p.nom,geom:flat(p.coords),cultures}))break}}
+  finally{A5.busy=false}
+  if(av.length){A5.undo.push(av);if(A5.undo.length>30)A5.undo.shift()}
+  if(S.view==="assol")renderAssol();
+}
+function poser5(p,y,c){
+  if(reel5(p,y)){toast(`${y} est déjà enregistré sur la carte : changez la culture depuis l'onglet Carte.`);return}
+  const cs={...((planDoc5(p)||{}).cultures||{})};if((cs[y]||"")===c)return;if(c)cs[y]=c;else delete cs[y];return ecrire5([{p,cultures:cs}]);
+}
+const subTabs5=()=>`<div class="row"><div class="tabs" role="tablist" aria-label="Vue de l'assolement"><button role="tab" data-a5="sub" data-v="camp" aria-selected="${A5.sub==="camp"}">Par récolte</button><button role="tab" data-a5="sub" data-v="plan" aria-selected="${A5.sub==="plan"}">Plan sur 5 ans</button></div></div>`;
+function surf5(y){const m=new Map();let vide=0;parcs5().forEach(p=>{const c=cult5(p,y),f=famOf(c),a=areaHa(p.coords);if(!f){vide+=a;return}const o=m.get(f)||{f,c,ha:0};o.ha+=a;m.set(f,o)});return{m,vide}}
+function renderPlan(){
+  if(A5.busy)return;
+  const el=$("#v-assol"),ps=parcs5(),b=base5(),ys=years5();if(!ys.includes(A5.y)&&A5.y!==b)A5.y=ys[0];
+  const cols=[b-1,b,...ys],tot=ps.reduce((s,p)=>s+areaHa(p.coords),0),sf=new Map(cols.map(y=>[y,surf5(y)]));
+  const sx=(el.querySelector(".p5wrap")||{}).scrollLeft||0,sy=(el.querySelector(".p5wrap")||{}).scrollTop||0,px=(el.querySelector(".p5pal")||{}).scrollLeft||0;
+  const al=[];ps.forEach(p=>ys.forEach(y=>{const r=tropTot5(z=>cult5(p,z),y);if(r)al.push({p,y,r})}));
+  const alK=new Set(al.map(a=>a.p.id+a.y));
+  const fams=[...new Set(cols.flatMap(y=>[...sf.get(y).m.keys()]))].map(f=>({f,c:cols.map(y=>sf.get(y).m.get(f)).find(Boolean).c,s:cols.reduce((s,y)=>s+((sf.get(y).m.get(f)||{}).ha||0),0)})).sort((a,b)=>b.s-a.s);
+  const reste=ys.reduce((s,y)=>s+sf.get(y).vide,0);
+  // carte de l'année choisie
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;ps.forEach(p=>p.coords.forEach(c=>{const q=P(c);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}));
+  const m=(x1-x0)*.02+20;
+  const carte=`<svg class="p5map" viewBox="${x0-m} ${y0-m} ${x1-x0+2*m} ${y1-y0+2*m}" role="img" aria-label="Cultures ${A5.y} par parcelle">${ps.map(p=>{const c=cult5(p,A5.y);return`<path d="${pathD(p.coords)}" data-a5="cell" data-id="${p.id}" data-y="${A5.y}" class="${c?"":"vide"}" ${c?`style="fill:var(${kVar(c)})"`:""}><title>${esc(p.nom)} · ${fr(areaHa(p.coords))} ha · ${esc(c||"à définir")}</title></path>`}).join("")}</svg>`;
+  const pal=[...new Set(PAL5.concat(A5.brush&&A5.brush!=="-"?[A5.brush]:[]))];
+  el.innerHTML=subTabs5()+`<div class="card" style="gap:14px"><div class="view-head"><div><h2>Plan ${ys[0]} à ${ys[4]}</h2><div class="small muted">${ps.length} parcelles de la récolte ${b} · ${fr(tot)} ha</div></div>
+    <div class="row"><button class="btn primary" data-a5="rot">Remplir avec ma rotation</button><button class="btn" data-a5="undo" ${A5.undo.length?"":"disabled"}>Annuler</button><button class="btn" data-a5="delais">Délais de retour</button><button class="btn" data-a5="export">Exporter en CSV</button></div></div>
+    <div class="p5top"><div class="p5years">${[b,...ys].map(y=>{const s=sf.get(y);return`<button data-a5="year" data-y="${y}" aria-pressed="${y===A5.y}"><b>${y}</b><span class="abar">${fams.filter(f=>s.m.has(f.f)).map(f=>`<span title="${esc(f.f)} · ${fr(s.m.get(f.f).ha)} ha" style="flex:${s.m.get(f.f).ha} 1 0;background:var(${kVar(f.c)})"></span>`).join("")}${s.vide>.005?`<span style="flex:${s.vide} 1 0;background:none"></span>`:""}</span></button>`}).join("")}
+      <p class="small muted">Touchez une année pour la voir sur la carte.</p></div>${carte}</div></div>
+  <div class="card" style="gap:12px"><div><h2>Parcelle par parcelle</h2><div class="small muted">Choisissez une culture ci-dessous puis touchez les cases ou la carte pour la poser. Sans culture choisie, touchez une case pour l'ouvrir.</div></div>
+    <div class="p5pal">${pal.map(c=>`<button class="chip" data-a5="brush" data-c="${esc(c)}" aria-pressed="${A5.brush===c}"><span class="sw" style="background:var(${kVar(c)})"></span>${esc(courtOf(c))}</button>`).join("")}<button class="chip" data-a5="autre">Autre…</button><button class="chip" data-a5="brush" data-c="-" aria-pressed="${A5.brush==="-"}">Effacer une case</button></div>
+    ${al.length?`<div class="info warn"><details><summary>⚠ ${al.length} retour${al.length>1?"s":""} trop rapide${al.length>1?"s":""} de la même culture</summary>${al.map(a=>`<div>${esc(a.p.nom)} : ${esc(famOf(cult5(a.p,a.y)))} en ${a.y}, déjà en ${a.r} (délai voulu : ${delai5(famOf(cult5(a.p,a.y)))} ans)</div>`).join("")}</details></div>`:reste<.005?`<div class="info"><span>Plan complet, délais de retour respectés.</span></div>`:""}
+    <div class="tablewrap p5wrap"><table class="p5t"><thead><tr><th>Parcelle</th>${cols.map(y=>`<th class="${y<=b?"p5old":""}">${y}</th>`).join("")}</tr></thead><tbody>
+    ${ps.map(p=>`<tr><th scope="row"><button class="linkbtn" data-act="a-goto" data-id="${p.id}">${esc(p.nom)}</button><small>${fr(areaHa(p.coords))} ha</small></th>${cols.map(y=>{const c=cult5(p,y),old=y<=b,w=alK.has(p.id+y),st=c?`style="--c:var(${kVar(c)})"`:"";
+      return old?`<td><span class="p5c old ${c?"":"vide"}" ${st} title="${esc(c)}">${esc(courtOf(c)||"—")}</span></td>`:`<td><button class="p5c ${c?"":"vide"} ${w?"bad":""} ${reel5(p,y)?"fix":""}" ${st} data-a5="cell" data-id="${p.id}" data-y="${y}" title="${esc(c)}" aria-label="${esc(p.nom)} ${y} : ${esc(c||"à définir")}${w?", retour trop rapide":""}">${w?"⚠ ":""}${esc(courtOf(c)||"+")}</button></td>`}).join("")}</tr>`).join("")}
+    </tbody></table></div></div>
+  <div class="card" style="gap:12px"><h2>Surfaces par culture (ha)</h2><div class="tablewrap"><table class="atable"><thead><tr><th>Culture</th>${cols.map(y=>`<th class="r">${y}</th>`).join("")}</tr></thead><tbody>
+    ${fams.map(f=>`<tr><td><span class="sw" style="background:var(${kVar(f.c)})"></span> <b>${esc(f.f)}</b></td>${cols.map(y=>{const o=sf.get(y).m.get(f.f);return`<td class="num">${o?fr(o.ha,1):`<span class="muted">—</span>`}</td>`}).join("")}</tr>`).join("")}
+    <tr class="tot"><td><b>À définir</b></td>${cols.map(y=>`<td class="num">${sf.get(y).vide>.005?fr(sf.get(y).vide,1):"—"}</td>`).join("")}</tr></tbody></table></div>
+    <p class="small muted">Surfaces des contours de la récolte ${b}. Les années passées sont retrouvées en superposant les contours.</p></div>`;
+  const w=el.querySelector(".p5wrap");if(w){w.scrollLeft=sx;w.scrollTop=sy}const q=el.querySelector(".p5pal");if(q)q.scrollLeft=px;
+}
+/* cale chaque parcelle dans la rotation d'après son historique, puis équilibre les surfaces entre les années */
+function calcRot5(R,ids,garder,perm){
+  const b=base5(),ys=years5(),n=R.length,ps=parcs5(),F=R.map(famOf),mod=k=>((k%n)+n)%n,cl=f=>CEREAL.has(f);
+  const A={};ys.forEach(y=>A[y]={});const add=(y,c,a)=>{const f=famOf(c);if(f)A[y][f]=(A[y][f]||0)+a};
+  const res=new Map(),todo=[];let totA=0;
+  ps.forEach(p=>{const a=areaHa(p.coords),fx={};ys.forEach(y=>{const c=reel5(p,y)||(garder||!ids.has(p.id)?prevu5(p,y):"");if(c)fx[y]=c});
+    if(perm&&!ids.has(p.id)&&PERM.has(famOf(cult5(p,b)))){const o={...fx};ys.forEach(y=>{if(!o[y])o[y]=p.culture});res.set(p.id,o);return}
+    if(!ids.has(p.id)){ys.forEach(y=>add(y,fx[y],a));return}
+    totA+=a;let best=-1,ph=[];
+    for(let k=0;k<n;k++){let s=0;for(let i=0;i<6;i++){const f=famOf(reel5(p,b-i));if(!f)continue;const g=F[mod(k-i)];if(f===g)s+=2;else if(cl(f)===cl(g)){s+=1;}else break}
+      if(s>best){best=s;ph=[k]}else if(s===best)ph.push(k)}
+    todo.push({p,a,fx,ph,k:null})});
+  const T={};F.forEach(f=>T[f]=(T[f]||0)+totA/n);
+  const serie=(t,k)=>{const o={};ys.forEach((y,i)=>o[y]=t.fx[y]||R[mod(k+i+1)]);return o};
+  const pose=(t,sg)=>{const o=serie(t,t.k);ys.forEach(y=>add(y,o[y],sg*t.a))};
+  const cout=(t,k)=>{const o=serie(t,k);let c=0;const get=y=>y>b?o[y]:cult5(t.p,y);
+    ys.forEach((y,i)=>{const f=famOf(o[y]),v=(A[y][f]||0)-(T[f]||0);c+=(v+t.a)**2-v**2;if(tropTot5(get,y))c+=totA*totA;if(t.fx[y]&&famOf(t.fx[y])!==F[mod(k+i+1)])c+=totA*t.a});return c};
+  todo.sort((x,y)=>x.ph.length-y.ph.length||y.a-x.a);
+  for(let r=0;r<8;r++){let ch=false;for(const t of todo){if(t.k!=null)pose(t,-1);let bk=t.ph[0],bc=Infinity;t.ph.forEach(k=>{const c=cout(t,k);if(c<bc-1e-9){bc=c;bk=k}});if(bk!==t.k)ch=true;t.k=bk;pose(t,1)}if(!ch)break}
+  todo.forEach(t=>res.set(t.p.id,serie(t,t.k)));
+  const chg=[];ps.forEach(p=>{const o=res.get(p.id);if(!o)return;const old=(planDoc5(p)||{}).cultures||{},cs={...old};let d=false;ys.forEach(y=>{if(reel5(p,y))return;if(cs[y]!==o[y]){cs[y]=o[y];d=true}});if(d)chg.push({p,cultures:cs})});
+  return chg;
+}
+const rotRow=c=>`<div class="row rotrow" style="flex-wrap:nowrap"><b class="mono rot-n"></b><select class="rot-c" style="flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)">${CULT_ALL.includes(c)?"":`<option selected>${esc(c)}</option>`}${CULTURES.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(x=>`<option ${x===c?"selected":""}>${esc(x)}</option>`).join("")}</optgroup>`).join("")}</select><button type="button" class="btn sm ghost" data-a5="rot-rm" aria-label="Retirer cette année">✕</button></div>`;
+const rotNum=()=>document.querySelectorAll(".rot-n").forEach((e,i)=>e.textContent=i+1);
+function formRot5(){
+  const R=REG5().rotation||ROT_DEF,b=base5();
+  openSheet(`<form data-form="rot5"><h2>Remplir avec ma rotation</h2><p class="small muted">Chaque parcelle est placée dans la rotation d'après ses dernières cultures. Quand plusieurs places sont possibles, le carnet équilibre les surfaces d'une année à l'autre.</p>
+    <div class="f"><span>Ordre des cultures</span><div id="rot-l" style="display:flex;flex-direction:column;gap:6px">${R.map(rotRow).join("")}</div></div>
+    <button type="button" class="btn sm" data-a5="rot-add" style="align-self:flex-start">+ Ajouter une année</button>
+    <div class="f"><span>Parcelles concernées</span><div class="mlist">${parcs5().map(p=>`<label class="row small" style="flex-wrap:nowrap"><input type="checkbox" class="rot-p" value="${p.id}" style="width:auto;flex:none" ${PERM.has(famOf(p.culture))?"":"checked"}><span><b>${esc(p.nom)}</b> <span class="muted">· ${esc(courtOf(p.culture)||"à définir")} en ${b} · ${fr(areaHa(p.coords))} ha</span></span></label>`).join("")}</div>
+      <div class="row"><button type="button" class="btn sm ghost" data-a5="rot-all" data-v="1">Tout cocher</button><button type="button" class="btn sm ghost" data-a5="rot-all" data-v="">Tout décocher</button></div></div>
+    <label class="row small" style="flex-wrap:nowrap"><input type="checkbox" id="rot-g" style="width:auto;flex:none" checked>Garder les cases déjà remplies</label>
+    <label class="row small" style="flex-wrap:nowrap"><input type="checkbox" id="rot-h" style="width:auto;flex:none" checked>Reconduire les prairies et jachères non cochées</label>
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Fermer</button><button class="btn primary">Remplir le plan</button></div></form>`);rotNum();
+}
+function formDelais5(){
+  openSheet(`<form data-form="delais5"><h2>Délais de retour</h2><p class="small muted">Nombre d'années à attendre avant de remettre la même culture sur une parcelle. Mettez 1 pour ne pas être alerté. Ce sont des repères de départ : ajustez-les à vos contrats et à vos sols.</p>
+    <div class="mlist" style="max-height:none">${FAMS.filter(f=>!PERM.has(f[0])).map(f=>`<label class="mrow"><span class="small"><b>${esc(f[0])}</b></span><input type="number" min="1" max="12" step="1" required class="dl5" data-f="${esc(f[0])}" value="${delai5(f[0])}"></label>`).join("")}</div>
+    <div class="foot"><button type="button" class="btn ghost" data-act="close">Fermer</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+function formCell5(p,y){
+  const c=prevu5(p,y),b=base5(),avant=[y-4,y-3,y-2,y-1].map(z=>`${z} : ${courtOf(cult5(p,z))||"—"}`).join(" · ");
+  openSheet(`<form data-form="cell5" data-id="${p.id}" data-y="${y}"><h2>${esc(p.nom)} · ${y}</h2><p class="small muted">${fr(areaHa(p.coords))} ha<br>${esc(avant)}</p>
+    <div class="row">${PAL5.map(x=>`<button type="button" class="btn sm" data-a5="cell-set" data-id="${p.id}" data-y="${y}" data-c="${esc(x)}" ${x===c?'aria-current="true" style="border-color:var(--accent)"':""}><span class="sw" style="background:var(${kVar(x)})"></span> ${esc(courtOf(x))}</button>`).join("")}</div>
+    <label class="f"><span>Autre culture</span>${cultSelect("c5-cult",c)}</label>
+    <div class="foot">${c?`<button type="button" class="btn danger left" data-a5="cell-set" data-id="${p.id}" data-y="${y}" data-c="">Vider la case</button>`:""}<button type="button" class="btn ghost" data-act="close">Fermer</button><button class="btn primary">Enregistrer</button></div></form>`);
+}
+function exportPlan5(){
+  const q=v=>{v=String(v??"");return/[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},n=v=>String(+v.toFixed(2)).replace(".",","),b=base5(),cols=[b-1,b,...years5()],ps=parcs5();
+  const L=[`Plan d'assolement ${cols[2]}-${cols[6]} - SCEA d'Onglevert`,"","Parcelle;Îlot;Surface (ha);"+cols.join(";")];
+  ps.forEach(p=>L.push([q(p.nom),q(ilotOf(p.ilotId)?.nom||""),n(areaHa(p.coords)),...cols.map(y=>q(cult5(p,y)))].join(";")));
+  const sf=cols.map(surf5),fs=[...new Set(sf.flatMap(s=>[...s.m.keys()]))];
+  L.push("","Surface par culture (ha);;;"+cols.join(";"));fs.forEach(f=>L.push([q(f),"","",...sf.map(s=>n((s.m.get(f)||{ha:0}).ha))].join(";")));
+  L.push(["À définir","","",...sf.map(s=>n(s.vide))].join(";"));dl(L,`plan-assolement-onglevert-${cols[2]}-${cols[6]}.csv`);
+}
+document.addEventListener("click",async e=>{
+  const t=e.target.closest&&e.target.closest("[data-a5]");if(!t||A5.busy)return;const d=t.dataset,p=d.id&&S.parcelles.find(x=>x.id===d.id);
+  switch(d.a5){
+    case"sub":A5.sub=d.v;renderAssol();break;
+    case"year":A5.y=+d.y;renderPlan();break;
+    case"brush":A5.brush=A5.brush===d.c?null:d.c;renderPlan();break;
+    case"autre":openSheet(`<form data-form="autre5"><h2>Choisir une culture</h2><label class="f"><span>Culture à poser</span>${cultSelect("a5-cult","")}</label><div class="foot"><button type="button" class="btn ghost" data-act="close">Fermer</button><button class="btn primary">Choisir</button></div></form>`);break;
+    case"cell":if(!p)break;if(+d.y<=base5()||reel5(p,+d.y)){toast(`${d.y} est déjà enregistré sur la carte : changez la culture depuis l'onglet Carte.`);break}
+      if(A5.brush)await poser5(p,+d.y,A5.brush==="-"?"":A5.brush);else formCell5(p,+d.y);break;
+    case"cell-set":closeSheet();if(p)await poser5(p,+d.y,d.c);break;
+    case"undo":{const u=A5.undo.pop();if(!u)break;A5.busy=true;try{for(const x of u)x.data?await put("reglages",x.id,x.data):await rm("reglages",x.id)}finally{A5.busy=false}renderAssol();toast("Dernière modification annulée.");break}
+    case"rot":formRot5();break;
+    case"rot-add":$("#rot-l").insertAdjacentHTML("beforeend",rotRow("Blé tendre d'hiver"));rotNum();break;
+    case"rot-rm":if(document.querySelectorAll(".rotrow").length>1){t.closest(".rotrow").remove();rotNum()}break;
+    case"rot-all":document.querySelectorAll(".rot-p").forEach(c=>c.checked=!!d.v);break;
+    case"delais":formDelais5();break;
+    case"export":exportPlan5();break;
+  }
+});
+document.addEventListener("submit",async e=>{
+  const f=e.target,k=f.dataset.form,btn=f.querySelector("button.primary"),non=m=>{toast(m);if(btn)setTimeout(()=>btn.disabled=false,0)};
+  if(k==="rot5"){
+    const R=[...f.querySelectorAll(".rot-c")].map(s=>s.value),ids=new Set([...f.querySelectorAll(".rot-p:checked")].map(c=>c.value));
+    const garder=$("#rot-g").checked,perm=$("#rot-h").checked;if(!ids.size){non("Cochez au moins une parcelle.");return}
+    const{id,coords,...r}=REG5();if(!await put("reglages","plan5-regles",{...r,rotation:R})){non("Enregistrement impossible.");return}
+    const chg=calcRot5(R,ids,garder,perm);closeSheet();
+    if(!chg.length){toast("Rien à remplir : toutes les cases sont déjà prises.");return}
+    await ecrire5(chg);toast(`Plan rempli sur ${chg.length} parcelle${chg.length>1?"s":""}. « Annuler » revient en arrière.`);
+  }else if(k==="delais5"){
+    const delais={};f.querySelectorAll(".dl5").forEach(i=>delais[i.dataset.f]=Math.max(1,Math.round(+i.value)||1));
+    const{id,coords,...r}=REG5();if(await put("reglages","plan5-regles",{...r,delais})){closeSheet();toast("Délais enregistrés.")}else non("Enregistrement impossible.");
+  }else if(k==="cell5"){const c=cultVal("c5-cult"),p=S.parcelles.find(x=>x.id===f.dataset.id),y=+f.dataset.y;if(!c){non("Indiquez la culture.");return}closeSheet();if(p)await poser5(p,y,c)}
+  else if(k==="autre5"){const c=cultVal("a5-cult");if(!c){non("Indiquez la culture.");return}A5.brush=c;closeSheet();renderPlan()}
+});
 function exportAssol(){
   const d=assolData(SA.camp),q=v=>{v=v==null?"":String(v);return/[;"\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},n=v=>String(+v.toFixed(2)).replace(".",",");
   const L=[`Assolement récolte ${d.camp} - SCEA d'Onglevert`,"","Culture;Parcelles;Surface (ha);Part (%)"+(d.prev.length?`;Récolte ${d.camp-1} (ha);Écart (ha)`:"")];
@@ -1513,9 +1713,9 @@ document.addEventListener("click",async e=>{
     case"m-cancel":S.merge=null;render();break;
     case"m-go":doMerge();break;
     case"d-done":{const d=S.draw;S.draw=null;S.pending=d.pts;render();if(d.k==="i")formIlot(null);else formParcelle(null);break}
-    case"copy-camp":{const c=+b.dataset.c;const src=S.parcelles.filter(p=>+p.campagne===c);b.disabled=true;
-      for(const p of src)await put("parcelles",null,{nom:p.nom,culture:"À définir",ilotId:p.ilotId||"",campagne:+S.campagne,geom:p.geom});
-      toast(`${src.length} parcelles reprises : indiquez leurs cultures.`);break}
+    case"copy-camp":{const c=+b.dataset.c,cy=+S.campagne;const src=S.parcelles.filter(p=>+p.campagne===c).map(p=>({...p,prevu:prevu5(p,cy)}));b.disabled=true;
+      for(const p of src)await put("parcelles",null,{nom:p.nom,culture:p.prevu||"À définir",ilotId:p.ilotId||"",campagne:cy,geom:p.geom});
+      toast(src.some(p=>p.prevu)?`${src.length} parcelles reprises avec les cultures du plan.`:`${src.length} parcelles reprises : indiquez leurs cultures.`);break}
     case"import":formImport();break;
     case"close":closeSheet();break;
     case"p-open":PF.open=PF.open===id?"":id;renderProdRes();break;
